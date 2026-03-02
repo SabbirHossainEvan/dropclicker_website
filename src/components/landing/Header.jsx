@@ -101,6 +101,14 @@ const Header = () => {
             <Link href="/" onClick={() => setIsMenuOpen(false)} className="text-lg font-medium text-[#1A73E8]">Home</Link>
             <Link href="/explore" onClick={() => setIsMenuOpen(false)} className="text-lg font-medium text-[#333333]">Explore Services</Link>
             <Link href="/become-a-pro" onClick={() => setIsMenuOpen(false)} className="text-lg font-medium text-[#333333]">Become a Pro</Link>
+            <Link href="/dashboard" className={`${navLinkStyles} ${isActive('/dashboard') ? 'text-[#1A73E8]' : 'text-[#333333] hover:text-[#1A73E8]'}`}>
+            Dashboard
+            {isActive('/dashboard') ? <span className={activeUnderline} /> : <span className={hoverUnderline} />}
+          </Link>
+          <Link href="/user" className={`${navLinkStyles} ${isActive('/user') ? 'text-[#1A73E8]' : 'text-[#333333] hover:text-[#1A73E8]'}`}>
+            User-Dashboard
+            {isActive('/user') ? <span className={activeUnderline} /> : <span className={hoverUnderline} />}
+          </Link>
             <div className="flex flex-col gap-3 pt-4">
               <Link href="/signin" className="w-full rounded-[10px] border border-[#1A73E8] py-3 text-center font-semibold text-[#1A73E8]">
                 Sign In
