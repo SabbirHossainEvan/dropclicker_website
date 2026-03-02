@@ -1,11 +1,5 @@
-import React from 'react';
+import { redirect } from "next/navigation";
 
-const page = () => {
-    return (
-        <div>
-            Hello World
-        </div>
-    );
-};
-
-export default page;
+export default function UserPage() {
+  redirect("/user/dashboard");
+}
