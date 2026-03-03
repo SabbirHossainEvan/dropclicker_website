@@ -1,25 +1,46 @@
 'use client';
 import * as Icons from 'lucide-react';
 
-export default function CategoryBar({ categories, activeCategory, onSelect }) {
+const CATEGORIES = [
+  { id: 'all', label: 'All Categories', icon: 'ShoppingCart' },
+  { id: 'toys', label: 'Toys & Hobbies', icon: 'Gamepad2' },
+  { id: 'home-garden', label: 'Home & Garden', icon: 'Home' },
+  { id: 'tools', label: 'Home Improvements & Tools', icon: 'Wrench' },
+  { id: 'outdoors', label: 'Outdoors', icon: 'Umbrella' },
+  { id: 'sports', label: 'Sports & Fitness', icon: 'CircleDot' },
+  { id: 'pets', label: 'Pets', icon: 'PawPrint' },
+  { id: 'electronics', label: 'Electronics & Gadgets', icon: 'Smartphone' },
+  { id: 'clothing', label: 'Clothing, Shoes & Jewelry', icon: 'Shirt' },
+  { id: 'beauty', label: 'Beauty & Personal Care', icon: 'Sparkles' },
+  { id: 'automotive', label: 'Automotive & Motorcycle', icon: 'Car' },
+  { id: 'other', label: 'Other Category', icon: 'Package' },
+];
+
+export default function CategoryBar({ activeCategory, onSelect }) {
   return (
-    <div className="flex gap-8 overflow-x-auto pb-6 mb-2 scrollbar-hide border-b border-gray-50">
-      {categories.map((cat) => {
-        const Icon = Icons[cat.icon] || Icons.Package;
-        const isActive = activeCategory === cat.id;
-        return (
-          <button key={cat.id} onClick={() => onSelect(cat.id)} className="flex flex-col items-center gap-3 min-w-fit group">
-            <div className={`w-14 h-14 rounded-2xl border-2 flex items-center justify-center transition-all ${
-              isActive ? 'border-blue-500 bg-blue-50 text-blue-600 shadow-sm' : 'border-gray-100 bg-white text-gray-400 group-hover:border-blue-200'
-            }`}>
-              <Icon size={24} strokeWidth={isActive ? 2.5 : 2} />
-            </div>
-            <span className={`text-[11px] font-bold text-center max-w-[80px] leading-tight transition-colors ${
-              isActive ? 'text-gray-900' : 'text-gray-400'
-            }`}>{cat.label}</span>
-          </button>
-        );
-      })}
+    <div className="w-full">
+      <div className="flex gap-4 md:gap-6 overflow-x-auto pb-4 scrollbar-hide">
+        {CATEGORIES.map(cat => {
+          const Icon = Icons[cat.icon] || Icons.Package;
+          const isActive = activeCategory === cat.id;
+          return (
+            <button
+              key={cat.id}
+              onClick={() => onSelect(cat.id)}
+              className="flex flex-col items-center gap-2 min-w-fit flex-shrink-0 group"
+            >
+              <div className={`w-14 h-14 rounded-full flex items-center justify-center transition-all duration-200
+                ${isActive ? 'bg-gray-200' : 'bg-gray-100 group-hover:bg-gray-150'}`}>
+                <Icon size={22} strokeWidth={1.8} className="text-gray-700" />
+              </div>
+              <span className={`text-[10px] text-center leading-tight max-w-[72px] transition-colors
+                ${isActive ? 'font-bold text-gray-900' : 'font-medium text-gray-500'}`}>
+                {cat.label}
+              </span>
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

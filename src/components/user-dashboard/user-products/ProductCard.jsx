@@ -4,36 +4,43 @@ import Link from 'next/link';
 
 export default function ProductCard({ product }) {
   return (
-    <Link href={`/user/products/${product.id}`} className="block group">
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-md transition-all duration-300">
-        <div className="relative h-48 overflow-hidden">
+    <Link href={`/user/products/${product.id}`} className="group h-full">
+      <div className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden 
+        hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full flex flex-col">
+        
+        <div className="relative aspect-4/3 overflow-hidden bg-gray-50">
           <img src={product.image} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-          <span className="absolute bottom-3 left-3 bg-blue-100/90 backdrop-blur-sm text-blue-700 text-[10px] font-bold px-3 py-1 rounded-lg">
+          <span className="absolute bottom-3 left-3 bg-blue-600 text-white text-[10px] font-bold px-3 py-1.5 rounded-xl uppercase">
             {product.categoryLabel}
           </span>
           {product.isNew && (
-            <span className="absolute top-3 right-3 bg-white text-gray-800 text-[10px] font-bold px-2 py-0.5 rounded-md border border-gray-100 shadow-sm">
+            <span className="absolute top-3 right-3 bg-white border border-gray-200 text-gray-700 text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm">
               New
             </span>
           )}
         </div>
-        <div className="p-4">
-          <div className="flex items-center gap-1 mb-2">
-            <Star size={12} className="fill-yellow-400 text-yellow-400" />
-            <span className="text-[11px] font-bold text-gray-900">{product.rating}</span>
-            <span className="text-[11px] text-gray-400">({product.reviews >= 1000 ? '22k' : product.reviews})</span>
+
+        <div className="p-4 flex flex-col flex-1">
+          <div className="flex items-center gap-1.5 mb-2">
+            <Star size={13} className="fill-yellow-400 text-yellow-400" />
+            <span className="text-xs font-bold text-gray-800">{product.rating}</span>
+            <span className="text-xs text-gray-400">({product.reviews >= 1000 ? `${(product.reviews/1000).toFixed(0)}k` : product.reviews})</span>
           </div>
-          <h3 className="text-sm font-bold text-gray-900 mb-3 line-clamp-2 min-h-[40px] leading-tight group-hover:text-blue-600 transition-colors">
+
+          <h3 className="text-sm font-bold text-gray-900 leading-snug line-clamp-2 mb-3 flex-1 group-hover:text-blue-600">
             {product.name}
           </h3>
-          <div className="flex items-center justify-between mb-4">
-            <span className="text-lg font-black text-gray-900">£{product.price.toFixed(2)}</span>
-            <div className="flex items-center gap-1.5 bg-green-50 px-2 py-1 rounded-lg">
+
+          <div className="flex items-center gap-2 mb-4">
+            <span className="text-base font-black text-gray-900">£{product.price.toFixed(2)}</span>
+            <div className="flex items-center gap-1">
               <Leaf size={12} className="text-green-500" />
-              <span className="text-[10px] text-green-600 font-bold">£{product.profitPerUnit.toFixed(2)} <span className="text-gray-400 font-normal">Per unit</span></span>
+              <span className="text-xs font-bold text-green-600">£{product.profitPerUnit.toFixed(2)}</span>
+              <span className="text-[10px] text-gray-400">Per unit</span>
             </div>
           </div>
-          <button className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition-all active:scale-[0.98]">
+
+          <button onClick={e => { e.preventDefault(); }} className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-2xl transition-all active:scale-[0.97]">
             Import
           </button>
         </div>
