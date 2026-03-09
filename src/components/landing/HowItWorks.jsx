@@ -1,108 +1,161 @@
-import React from 'react';
-import { Zap, RefreshCw, Package, ShieldCheck } from 'lucide-react';
+// 'use client';
+// import React from 'react';
+// import { Share2, Clock, Globe, ArrowRight } from 'lucide-react';
 
-/**
- * HowItWorks Component
- * Pixel-perfect reconstruction of the DropClicker landing page.
- * Features a full-section background grid and a flush-right dashboard preview.
- */
+// export default function HowItWorks() {
+//   const features = [
+//     { icon: <Share2 size={20} className="text-blue-600" />, title: 'Import products in 1-click', bg: 'bg-blue-100' },
+//     { icon: <Globe size={20} className="text-orange-500" />, title: 'Sell on your store globally', bg: 'bg-orange-100' },
+//     { icon: <Clock size={20} className="text-blue-600" />, title: 'Automated 24h fulfillment', bg: 'bg-blue-100' },
+//     { icon: <span className="text-green-600 font-bold">$</span>, title: 'Keep 100% of your retail profit', bg: 'bg-green-100' },
+//   ];
+
+//   return (
+//     <section className="relative w-full bg-white overflow-hidden" id="how-it-works">
+//       {/* 1. BACKGROUND GRID */}
+//       <div
+//         className="absolute inset-0 z-0 pointer-events-none grid"
+//         style={{
+//           gridTemplateColumns: 'repeat(auto-fill, minmax(110px, 1fr))',
+//           gridTemplateRows: 'repeat(auto-fill, minmax(110px, 1fr))'
+//         }}
+//       >
+//         {[...Array(150)].map((_, i) => (
+//           <div key={i} className="border-r border-b border-gray-200" style={{ borderColor: '#E5E7EB' }}></div>
+//         ))}
+//       </div>
+
+//       <div className="relative z-10 w-full max-w-7xl mx-auto flex">
+//         {/* Left Column */}
+//         <div className="w-1/2 flex flex-col items-start pl-16 py-20 max-w-[480px]">
+//           <span className="border border-gray-200 rounded-full px-3 py-1 text-xs text-gray-500 bg-white mb-4 shadow-sm">
+//             How It Works
+//           </span>
+//           <h2 className="text-4xl font-bold text-gray-900 leading-tight">
+//             Run your store on autopilot
+//           </h2>
+//           <p className="text-sm text-gray-500 max-w-md mt-3 mb-8 leading-relaxed">
+//             With DropClicker, running an e-commerce brand is easier than ever. We handle the sourcing, quality control, and shipping while you focus on scaling.
+//           </p>
+
+//           <div className="flex flex-col gap-5 w-full">
+//             {features.map((item, idx) => (
+//               <div key={idx} className="flex items-center gap-4">
+//                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${item.bg}`}>
+//                   {item.icon}
+//                 </div>
+//                 <span className="text-sm font-semibold text-gray-800">{item.title}</span>
+//               </div>
+//             ))}
+//           </div>
+
+//           <button className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-6 py-3 mt-8 font-semibold flex items-center gap-2 transition-colors">
+//             Join Us Free Trial <ArrowRight size={18} />
+//           </button>
+//         </div>
+
+//         {/* Right Column Image (Bleeding to edge) */}
+//         <div className="absolute right-0 top-0 bottom-0 w-1/2 flex justify-end items-center" style={{ marginRight: 0, paddingRight: 0 }}>
+//           <img
+//             src="/dashboard-mockup.png"
+//             alt="Dashboard Layout"
+//             className="h-full w-auto object-cover object-left"
+//             style={{ marginRight: 0, paddingRight: 0 }}
+//           />
+//         </div>
+//       </div>
+//     </section>
+//   );
+// }
+
+
+'use client';
+
+import React from 'react';
+import { Zap, RefreshCw, ShoppingCart, ShieldCheck, ArrowRight } from 'lucide-react';
+
 export default function HowItWorks() {
   const features = [
-    {
-      icon: Zap,
-      label: "One-click product imports",
-      iconColor: "text-blue-600",
-      bgColor: "bg-blue-50",
+    { 
+      icon: <Zap size={20} className="text-blue-600" />, 
+      title: "One-click product imports", 
+      bg: "bg-blue-100" 
     },
-    {
-      icon: RefreshCw,
-      label: "Real-time inventory sync",
-      iconColor: "text-orange-500",
-      bgColor: "bg-orange-50",
+    { 
+      icon: <RefreshCw size={20} className="text-orange-500" />, 
+      title: "Real-time inventory sync", 
+      bg: "bg-orange-100" 
     },
-    {
-      icon: Package,
-      label: "Automatic order fulfillment",
-      iconColor: "text-blue-600",
-      bgColor: "bg-blue-50",
+    { 
+      icon: <ShoppingCart size={20} className="text-blue-600" />, 
+      title: "Automatic order fulfillment", 
+      bg: "bg-blue-100" 
     },
-    {
-      icon: ShieldCheck,
-      label: "UK VAT compliance built-in",
-      iconColor: "text-green-600",
-      bgColor: "bg-green-50",
+    { 
+      icon: <ShieldCheck size={20} className="text-green-600" />, 
+      title: "UK VAT compliance built-in", 
+      bg: "bg-green-100" 
     },
   ];
 
   return (
-    <section className="relative w-full overflow-hidden bg-white min-h-[600px] flex items-center">
-      
-      {/* BACKGROUND GRID LAYER */}
-      {/* This creates the tile/graph paper pattern across the entire section */}
-      <div className="absolute inset-0 z-0 pointer-events-none border-t border-l border-gray-200">
-        <div 
-          className="grid w-full h-full" 
-          style={{ 
-            gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))',
-            gridTemplateRows: 'repeat(auto-fill, minmax(160px, 1fr))' 
-          }}
-        >
-          {/* Generating a sufficient number of grid cells to cover standard screen heights */}
-          {[...Array(40)].map((_, i) => (
-            <div key={i} className="border-r border-b border-gray-100" />
-          ))}
+    <section className="relative w-full bg-white overflow-hidden py-10" id="how-it-works">
+      {/* Background Grid Layer */}
+      <div
+        className="absolute inset-0 z-0 pointer-events-none opacity-40"
+        style={{
+          backgroundImage: `linear-gradient(to right, #E5E7EB 1px, transparent 1px), linear-gradient(to bottom, #E5E7EB 1px, transparent 1px)`,
+          backgroundSize: '110px 110px',
+        }}
+      />
+
+      {/* Main Content Container */}
+      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
+        <div className="w-full lg:w-1/2 flex flex-col items-start py-24 max-w-[480px]">
+          {/* Section Label Badge */}
+          <div className="border border-gray-200 rounded-full px-3 py-1 text-xs text-gray-500 bg-white shadow-sm mb-4">
+            How It Works
+          </div>
+
+          {/* Heading */}
+          <h2 className="text-4xl font-bold text-gray-900 leading-tight mb-4">
+            Run your store on autopilot
+          </h2>
+
+          {/* Description */}
+          <p className="text-sm text-gray-500 max-w-md mb-8 leading-relaxed">
+            Connect your store, import products from verified UK suppliers, and let our system handle orders, tracking, and inventory automatically.
+          </p>
+
+          {/* Feature List */}
+          <div className="flex flex-col gap-5 w-full">
+            {features.map((feature, index) => (
+              <div key={index} className="flex items-center gap-4">
+                <div className={`w-10 h-10 ${feature.bg} rounded-xl flex items-center justify-center flex-shrink-0`}>
+                  {feature.icon}
+                </div>
+                <span className="text-sm font-semibold text-gray-800">
+                  {feature.title}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {/* CTA Button */}
+          <button className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-6 py-3.5 mt-10 font-semibold flex items-center gap-2 transition-colors shadow-lg shadow-blue-200">
+            Join Us Free Trial <ArrowRight size={18} />
+          </button>
         </div>
       </div>
 
-      {/* CONTENT LAYER */}
-      <div className="relative z-10 w-full flex flex-col lg:flex-row items-stretch">
-        
-        {/* Left Column: Text Content */}
-        <div className="flex-1 flex flex-col justify-center pl-8 pr-8 lg:pl-24 py-20 max-w-2xl">
-          <div>
-            <span className="inline-block border border-gray-300 rounded-full px-3 py-1 text-xs font-medium text-gray-600 mb-5 bg-white shadow-sm">
-              How It Works
-            </span>
-            
-            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-4">
-              Run your store on autopilot
-            </h2>
-            
-            <p className="text-base text-gray-500 leading-relaxed mb-8 max-w-md">
-              Connect your store, import products from verified UK suppliers, and let our system handle orders, tracking, and inventory automatically.
-            </p>
-
-            <div className="space-y-5">
-              {features.map((feature, index) => (
-                <div key={index} className="flex items-center gap-4">
-                  <div className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 ${feature.bgColor} border border-white/50`}>
-                    <feature.icon className={`w-5 h-5 ${feature.iconColor}`} strokeWidth={2.5} />
-                  </div>
-                  <span className="text-sm font-semibold text-gray-700">
-                    {feature.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            <button className="mt-8 inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-7 py-3.5 rounded-full transition-all shadow-lg shadow-blue-100 cursor-pointer">
-              Join Us Free Trial <span className="ml-1">→</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Right Column: Flush Dashboard Image */}
-        <div className="flex-1 flex items-center justify-end pr-0 mr-0 self-stretch">
-          <div className="relative h-full flex items-center justify-end w-full">
-            {/* The image spans the height, rounded only on the left side, flush to the right edge */}
-            <img 
-              src="/dashboard-mockup.png" 
-              alt="Dashboard preview" 
-              className="h-[80%] lg:h-[90%] w-auto max-w-none object-cover object-left rounded-l-2xl shadow-[-20px_20px_50px_rgba(0,0,0,0.1)] border-y border-l border-gray-100"
-            />
-          </div>
-        </div>
-
+      {/* Right Column Dashboard Mockup — Bleeds to Right Edge */}
+      <div className="absolute  right-0 top-10 bottom-10 w-1/2 hidden lg:flex items-center justify-end overflow-hidden pointer-events-none">
+        <img
+          src="/dashboard-mockup.png"
+          alt="Dashboard"
+          className="h-full w-auto object-cover object-left"
+          style={{ display: 'block', marginRight: 0 }}
+        />
       </div>
     </section>
   );

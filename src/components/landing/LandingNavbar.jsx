@@ -1,92 +1,130 @@
-'use client';
-import React, { useState } from 'react';
-import Link from 'next/link';
-import { ChevronDown, Menu, X } from 'lucide-react';
-import Image from 'next/image';
-import { usePathname } from 'next/navigation';
+// 'use client';
+// import React, { useState } from 'react';
+// import Link from 'next/link';
+// import Image from 'next/image';
+// import { Menu, X } from 'lucide-react';
 
-export default function LandingNavbar() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const pathname = usePathname();
+// export default function LandingNavbar() {
+//   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const isActive = (path) => pathname === path;
-  
-  const activeUnderline = "absolute bottom-0 left-0 w-full h-0.5 bg-blue-600 rounded-full";
-  const hoverUnderline = "absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 rounded-full transition-all group-hover:w-full";
+//   const navLinks = [
+//     { name: 'How it Works', href: '#how-it-works' },
+//     { name: 'Product', href: '#product' },
+//     { name: 'Pricing', href: '#pricing' },
+//     { name: 'Contact', href: '#contact' },
+//   ];
 
-  const navLinks = [
-    { name: 'How it Works', href: '#how-it-works' },
-    { name: 'Product', href: '#product' },
-    { name: 'Pricing', href: '#pricing' },
-    { name: 'Contact', href: '#contact' },
-  ];
+//   return (
+//     <div className="w-full fixed top-0 left-0 right-0 z-50 pt-4 px-4">
+//       <nav className="max-w-7xl mx-auto bg-white/90 backdrop-blur-md border border-gray-100 shadow-sm rounded-full px-6 py-3 flex items-center justify-between">
 
+//         {/* LEFT: Logo + Name */}
+//         <Link href="/" className="flex items-center gap-2">
+//           <Image
+//             src="/logo.png"
+//             alt="DropClicker Logo"
+//             width={32}
+//             height={32}
+//             className="object-contain"
+//             priority
+//           />
+//           <span className="text-xl font-bold text-slate-800 tracking-tight">
+//             DropClicker
+//           </span>
+//         </Link>
+
+//         {/* CENTER: Navigation Links */}
+//         <div className="hidden md:flex items-center gap-8">
+//           {navLinks.map((link) => (
+//             <Link
+//               key={link.name}
+//               href={link.href}
+//               className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
+//             >
+//               {link.name}
+//             </Link>
+//           ))}
+//         </div>
+
+//         {/* RIGHT: Auth Buttons */}
+//         <div className="hidden md:flex items-center gap-4">
+//           <Link href="/signin" className="text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors px-3">
+//             Log In
+//           </Link>
+//           <Link href="/signup" className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-6 py-2.5 text-sm font-semibold transition-colors shadow-md shadow-blue-200">
+//             Sign Up
+//           </Link>
+//         </div>
+
+//         {/* Mobile Toggle */}
+//         <button className="md:hidden text-gray-600" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+//           {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+//         </button>
+//       </nav>
+
+//       {/* Mobile Menu */}
+//       {isMenuOpen && (
+//         <div className="absolute top-20 left-4 right-4 bg-white border border-gray-100 rounded-2xl p-6 md:hidden shadow-lg">
+//           <div className="flex flex-col gap-4">
+//             {navLinks.map((link) => (
+//               <Link
+//                 key={link.name}
+//                 href={link.href}
+//                 className="text-sm font-medium text-gray-700"
+//                 onClick={() => setIsMenuOpen(false)}
+//               >
+//                 {link.name}
+//               </Link>
+//             ))}
+//             <hr className="border-gray-100 my-2" />
+//             <Link href="/signin" className="text-sm font-medium text-blue-600" onClick={() => setIsMenuOpen(false)}>
+//               Log In
+//             </Link>
+//             <Link href="/signup" className="text-sm font-semibold bg-blue-600 text-white rounded-full px-5 py-2.5 text-center mt-2 shadow-md" onClick={() => setIsMenuOpen(false)}>
+//               Sign Up
+//             </Link>
+//           </div>
+//         </div>
+//       )}
+//     </div>
+//   );
+// }
+
+import React from 'react';
+
+const LandingNavbar = () => {
   return (
-    <nav className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-gray-100">
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6 lg:px-8">
-        
-        {/* LEFT: Logo + Name */}
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <Image 
-            src="/logo.png" 
-            alt="DropClicker" 
-            width={40} 
-            height={40} 
-            className="object-contain group-hover:scale-105 transition-transform" 
-            priority 
-          />
-          <span className="text-xl font-black italic bg-gradient-to-r from-blue-600 to-purple-500 bg-clip-text text-transparent select-none tracking-tight">
+    <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl">
+      <div className="bg-white/90 backdrop-blur-md border border-gray-100 shadow-sm rounded-full px-6 py-3 flex items-center justify-between">
+        {/* Logo */}
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-indigo-600 rounded-lg flex items-center justify-center shadow-inner">
+             <div className="w-4 h-4 bg-white rounded-sm rotate-45" />
+          </div>
+          <span className="text-xl font-bold bg-gradient-to-r from-indigo-900 to-blue-600 bg-clip-text text-transparent">
             DropClicker
           </span>
-        </Link>
+        </div>
 
-        {/* CENTER: Navigation Links */}
-        <div className="hidden md:flex items-center gap-10">
-          {navLinks.map((link) => (
-            <Link 
-              key={link.name} 
-              href={link.href} 
-              className={`relative py-2 text-sm font-bold group transition-colors ${
-                isActive(link.href) ? 'text-blue-600' : 'text-gray-500 hover:text-gray-900'
-              }`}
-            >
-              {link.name}
-              <div className={isActive(link.href) ? activeUnderline : hoverUnderline} />
-            </Link>
+        {/* Links */}
+        <div className="hidden md:flex items-center gap-8">
+          {['How it Works', 'Product', 'Pricing', 'Contact'].map((link) => (
+            <a key={link} href="#" className="text-sm font-medium text-gray-500 hover:text-blue-600 transition-colors">
+              {link}
+            </a>
           ))}
         </div>
 
-        {/* RIGHT: Auth Buttons */}
-        <div className="hidden md:flex items-center gap-3">
-          <Link href="/signin" className="text-sm font-bold text-blue-600 hover:text-blue-700 px-4 py-2 transition-colors">
-            Log In
-          </Link>
-          <Link href="/signup" className="text-sm font-black bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl transition-all shadow-lg shadow-blue-100 active:scale-95">
+        {/* CTA */}
+        <div className="flex items-center gap-6">
+          <button className="text-sm font-semibold text-blue-600 hover:text-blue-700">Log In</button>
+          <button className="bg-blue-600 text-white px-6 py-2.5 rounded-full text-sm font-semibold shadow-lg shadow-blue-200 hover:bg-blue-700 transition-all">
             Sign Up
-          </Link>
+          </button>
         </div>
-
-        {/* Mobile Toggle */}
-        <button className="md:hidden p-2 text-gray-600" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
       </div>
-
-      {/* Mobile Menu */}
-      {isMenuOpen && (
-        <div className="md:hidden bg-white border-b border-gray-100 p-6 space-y-4 animate-in slide-in-from-top-2">
-          {navLinks.map((link) => (
-            <Link key={link.name} href={link.href} className="block text-base font-bold text-gray-700" onClick={() => setIsMenuOpen(false)}>
-              {link.name}
-            </Link>
-          ))}
-          <div className="pt-4 border-t border-gray-50 flex flex-col gap-3">
-            <Link href="/signin" className="font-bold text-blue-600">Log In</Link>
-            <Link href="/signup" className="bg-blue-600 text-white p-3 rounded-xl text-center font-bold">Sign Up</Link>
-            <Link href="/dashboard" className="text-xs text-gray-400 mt-2">Dashboard (Dev)</Link>
-          </div>
-        </div>
-      )}
     </nav>
   );
-}
+};
+
+export default LandingNavbar;

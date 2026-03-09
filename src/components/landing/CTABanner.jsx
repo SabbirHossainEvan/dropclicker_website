@@ -1,60 +1,41 @@
-'use client';
-
 import React from 'react';
 
-/**
- * CTABanner Component
- * Features a soft light blue gradient background with four decorative 
- * brand shapes framing a central "Let's Talk" call-to-action.
- */
 export default function CTABanner() {
   return (
-    <section 
-      className="relative w-full py-14 overflow-hidden"
-      style={{ background: 'linear-gradient(135deg, #EBF4FF 0%, #DBEAFE 50%, #E0EFFF 100%)' }}
-    >
-      {/* LAYER 0: DECORATIVE SHAPES (LEFT SIDE) */}
-      <img 
-        src="/cta-shape-left-top.png" 
-        alt="" 
-        className="absolute pointer-events-none select-none z-0"
-        style={{ width: '22%', top: '0', left: '-2%' }}
-        // Fallback CSS shape if image is missing
-        onError={(e) => { e.target.className = "absolute top-[-10%] left-[-5%] w-40 h-40 bg-blue-300 opacity-60 rounded-2xl rotate-[30deg]"; }}
-      />
-      <img 
-        src="/cta-shape-left-bottom.png" 
-        alt="" 
-        className="absolute pointer-events-none select-none z-0"
-        style={{ width: '20%', bottom: '0', left: '2%' }}
-        onError={(e) => { e.target.className = "absolute bottom-[-10%] left-[3%] w-32 h-32 bg-blue-200 opacity-50 rounded-2xl rotate-[30deg]"; }}
-      />
+    <section className="w-full relative">
+      <div className="w-full relative overflow-hidden flex flex-col items-center justify-center">
 
-      {/* LAYER 0: DECORATIVE SHAPES (RIGHT SIDE) */}
-      <img 
-        src="/cta-shape-right-top.png" 
-        alt="" 
-        className="absolute pointer-events-none select-none z-0"
-        style={{ width: '18%', top: '-5%', right: '3%' }}
-        onError={(e) => { e.target.className = "absolute top-[-10%] right-[2%] w-24 h-36 bg-blue-200 opacity-50 rounded-3xl rotate-[-20deg]"; }}
-      />
-      <img 
-        src="/cta-shape-right-bottom.png" 
-        alt="" 
-        className="absolute pointer-events-none select-none z-0"
-        style={{ width: '16%', bottom: '-5%', right: '8%' }}
-        onError={(e) => { e.target.className = "absolute bottom-[-10%] right-[7%] w-20 h-32 bg-blue-300 opacity-40 rounded-3xl rotate-[-20deg]"; }}
-      />
+        {/* SVG Background */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <svg
+            viewBox="0 0 1444 460"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="w-full h-full"
+            preserveAspectRatio="xMidYMid slice"
+          >
+            <rect width="1444" height="460" fill="#F3FAFE" />
+            <mask id="mask0_2663_8145" style={{ maskType: 'alpha' }} maskUnits="userSpaceOnUse" x="0" y="0" width="1444" height="460">
+              <rect width="1444" height="460" fill="#E7F4FE" />
+            </mask>
+            <g mask="url(#mask0_2663_8145)">
+              <rect opacity="0.4" x="-49.7158" y="-101" width="638.002" height="584.472" rx="50" transform="rotate(45 -49.7158 -101)" fill="#1093F1" />
+              <rect x="-183.716" y="-96" width="638.002" height="584.472" rx="50" transform="rotate(45 -183.716 -96)" fill="#B7DFFB" />
+              <rect opacity="0.1" x="1455.36" y="-150.929" width="125.311" height="584.472" rx="50" transform="rotate(45 1455.36 -150.929)" fill="#1093F1" />
+              <rect opacity="0.14" x="1678.28" y="-147" width="137.698" height="584.472" rx="50" transform="rotate(45 1678.28 -147)" fill="#1093F1" />
+            </g>
+          </svg>
+        </div>
 
-      {/* LAYER 1: CENTER CONTENT */}
-      <div className="relative z-10 flex flex-col items-center justify-center text-center px-8">
-        <h2 className="text-2xl font-bold text-[#1E3A5F] leading-snug mb-6">
-          Interested In Growing Your <br /> Online Presence?
-        </h2>
-        
-        <button className="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold px-8 py-3 rounded-full cursor-pointer transition-all shadow-md hover:shadow-lg active:scale-95 text-sm">
-          Let's Talk
-        </button>
+        {/* Content Layer */}
+        <div className="relative z-10 flex flex-col items-center justify-center text-center py-14 px-8 w-full">
+          <h2 className="text-2xl font-bold text-[#1E3A5F] max-w-lg mx-auto leading-snug mb-6 uppercase tracking-wide">
+            Interested In Growing Your Online Presence?
+          </h2>
+          <button className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-8 py-3 text-sm font-semibold shadow-md transition-all hover:scale-105 active:scale-95">
+            Let's Talk
+          </button>
+        </div>
       </div>
     </section>
   );

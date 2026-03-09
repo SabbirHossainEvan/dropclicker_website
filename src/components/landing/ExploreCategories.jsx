@@ -1,159 +1,198 @@
-"use client";
 
-import React, { useState } from 'react';
+
+'use client';
+
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 
-export default function ExploreCategories() {
-  const [activeDot, setActiveDot] = useState(2);
+const cards = [
+  {
+    title: "Furniture",
+    desc: "Home Nursing services provide various medical help and support",
+    image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=400",
+  },
+  {
+    title: "Outdoor & Garden",
+    desc: "Physical therapy sessions at home for rehabilitation.",
+    image: "https://images.unsplash.com/photo-1585314062340-f1a5a7c9328d?auto=format&fit=crop&q=80&w=400",
+  },
+  {
+    title: "Sports & Fitness",
+    desc: "Physical therapy sessions at home for rehabilitation.",
+    image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=80&w=400",
+  },
+  {
+    title: "Home & Kitchen",
+    desc: "Physical therapy sessions at home for rehabilitation.",
+    image: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=400",
+  },
+];
 
-  const cardsData = [
-    {
-      title: "Furniture",
-      description: "Home Nursing services provide various medical help and support",
-      imageSrc: "/images/furniture.jpg",
-      cardBg: "/cardbg1.png",
-      isSpecial: true,
-    },
-    {
-      title: "Outdoor & Garden",
-      description: "Physical therapy sessions at home for rehabilitation.",
-      imageSrc: "/images/outdoor-garden.jpg",
-      cardBg: "/cardbg2.png",
-      isSpecial: false,
-    },
-    {
-      title: "Sports & Fitness",
-      description: "Physical therapy sessions at home for rehabilitation.",
-      imageSrc: "/images/sports-fitness.jpg",
-      cardBg: null,
-      isSpecial: false,
-    },
-    {
-      title: "Home & Kitchen",
-      description: "Physical therapy sessions at home for rehabilitation.",
-      imageSrc: "/images/home-kitchen.jpg",
-      cardBg: null,
-      isSpecial: false,
-    },
+export default function ExploreCategories() {
+  const [featuredIdx, setFeaturedIdx] = useState(0);
+  const timerRef = useRef(null);
+
+  // Auto-scroll logic
+  const startTimer = useCallback(() => {
+    if (timerRef.current) clearInterval(timerRef.current);
+    timerRef.current = setInterval(() => {
+      setFeaturedIdx((prev) => (prev + 1) % cards.length);
+    }, 3000);
+  }, []);
+
+  useEffect(() => {
+    startTimer();
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, [startTimer]);
+
+  const handleManualNav = (direction) => {
+    if (direction === 'prev') {
+      setFeaturedIdx((prev) => (prev - 1 + cards.length) % cards.length);
+    } else {
+      setFeaturedIdx((prev) => (prev + 1) % cards.length);
+    }
+    startTimer(); // Reset auto-scroll interval on manual interaction
+  };
+
+  const handleDotClick = (idx) => {
+    setFeaturedIdx(idx);
+    startTimer();
+  };
+
+  // Rotate array so the card at featuredIdx is always first
+  const visibleCards = [
+    ...cards.slice(featuredIdx),
+    ...cards.slice(0, featuredIdx),
   ];
 
   return (
-    <section className="relative w-full overflow-hidden bg-white py-16">
+    <section className="relative w-full bg-white py-24 overflow-hidden" id="explore-categories ">
+      {/* 1. CSS Grid Background */}
+      <div
+        className="absolute inset-0 z-0 pointer-events-none opacity-40"
+        style={{
+          backgroundImage: `linear-gradient(to right, #E5E7EB 1px, transparent 1px), linear-gradient(to bottom, #E5E7EB 1px, transparent 1px)`,
+          backgroundSize: '110px 110px',
+        }}
+      />
 
-      {/* LAYER 0: BACKGROUND GRID */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <div
-          className="w-full h-full grid"
-          style={{
-            gridTemplateColumns: 'repeat(auto-fill, minmax(110px, 1fr))',
-            gridTemplateRows: 'repeat(auto-fill, minmax(110px, 1fr))',
-          }}
-        >
-          {[...Array(150)].map((_, i) => (
-            <div key={i} className="border-r border-b border-gray-200" />
-          ))}
-        </div>
+      {/* 2. SVG Rhombus Background Shapes */}
+      <div className="absolute inset-0 z-[1] flex items-center justify-center pointer-events-none opacity-80">
+        {/* <svg width="100%" height="100%" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg">
+        
+          <path d="M400 50L900 250V550L400 350V50Z" fill="#F3FAFE" />
+          <path d="M600 50L100 250V550L600 350V50Z" fill="#F3FAFE" />
+          
+        
+          <path d="M1050 180V200M1040 190H1060" stroke="#F97415" strokeWidth="2" strokeLinecap="round"/>
+          <path d="M1075 210V224M1068 217H1082" stroke="#F97415" strokeWidth="1.5" strokeLinecap="round"/>
+        </svg> */}
       </div>
 
-      {/* LAYER 1: DIAGONAL SHAPE DECORATORS */}
-      <img
-        src="/cardbg1.png"
-        alt=""
-        className="absolute bottom-0 left-0 w-[45%] z-[1] pointer-events-none select-none"
-      />
-      <img
-        src="/cardbg2.png"
-        alt=""
-        className="absolute top-0 right-0 w-[45%] z-[1] pointer-events-none select-none"
-      />
-
-      {/* LAYER 2: CONTENT */}
-      <div className="relative z-10 w-full flex flex-col items-center">
-
-        {/* SECTION HEADER */}
-        <div className="text-center mb-10">
-          <h2 className="text-4xl font-bold text-gray-900 mb-3">
-            Explore UK Categories
-          </h2>
-          <p className="text-sm text-gray-500 leading-snug max-w-[190px] mx-auto text-center">
+      <div className="relative z-10 w-full">
+        {/* Header Section */}
+        <div className="text-center mb-16 px-6">
+          <h2 className="text-4xl font-bold text-gray-900 mb-3 tracking-tight">Explore UK Categories</h2>
+          <p className="text-sm text-gray-500 max-w-[200px] mx-auto text-center leading-snug">
             High-margin categories ready for your store.
           </p>
         </div>
 
-        {/* CARDS ROW */}
-        <div className="max-w-7xl w-full mx-auto px-8 flex flex-row gap-5 items-start relative">
-
-          {/* ORANGE PLUS DECORATORS */}
-          <div
-            className="absolute pointer-events-none select-none z-20"
-            style={{ top: '-14px', left: '71%' }}
-          >
-            <span style={{ position: 'absolute', color: '#FB923C', fontWeight: 'bold', fontSize: '20px', top: 0, left: 0 }}>+</span>
-            <span style={{ position: 'absolute', color: '#FB923C', fontWeight: 'bold', fontSize: '14px', top: '14px', left: '14px' }}>+</span>
+        {/* 3. Card Container */}
+        <div className="max-w-7xl mx-auto px-8 relative">
+          {/* Floating Orange Decorators */}
+          <div className="absolute z-20 pointer-events-none" style={{ top: '18%', right: '30%' }}>
+            <span style={{ color: '#FB923C', fontWeight: 'bold', fontSize: '22px', position: 'absolute', top: 0, left: 0 }}>+</span>
+            <span style={{ color: '#FB923C', fontWeight: 'bold', fontSize: '15px', position: 'absolute', top: '16px', left: '16px' }}>+</span>
           </div>
 
-          {cardsData.map((card, idx) => (
-            <div
-              key={idx}
-              className={`flex flex-col flex-1 overflow-hidden rounded-2xl border border-gray-100 shadow-md ${card.isSpecial ? '-mt-10' : ''}`}
-              style={
-                card.cardBg
-                  ? { backgroundImage: `url(${card.cardBg})`, backgroundSize: 'cover', backgroundPosition: 'center' }
-                  : { backgroundColor: '#ffffff' }
-              }
-            >
-              {/* Card image — full bleed, no padding */}
-              <div className={`w-full overflow-hidden relative ${card.isSpecial ? 'h-52' : 'h-44'}`}>
-                <img
-                  src={card.imageSrc}
-                  alt={card.title}
-                  className="w-full h-full object-cover"
-                  onError={(e) => { e.target.style.display = 'none'; }}
-                />
-                {/* Fallback gray placeholder */}
-                <div className="absolute inset-0 bg-gray-200 flex items-center justify-center text-gray-400 text-xs -z-10">
-                  {card.title}
+          <div className="flex flex-row gap-5 items-start overflow-hidden py-10 justify-center">
+            {visibleCards.map((card, idx) => {
+              const isFeatured = idx === 0; // The first card in the visible set is the featured card
+              return (
+                <div
+                  key={card.title}
+                  className={`
+                    bg-white rounded-2xl border border-gray-100 overflow-hidden flex flex-col
+                    transition-all duration-500 ease-in-out flex-shrink-0
+                    ${isFeatured ? 'w-[240px] -mt-8' : 'w-[210px] mt-0'}
+                  `}
+                >
+                  {isFeatured ? (
+                    /* Featured Card: Edge-to-edge image */
+                    <div className="relative w-full h-48 bg-gray-50 overflow-hidden rounded-t-2xl">
+                      <img 
+                        src={card.image} 
+                        alt={card.title} 
+                        className="absolute inset-0 w-full h-full object-cover" 
+                      />
+                    </div>
+                  ) : (
+                    /* Normal Card: Inset image with padding */
+                    <div className="pt-3 px-3">
+                      <div className="relative w-full h-40 bg-gray-50 rounded-xl overflow-hidden">
+                        <img 
+                          src={card.image} 
+                          alt={card.title} 
+                          className="absolute inset-0 w-full h-full object-cover" 
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="p-4 flex flex-col flex-1">
+                    <h3 className="text-base font-bold text-gray-900 mb-1.5">{card.title}</h3>
+                    <p className="text-sm text-gray-500 leading-relaxed mb-3 line-clamp-2">
+                      {card.desc}
+                    </p>
+                    <div className="mt-auto">
+                      <span className="text-blue-600 text-sm font-medium cursor-pointer flex items-center gap-1 group">
+                        Show Now <span className="group-hover:translate-x-1 transition-transform">→</span>
+                      </span>
+                    </div>
+                  </div>
                 </div>
-              </div>
-
-              {/* Card body */}
-              <div
-                className="p-4 flex flex-col flex-grow"
-                style={card.cardBg ? { backgroundColor: 'rgba(255,255,255,0.90)' } : {}}
-              >
-                <h3 className="text-base font-bold text-gray-900 mb-2">{card.title}</h3>
-                <p className="text-sm text-gray-500 leading-relaxed mb-4">{card.description}</p>
-                <button className="text-blue-600 text-sm font-medium hover:underline mt-auto self-start cursor-pointer inline-flex items-center gap-1">
-                  Show Now →
-                </button>
-              </div>
-            </div>
-          ))}
+              );
+            })}
+          </div>
         </div>
 
-        {/* CAROUSEL DOTS */}
-        <div className="flex flex-row items-center justify-center gap-2 mt-8">
-          {[...Array(9)].map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setActiveDot(i)}
-              className={`rounded-full transition-all duration-300 cursor-pointer ${
-                i === activeDot ? 'w-2.5 h-2.5 bg-blue-600' : 'w-2 h-2 bg-gray-300 hover:bg-gray-400'
-              }`}
-            />
-          ))}
-        </div>
+        {/* 4. Navigation Controls */}
+        <div className="flex flex-col items-center mt-4">
+          {/* Dots */}
+          <div className="flex items-center gap-2 mb-6">
+            {cards.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => handleDotClick(idx)}
+                className={`rounded-full transition-all duration-300 ${
+                  featuredIdx === idx
+                    ? 'w-6 h-2.5 bg-blue-600'
+                    : 'w-2.5 h-2.5 bg-gray-300'
+                }`}
+                aria-label={`Go to slide ${idx + 1}`}
+              />
+            ))}
+          </div>
 
-        {/* CAROUSEL ARROWS */}
-        <div className="flex flex-row items-center justify-center gap-4 mt-3 mb-6">
-          <button className="w-9 h-9 rounded-full border border-gray-300 bg-white flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors shadow-sm cursor-pointer">
-            <ArrowLeft size={18} />
-          </button>
-          <button className="w-9 h-9 rounded-full border border-gray-300 bg-white flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors shadow-sm cursor-pointer">
-            <ArrowRight size={18} />
-          </button>
+          {/* Manual Navigation Arrows */}
+          <div className="flex gap-3">
+            <button 
+              onClick={() => handleManualNav('prev')}
+              className="w-10 h-10 rounded-full border border-gray-200 bg-white flex items-center justify-center text-gray-400 hover:text-blue-600 transition-colors"
+            >
+              <ArrowLeft size={18} />
+            </button>
+            <button 
+              onClick={() => handleManualNav('next')}
+              className="w-10 h-10 rounded-full border border-gray-200 bg-white flex items-center justify-center text-gray-400 hover:text-blue-600 transition-colors"
+            >
+              <ArrowRight size={18} />
+            </button>
+          </div>
         </div>
-
       </div>
     </section>
   );

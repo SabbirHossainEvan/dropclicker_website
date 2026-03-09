@@ -1,5 +1,3 @@
-// import LandingNavbar from "@/components/landing/LandingNavbar";
-
 import BrandLogosBar from "@/components/landing/BrandLogosBar";
 import ComparisonTable from "@/components/landing/ComparisonTable";
 import CTABanner from "@/components/landing/CTABanner";
@@ -20,16 +18,15 @@ export default function Home() {
       <LandingNavbar />
       <main>
         <HeroSection />
-        <BrandLogosBar />
         <HowItWorks></HowItWorks>
-       <ExploreCategories></ExploreCategories>
-       <FeatureSuite></FeatureSuite>
-       <ComparisonTable></ComparisonTable>
-       <TrendingMarketplace></TrendingMarketplace>
-       <JourneySection></JourneySection>
-       <TestimonialsAndFAQ></TestimonialsAndFAQ>
-       <CTABanner></CTABanner>
-       <Footer></Footer>
+        <ExploreCategories></ExploreCategories>
+        <FeatureSuite></FeatureSuite>
+        <ComparisonTable></ComparisonTable>
+        <TrendingMarketplace></TrendingMarketplace>
+        <JourneySection></JourneySection>
+        <TestimonialsAndFAQ></TestimonialsAndFAQ>
+        <CTABanner></CTABanner>
+        <Footer></Footer>
         {/* Further sections like #how-it-works can be added here */}
       </main>
     </div>

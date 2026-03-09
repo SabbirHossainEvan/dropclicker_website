@@ -1,175 +1,457 @@
 // 'use client';
-// import Link from 'next/link';
-// import { ArrowRight, Package } from 'lucide-react';
-// import ScrollingCardColumn from './ScrollingCardColumn';
-
-// const products = [
-//   { id:1, name:'3 Seater Sofa with USB Ports & Cup Holders', category:'Furniture', price:'£99.00', profit:'£19.00', rating:4.4, reviews:'22k', image:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&h=300&fit=crop' },
-//   { id:2, name:'Minimalist Oak Desk - 120cm', category:'Office', price:'£85.00', profit:'£18.00', rating:4.7, reviews:'1.2k', image:'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=400&h=300&fit=crop' },
-//   { id:3, name:'Ergonomic Velvet Armchair', category:'Furniture', price:'£120.00', profit:'£22.00', rating:4.9, reviews:'5k', image:'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=400&h=300&fit=crop' },
-//   { id:4, name:'Modern Ceramic Lamp - Matte Black', category:'Home', price:'£45.00', profit:'£12.00', rating:4.5, reviews:'900', image:'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400&h=300&fit=crop' },
-//   { id:5, name:'Designer Coffee Table', category:'Living', price:'£110.00', profit:'£25.00', rating:4.6, reviews:'12k', image:'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=400&h=300&fit=crop' },
-//   { id:6, name:'Luxury Fabric Headboard', category:'Bedroom', price:'£199.00', profit:'£40.00', rating:4.8, reviews:'3k', image:'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop' },
-// ];
+// import React from 'react';
+// import Image from 'next/image';
+// import { Package, ArrowRight, Star, Tag } from 'lucide-react';
 
 // export default function HeroSection() {
-//   return (
-//     <section className="relative overflow-hidden bg-white" style={{ minHeight: 'calc(100vh - 72px)' }}>
-//       {/* Background Gradients */}
-//       <div className="absolute inset-0 bg-gradient-to-br from-white via-white to-orange-50/70 pointer-events-none" />
-//       <div className="absolute -top-20 -right-20 w-[600px] h-[600px] bg-orange-100/40 rounded-full blur-3xl pointer-events-none" />
-//       <div className="absolute top-1/2 left-[45%] -translate-y-1/2 w-[350px] h-[550px] bg-blue-50/40 rounded-[100px] rotate-12 blur-3xl pointer-events-none" />
+//   const CardItem = ({ imgSrc }) => (
+//     <div className="bg-white rounded-3xl p-3 pb-5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100 flex flex-col w-[220px] flex-shrink-0 transition-transform hover:-translate-y-1">
+//       {/* Upper Image w/ rounded-2xl */}
+//       <div className="relative w-full h-36 rounded-2xl overflow-hidden bg-gray-50 mb-4">
+//         <Image src={imgSrc} alt="Product" fill sizes="220px" className="object-cover" />
+//         <div className="absolute bottom-2 left-2 bg-[#E1F1FF] text-blue-700 text-[11px] font-bold px-3 py-1 rounded-full shadow-sm cursor-default">
+//           Furniture
+//         </div>
+//       </div>
 
-//       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-[calc(100vh-72px)] py-12">
-        
-//         {/* LEFT: Text Content */}
-//         <div className="flex flex-col items-start max-w-xl">
-//           <div className="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 mb-8 shadow-sm">
-//             <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center">
-//               <Package size={12} strokeWidth={3} className="text-blue-600" />
+//       {/* Body */}
+//       <div className="px-1 flex flex-col">
+//         <div className="flex items-center gap-1.5 mb-1.5">
+//           <Star size={13} className="fill-yellow-400 text-yellow-400" />
+//           <span className="text-xs font-bold text-gray-800">4.4</span>
+//           <span className="text-xs text-gray-400">(22k)</span>
+//         </div>
+
+//         <h3 className="text-sm font-semibold text-gray-900 leading-tight mb-3 line-clamp-2">
+//           2 Seater Sofa with USB Ports & Cup Holders
+//         </h3>
+
+//         <div className="flex items-center gap-3">
+//           <span className="text-sm font-bold text-gray-900">£99.00</span>
+//           <span className="flex items-center gap-1 text-[11px] font-bold text-emerald-500 bg-emerald-50 px-2 py-0.5 rounded-full">
+//             <Tag size={10} /> £19.00 <span className="font-medium text-emerald-400 opacity-80">Per unit</span>
+//           </span>
+//         </div>
+//       </div>
+//     </div>
+//   );
+
+//   return (
+//     <section className="relative w-full min-h-screen pt-32 pb-20 overflow-hidden flex items-center">
+//       <style>{`
+//         @keyframes scrollUp { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+//         @keyframes scrollDown { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+//       `}</style>
+
+//       {/* BACKGROUND DECORATIONS (SVG) */}
+//       <div className="absolute inset-0 z-0 pointer-events-none w-full h-full">
+//         <svg
+//           viewBox="0 0 1440 778"
+//           fill="none"
+//           xmlns="http://www.w3.org/2000/svg"
+//           className="absolute inset-0 w-full h-full object-cover"
+//           preserveAspectRatio="xMidYMid slice"
+//         >
+//           <g clipPath="url(#clip0_2663_7245)">
+//             <rect width="1440" height="778" fill="white" />
+//             <g opacity="0.5" clipPath="url(#clip1_2663_7245)">
+//               <rect width="1440" height="778" fill="url(#paint0_radial_2663_7245)" fillOpacity="0.6" />
+//               <g opacity="0.3" filter="url(#filter0_f_2663_7245)">
+//                 <circle cx="1401" cy="-82" r="483" fill="#F97415" />
+//               </g>
+//             </g>
+//             <g filter="url(#filter1_f_2663_7245)">
+//               <circle cx="248" cy="58" r="720" fill="white" />
+//             </g>
+//             <circle cx="445.501" cy="285.501" r="433.811" transform="rotate(45 445.501 285.501)" fill="url(#paint1_linear_2663_7245)" />
+//             <rect x="595.696" y="401.123" width="220" height="220" rx="15.5" transform="rotate(-35 595.696 401.123)" fill="url(#paint2_linear_2663_7245)" stroke="url(#paint3_linear_2663_7245)" />
+//             <rect x="231.293" y="406.117" width="220" height="220" rx="15.5" transform="rotate(135 231.293 406.117)" fill="url(#paint4_linear_2663_7245)" stroke="url(#paint5_linear_2663_7245)" />
+//             <rect x="635.696" y="411.123" width="220" height="220" rx="15.5" transform="rotate(-35 635.696 411.123)" fill="url(#paint6_linear_2663_7245)" stroke="url(#paint7_linear_2663_7245)" />
+//             <rect opacity="0.6" x="177.799" y="200.928" width="321.641" height="321.641" rx="15.5" transform="rotate(-160 177.799 200.928)" fill="url(#paint8_linear_2663_7245)" fillOpacity="0.4" stroke="url(#paint9_linear_2663_7245)" />
+//           </g>
+//           <defs>
+//             <filter id="filter0_f_2663_7245" x="418" y="-1065" width="1966" height="1966" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+//               <feFlood floodOpacity="0" result="BackgroundImageFix" />
+//               <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+//               <feGaussianBlur stdDeviation="250" result="effect1_foregroundBlur_2663_7245" />
+//             </filter>
+//             <filter id="filter1_f_2663_7245" x="-772" y="-962" width="2040" height="2040" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+//               <feFlood floodOpacity="0" result="BackgroundImageFix" />
+//               <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+//               <feGaussianBlur stdDeviation="150" result="effect1_foregroundBlur_2663_7245" />
+//             </filter>
+//             <radialGradient id="paint0_radial_2663_7245" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(720 778) rotate(-90) scale(778 763)">
+//               <stop stopColor="#2D6FFC" />
+//               <stop offset="1" stopColor="#2D6FFC" stopOpacity="0" />
+//             </radialGradient>
+//             <linearGradient id="paint1_linear_2663_7245" x1="445.501" y1="-148.31" x2="445.501" y2="719.312" gradientUnits="userSpaceOnUse">
+//               <stop stopColor="white" />
+//               <stop offset="1" stopColor="white" stopOpacity="0" />
+//             </linearGradient>
+//             <linearGradient id="paint2_linear_2663_7245" x1="805.869" y1="611.869" x2="23.7144" y2="-170.286" gradientUnits="userSpaceOnUse">
+//               <stop offset="0.103843" stopColor="#397FD1" stopOpacity="0" />
+//               <stop offset="0.8" stopColor="#397FD1" />
+//             </linearGradient>
+//             <linearGradient id="paint3_linear_2663_7245" x1="816" y1="621.249" x2="195.183" y2="1.18267" gradientUnits="userSpaceOnUse">
+//               <stop offset="0.146644" stopColor="#397FD1" stopOpacity="0" />
+//               <stop offset="1" stopColor="#397FD1" stopOpacity="0.3" />
+//             </linearGradient>
+//             <linearGradient id="paint4_linear_2663_7245" x1="442.869" y1="616.986" x2="-339.286" y2="-165.168" gradientUnits="userSpaceOnUse">
+//               <stop offset="0.103843" stopColor="#397FD1" stopOpacity="0" />
+//               <stop offset="0.8" stopColor="#397FD1" />
+//             </linearGradient>
+//             <linearGradient id="paint5_linear_2663_7245" x1="453" y1="626.367" x2="-167.817" y2="6.29987" gradientUnits="userSpaceOnUse">
+//               <stop offset="0.146644" stopColor="#397FD1" stopOpacity="0" />
+//               <stop offset="1" stopColor="#397FD1" stopOpacity="0.3" />
+//             </linearGradient>
+//             <linearGradient id="paint6_linear_2663_7245" x1="845.869" y1="621.869" x2="63.7144" y2="-160.286" gradientUnits="userSpaceOnUse">
+//               <stop offset="0.103843" stopColor="#397FD1" stopOpacity="0" />
+//               <stop offset="0.8" stopColor="#397FD1" />
+//             </linearGradient>
+//             <linearGradient id="paint7_linear_2663_7245" x1="856" y1="631.249" x2="235.183" y2="11.1827" gradientUnits="userSpaceOnUse">
+//               <stop offset="0.146644" stopColor="#397FD1" stopOpacity="0" />
+//               <stop offset="1" stopColor="#397FD1" stopOpacity="0.3" />
+//             </linearGradient>
+//             <linearGradient id="paint8_linear_2663_7245" x1="485.948" y1="509.419" x2="-655.93" y2="-632.459" gradientUnits="userSpaceOnUse">
+//               <stop offset="0.103843" stopColor="#397FD1" stopOpacity="0" />
+//               <stop offset="1" stopColor="#397FD1" />
+//             </linearGradient>
+//             <linearGradient id="paint9_linear_2663_7245" x1="500.739" y1="523.114" x2="-405.601" y2="-382.131" gradientUnits="userSpaceOnUse">
+//               <stop offset="0.146644" stopColor="#397FD1" stopOpacity="0" />
+//               <stop offset="1" stopColor="#397FD1" stopOpacity="0.4" />
+//             </linearGradient>
+//             <clipPath id="clip0_2663_7245">
+//               <rect width="1440" height="778" fill="white" />
+//             </clipPath>
+//             <clipPath id="clip1_2663_7245">
+//               <rect width="1440" height="778" fill="white" />
+//             </clipPath>
+//           </defs>
+//         </svg>
+//       </div>
+
+//       <div className="relative z-10 max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+
+//         {/* ================= LEFT CONTENT ================= */}
+//         <div className="flex flex-col items-start pr-4 xl:pr-12 relative z-20">
+//           {/* Badge */}
+//           <div className="inline-flex flex-row items-center gap-2 border border-blue-100 bg-white shadow-sm rounded-full px-4 py-1.5 mb-8">
+//             <div className="w-5 h-5 bg-blue-600 rounded-full flex items-center justify-center">
+//               <Package size={12} className="text-white" strokeWidth={2.5} />
 //             </div>
-//             <span className="text-xs font-black text-gray-700 tracking-tight">Exclusive UK Suppliers</span>
+//             <span className="text-xs font-bold text-gray-700 tracking-wide uppercase">
+//               Exclusive UK Suppliers
+//             </span>
 //           </div>
 
-//           <h1 className="text-5xl xl:text-7xl font-black text-gray-900 leading-[1.05] mb-8 tracking-tighter">
-//             Your All-in-One Tool <br />
-//             for UK <span className="relative inline-block mt-2">
-//               <span className="text-blue-600">Dropshipping</span>
-//               <span className="absolute border-2 border-blue-400 border-dashed rounded-sm pointer-events-none" 
-//                     style={{ inset: '-6px 0px -4px -2px' }} />
-//               <div className="absolute -top-1.5 -left-1.5 w-2 h-2 bg-blue-400 rounded-full" />
-//               <div className="absolute -bottom-1.5 -right-1.5 w-2 h-2 bg-blue-400 rounded-full" />
-//             </span> <br />
+//           {/* Heading */}
+//           <h1 className="text-5xl lg:text-[4rem] font-bold text-slate-900 leading-[1.1] mb-6 tracking-tight">
+//             Your All-in-One Tool <br className="hidden lg:block" />
+//             for UK <span className="relative inline-block mt-3 mb-2 ml-[2px]">
+//               <span className="text-blue-500 font-medium tracking-tight">Dropshipping</span>
+
+//               {/* Highlight selection box */}
+//               <span className="absolute pointer-events-none" style={{ left: '-8px', right: '-8px', top: '-6px', bottom: '-4px' }}>
+//                 <div className="w-full h-full border-[2px] border-[#3B82F6]/60 rounded-sm" />
+//                 {/* Corner Handles */}
+//                 <div className="absolute -top-[5px] -left-[5px] w-2.5 h-2.5 bg-white border-2 border-[#3B82F6]" />
+//                 <div className="absolute -top-[5px] -right-[5px] w-2.5 h-2.5 bg-white border-2 border-[#3B82F6]" />
+//                 <div className="absolute -bottom-[5px] -left-[5px] w-2.5 h-2.5 bg-white border-2 border-[#3B82F6]" />
+//                 <div className="absolute -bottom-[5px] -right-[5px] w-2.5 h-2.5 bg-white border-2 border-[#3B82F6]" />
+//               </span>
+//             </span> <br className="hidden lg:block" />
 //             Success
 //           </h1>
 
-//           <p className="text-lg text-gray-500 leading-relaxed mb-12 max-w-[480px] font-medium">
-//             Save time and boost profits with DropClicker. Automate everything from finding high-margin UK products to fulfilling orders with 24–48 hour delivery.
+//           {/* Description */}
+//           <p className="text-lg text-slate-600 mb-10 max-w-[500px] leading-relaxed">
+//             Save time and boost profits with DropClicker. Automate everything from finding high-margin UK products to fulfilling orders with 24-48 hour delivery.
 //           </p>
 
-//           <div className="flex flex-wrap items-center gap-5">
-//             <Link href="/signup" className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-black px-10 py-5 rounded-full text-base transition-all shadow-xl shadow-blue-100 hover:-translate-y-1 active:scale-95">
-//               Join Us <ArrowRight size={20} strokeWidth={3} />
-//             </Link>
-//             <button className="inline-flex items-center bg-white border-2 border-gray-100 text-gray-800 font-bold px-10 py-5 rounded-full text-base hover:bg-gray-50 transition-all">
+//           {/* Buttons */}
+//           <div className="flex flex-col sm:flex-row items-center gap-4">
+//             <button className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-8 py-3.5 font-semibold transition-all shadow-lg shadow-blue-500/30 flex items-center gap-2 group">
+//               Join Us <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+//             </button>
+//             <button className="bg-white/80 backdrop-blur-md hover:bg-white text-slate-700 rounded-full px-8 py-3.5 font-semibold transition-all shadow-[0_4px_20px_rgb(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_4px_20px_rgb(0,0,0,0.08)]">
 //               Meet the Team
 //             </button>
 //           </div>
 //         </div>
 
-//         {/* RIGHT: Animated Card Grid */}
-//         <div className="hidden lg:grid grid-cols-3 gap-4 h-[650px] relative">
-//           <div className="absolute inset-0 bg-gradient-to-b from-white via-transparent to-orange-50/80 z-20 pointer-events-none h-full" />
-          
-//           {/* Column 1 - UP */}
-//           <ScrollingCardColumn 
-//             products={[products[0], products[3], products[5]]} 
-//             direction="up" 
-//             duration={25} 
-//           />
-//           {/* Column 2 - DOWN */}
-//           <ScrollingCardColumn 
-//             products={[products[1], products[4], products[2]]} 
-//             direction="down" 
-//             duration={30} 
-//           />
-//           {/* Column 3 - UP */}
-//           <ScrollingCardColumn 
-//             products={[products[5], products[0], products[4]]} 
-//             direction="up" 
-//             duration={22} 
-//           />
+//         {/* ================= RIGHT CONTENT (PRODUCT CARDS GRID) ================= */}
+//         <div className="relative flex justify-end h-[600px] w-full overflow-hidden">
+//           {/* Top and Bottom Fades */}
+//           <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-white to-transparent z-10 pointer-events-none" />
+//           <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white to-transparent z-10 pointer-events-none" />
+
+//           <div className="flex gap-6 justify-end relative w-full pr-4">
+//             {/* Column 1 */}
+//             <div
+//               className="flex flex-col gap-6"
+//               style={{ animation: 'scrollUp 18s linear infinite' }}
+//             >
+//               {[...Array(6)].map((_, i) => (
+//                 <CardItem key={i} imgSrc={i % 2 === 0 ? "/hero1.png" : "/hero2.png"} />
+//               ))}
+//             </div>
+
+//             {/* Column 2 (Y-offset down + down animation) */}
+//             <div
+//               className="flex flex-col gap-6 mt-10"
+//               style={{ animation: 'scrollDown 22s linear infinite' }}
+//             >
+//               {[...Array(6)].map((_, i) => (
+//                 <CardItem key={i} imgSrc={i % 2 === 0 ? "/hero2.png" : "/hero1.png"} />
+//               ))}
+//             </div>
+
+//             {/* Column 3 */}
+//             <div
+//               className="hidden sm:flex flex-col gap-6"
+//               style={{ animation: 'scrollUp 20s linear infinite' }}
+//             >
+//               {[...Array(6)].map((_, i) => (
+//                 <CardItem key={i} imgSrc={i % 2 === 0 ? "/hero1.png" : "/hero2.png"} />
+//               ))}
+//             </div>
+//           </div>
 //         </div>
+
 //       </div>
 //     </section>
 //   );
 // }
 
-'use client';
-import Link from 'next/link';
-import { ArrowRight, Package } from 'lucide-react';
-import ScrollingCardColumn from './ScrollingCardColumn';
 
-const products = [
-  { id: 1, name: '3 Seater Sofa with USB Ports & Cup Holders', category: 'Furniture', price: '£99.00', profit: '£19.00', rating: 4.4, reviews: '22k', image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400' },
-  { id: 2, name: 'Velvet Accent Armchair', category: 'Furniture', price: '£85.00', profit: '£15.00', rating: 4.8, reviews: '1.5k', image: 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=400' },
-  { id: 3, name: 'Minimalist Coffee Table', category: 'Furniture', price: '£45.00', profit: '£12.00', rating: 4.5, reviews: '800', image: 'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=400' },
-  { id: 4, name: 'Modern Oak Desk', category: 'Office', price: '£110.00', profit: '£22.00', rating: 4.7, reviews: '2k', image: 'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=400' },
-];
+import React from 'react';
+import { Package, Star, Tag, CheckCircle2 } from 'lucide-react';
+import BrandLogosBar from './BrandLogosBar';
 
-export default function HeroSection() {
-  return (
-    <section className="relative overflow-hidden bg-white min-h-[calc(100vh-72px)] flex items-center">
-      {/* ── BACKGROUND LAYER ── */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        {/* Main background gradient: White to very soft orange */}
-        <div className="absolute inset-0 bg-gradient-to-br from-white via-white to-[#fff8f1]" />
-        
-        {/* Large Decorative SVG Blob (Top Right) */}
-        <svg className="absolute -top-20 -right-20 w-[700px] h-[700px] opacity-40 blur-3xl" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-          <path fill="#FFD2A8" d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,79.6,-45.8C87.4,-32.5,90,-16.3,88.5,-0.9C87,14.6,81.4,29.2,72.4,41.4C63.4,53.6,51,63.5,37.5,70.1C24,76.7,9.3,80.1,-5.2,79.1C-19.7,78.1,-34,72.7,-46.8,64.4C-59.5,56.1,-70.6,44.9,-77.8,31.7C-84.9,18.5,-88,3.3,-85.4,-10.8C-82.7,-24.9,-74.3,-38,-63.3,-47.9C-52.2,-57.8,-38.4,-64.5,-25.1,-72.1C-11.8,-79.8,1.1,-88.4,14.6,-86.3C28.2,-84.2,30.6,-83.6,44.7,-76.4Z" transform="translate(100 100)" />
-        </svg>
-
-        {/* Rotated Rounded Rectangle (Center/Blue Accent) */}
-        <div className="absolute top-1/2 left-[45%] -translate-y-1/2 w-[400px] h-[600px] bg-blue-50/50 rounded-[100px] rotate-[15deg] blur-2xl" />
-        
-        {/* Subtle Grainy Texture Overlay */}
-        <div className="absolute inset-0 opacity-[0.03] mix-blend-multiply pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
+const ProductCard = ({ image }) => (
+  <div className="w-[220px] bg-white rounded-3xl p-3 pb-5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100 flex-shrink-0 transition-transform hover:-translate-y-1">
+    <div className="relative w-full h-36 rounded-2xl overflow-hidden bg-gray-50 mb-3">
+      <img src={image} alt="Sofa" className="w-full h-full object-cover" />
+      <span className="absolute bottom-2 left-2 bg-[#E1F1FF] text-blue-700 text-[11px] font-bold px-3 py-1 rounded-full">
+        Furniture
+      </span>
+    </div>
+    <div className="px-1 space-y-2">
+      <div className="flex items-center gap-1">
+        <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+        <span className="text-xs font-bold text-gray-900">4.4</span>
+        <span className="text-xs text-gray-400">(22k)</span>
       </div>
+      <h3 className="text-sm font-semibold text-gray-900 leading-tight line-clamp-2">
+        2 Seater Sofa with USB Ports & Cup Holders
+      </h3>
+      <div className="flex items-center justify-between pt-1">
+        <span className="text-sm font-bold text-gray-900">£99.00</span>
+        <div className="flex items-center gap-1 bg-emerald-50 text-emerald-500 px-2 py-0.5 rounded-full">
+          <Tag className="w-3 h-3" />
+          <span className="text-[10px] font-bold">£19.00 <span className="font-normal">Per unit</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+);
 
-      {/* ── CONTENT LAYER ── */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center w-full py-12">
-        <div className="max-w-xl">
-          <div className="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 mb-8 shadow-sm">
-            <div className="w-5 h-5 bg-blue-100 rounded-full flex items-center justify-center">
-              <Package size={12} strokeWidth={3} className="text-blue-600" />
+const HeroSection = () => {
+  const cards = Array(6).fill(null);
+
+  return (
+    <section className="relative w-full min-h-screen pt-32 pb-20 overflow-hidden ">
+      <style>{`
+        @keyframes scrollUp { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+        @keyframes scrollDown { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+      `}</style>
+
+      {/* BACKGROUND DECORATIONS (SVG) */}
+      <div className="absolute inset-0 z-0 pointer-events-none w-full h-full">
+        <svg
+          viewBox="0 0 1440 778"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="absolute inset-0 w-full h-full object-cover"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <g clipPath="url(#clip0_2663_7245)">
+            <rect width="1440" height="778" fill="white"/>
+            <g opacity="0.5" clipPath="url(#clip1_2663_7245)">
+              <rect width="1440" height="778" fill="url(#paint0_radial_2663_7245)" fillOpacity="0.6"/>
+              <g opacity="0.3" filter="url(#filter0_f_2663_7245)">
+                <circle cx="1401" cy="-82" r="483" fill="#F97415"/>
+              </g>
+            </g>
+            <g filter="url(#filter1_f_2663_7245)">
+              <circle cx="248" cy="58" r="720" fill="white"/>
+            </g>
+            <circle cx="445.501" cy="285.501" r="433.811" transform="rotate(45 445.501 285.501)" fill="url(#paint1_linear_2663_7245)"/>
+            <rect x="595.696" y="401.123" width="220" height="220" rx="15.5" transform="rotate(-35 595.696 401.123)" fill="url(#paint2_linear_2663_7245)" stroke="url(#paint3_linear_2663_7245)"/>
+            <rect x="231.293" y="406.117" width="220" height="220" rx="15.5" transform="rotate(135 231.293 406.117)" fill="url(#paint4_linear_2663_7245)" stroke="url(#paint5_linear_2663_7245)"/>
+            <rect x="635.696" y="411.123" width="220" height="220" rx="15.5" transform="rotate(-35 635.696 411.123)" fill="url(#paint6_linear_2663_7245)" stroke="url(#paint7_linear_2663_7245)"/>
+            <rect opacity="0.6" x="177.799" y="200.928" width="321.641" height="321.641" rx="15.5" transform="rotate(-160 177.799 200.928)" fill="url(#paint8_linear_2663_7245)" fillOpacity="0.4" stroke="url(#paint9_linear_2663_7245)"/>
+          </g>
+          <defs>
+            <filter id="filter0_f_2663_7245" x="418" y="-1065" width="1966" height="1966" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+              <feFlood floodOpacity="0" result="BackgroundImageFix"/>
+              <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+              <feGaussianBlur stdDeviation="250" result="effect1_foregroundBlur_2663_7245"/>
+            </filter>
+            <filter id="filter1_f_2663_7245" x="-772" y="-962" width="2040" height="2040" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+              <feFlood floodOpacity="0" result="BackgroundImageFix"/>
+              <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+              <feGaussianBlur stdDeviation="150" result="effect1_foregroundBlur_2663_7245"/>
+            </filter>
+            <radialGradient id="paint0_radial_2663_7245" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(720 778) rotate(-90) scale(778 763)">
+              <stop stopColor="#2D6FFC"/>
+              <stop offset="1" stopColor="#2D6FFC" stopOpacity="0"/>
+            </radialGradient>
+            <linearGradient id="paint1_linear_2663_7245" x1="445.501" y1="-148.31" x2="445.501" y2="719.312" gradientUnits="userSpaceOnUse">
+              <stop stopColor="white"/>
+              <stop offset="1" stopColor="white" stopOpacity="0"/>
+            </linearGradient>
+            <linearGradient id="paint2_linear_2663_7245" x1="805.869" y1="611.869" x2="23.7144" y2="-170.286" gradientUnits="userSpaceOnUse">
+              <stop offset="0.103843" stopColor="#397FD1" stopOpacity="0"/>
+              <stop offset="0.8" stopColor="#397FD1"/>
+            </linearGradient>
+            <linearGradient id="paint3_linear_2663_7245" x1="816" y1="621.249" x2="195.183" y2="1.18267" gradientUnits="userSpaceOnUse">
+              <stop offset="0.146644" stopColor="#397FD1" stopOpacity="0"/>
+              <stop offset="1" stopColor="#397FD1" stopOpacity="0.3"/>
+            </linearGradient>
+            <linearGradient id="paint4_linear_2663_7245" x1="442.869" y1="616.986" x2="-339.286" y2="-165.168" gradientUnits="userSpaceOnUse">
+              <stop offset="0.103843" stopColor="#397FD1" stopOpacity="0"/>
+              <stop offset="0.8" stopColor="#397FD1"/>
+            </linearGradient>
+            <linearGradient id="paint5_linear_2663_7245" x1="453" y1="626.367" x2="-167.817" y2="6.29987" gradientUnits="userSpaceOnUse">
+              <stop offset="0.146644" stopColor="#397FD1" stopOpacity="0"/>
+              <stop offset="1" stopColor="#397FD1" stopOpacity="0.3"/>
+            </linearGradient>
+            <linearGradient id="paint6_linear_2663_7245" x1="845.869" y1="621.869" x2="63.7144" y2="-160.286" gradientUnits="userSpaceOnUse">
+              <stop offset="0.103843" stopColor="#397FD1" stopOpacity="0"/>
+              <stop offset="0.8" stopColor="#397FD1"/>
+            </linearGradient>
+            <linearGradient id="paint7_linear_2663_7245" x1="856" y1="631.249" x2="235.183" y2="11.1827" gradientUnits="userSpaceOnUse">
+              <stop offset="0.146644" stopColor="#397FD1" stopOpacity="0"/>
+              <stop offset="1" stopColor="#397FD1" stopOpacity="0.3"/>
+            </linearGradient>
+            <linearGradient id="paint8_linear_2663_7245" x1="485.948" y1="509.419" x2="-655.93" y2="-632.459" gradientUnits="userSpaceOnUse">
+              <stop offset="0.103843" stopColor="#397FD1" stopOpacity="0"/>
+              <stop offset="1" stopColor="#397FD1"/>
+            </linearGradient>
+            <linearGradient id="paint9_linear_2663_7245" x1="500.739" y1="523.114" x2="-405.601" y2="-382.131" gradientUnits="userSpaceOnUse">
+              <stop offset="0.146644" stopColor="#397FD1" stopOpacity="0"/>
+              <stop offset="1" stopColor="#397FD1" stopOpacity="0.4"/>
+            </linearGradient>
+            <clipPath id="clip0_2663_7245">
+              <rect width="1440" height="778" fill="white"/>
+            </clipPath>
+            <clipPath id="clip1_2663_7245">
+              <rect width="1440" height="778" fill="white"/>
+            </clipPath>
+          </defs>
+        </svg>
+      </div>
+      
+      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center h-full">
+        
+        {/* Left Column */}
+        <div className="z-10 space-y-8">
+          <div className="inline-flex items-center gap-2 bg-white border border-blue-100 shadow-sm rounded-full px-4 py-1.5">
+            <div className="">
+              {/* <Package className="w-3 h-3 text-white" /> */}
+              <img src='https://upload.wikimedia.org/wikipedia/en/a/ae/Flag_of_the_United_Kingdom.svg' alt="UK Flag" className="w-5 h-4" />
             </div>
-            <span className="text-xs font-black text-gray-700 tracking-tight">Exclusive UK Suppliers</span>
+            <span className="text-[10px] font-bold text-gray-700 uppercase tracking-widest">Exclusive UK Suppliers</span>
           </div>
 
-          <h1 className="text-5xl lg:text-7xl font-black text-gray-900 leading-[1.05] mb-8 tracking-tighter">
+          <h1 className="text-6xl font-bold text-slate-900 leading-[1.1] tracking-tight">
             Your All-in-One Tool <br />
-            for UK <span className="relative inline-block">
-              <span className="text-blue-600">Dropshipping</span>
-              {/* The "Selection Box" dashed border */}
-              <span className="absolute border-2 border-blue-400 border-dashed rounded-sm" style={{ inset: '-6px -2px -4px -4px' }} />
-              {/* Corner handles */}
-              <div className="absolute -top-1.5 -left-1.5 w-2.5 h-2.5 bg-blue-500 rounded-full border-2 border-white shadow-sm" />
-              <div className="absolute -bottom-1.5 -right-1.5 w-2.5 h-2.5 bg-blue-500 rounded-full border-2 border-white shadow-sm" />
+            for UK <span className="relative inline-block px-2 ml-1">
+              <span className="text-blue-500 font-medium">Dropshipping</span>
+              {/* UI Selection Handles */}
+              <span className="absolute inset-0 border-[2px] border-blue-400/60 rounded-sm -m-1">
+                <span className="absolute -top-1.5 -left-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
+                <span className="absolute -top-1.5 -right-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
+                <span className="absolute -bottom-1.5 -left-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
+                <span className="absolute -bottom-1.5 -right-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
+              </span>
             </span> <br />
             Success
           </h1>
 
-          <p className="text-lg text-gray-500 mb-12 max-w-[460px] font-medium leading-relaxed">
-            Save time and boost profits with DropClicker. Automate everything from finding high-margin UK products to fulfilling orders with 24–48 hour delivery.
+          <p className="text-lg text-slate-600 leading-relaxed max-w-[500px]">
+            Save time and boost profits with DropClicker. Automate everything from finding high-margin UK products to fulfilling orders with 24-48 hour delivery.
           </p>
 
-          <div className="flex flex-wrap items-center gap-5">
-            <Link href="/signup" className="bg-blue-600 hover:bg-blue-700 text-white font-black px-10 py-5 rounded-full flex items-center gap-2 shadow-2xl shadow-blue-200 transition-all hover:-translate-y-1 active:scale-95">
-              Join Us <ArrowRight size={20} strokeWidth={3} />
-            </Link>
-            <button className="bg-white border-2 border-gray-100 text-gray-800 font-bold px-10 py-5 rounded-full hover:bg-gray-50 transition-colors">
-              Meet the Team
-            </button>
+          <div className="space-y-4">
+            <div className="flex items-center p-1.5 bg-white border border-gray-100 rounded-full shadow-xl shadow-gray-200/50 max-w-md">
+              <input 
+                type="email" 
+                placeholder="Enter your work email" 
+                className="flex-1 px-6 py-3 bg-transparent outline-none text-sm text-gray-700"
+              />
+              <button className="bg-blue-600 text-white px-8 py-3.5 rounded-full text-sm font-semibold hover:bg-blue-700 transition-colors">
+                Start your trial
+              </button>
+            </div>
+            <div className="flex gap-6 pl-4">
+              <div className="flex items-center gap-2 text-sm text-gray-500">
+                <CheckCircle2 className="w-4 h-4 text-emerald-500" /> No credit card required
+              </div>
+              <div className="flex items-center gap-2 text-sm text-gray-500">
+                <CheckCircle2 className="w-4 h-4 text-emerald-500" /> 14-day free trial
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* RIGHT SIDE: Product Columns with specific directions */}
-        <div className="hidden lg:grid grid-cols-3 gap-4 h-[650px] relative">
-          {/* Top and Bottom Fades to blend cards into background */}
-          <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-white to-transparent z-20 pointer-events-none" />
-          <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[#fff8f1] via-[#fff8f1]/80 to-transparent z-20 pointer-events-none" />
-
-          {/* Left Column - UP */}
-          <ScrollingCardColumn products={[products[0], products[1], products[2], products[3]]} direction="up" duration={22} />
+        {/* Right Column - Scrolling Cards */}
+        <div className="relative h-[650px] overflow-hidden">
+          {/* Fades */}
+          <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-white to-transparent z-20 pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white to-transparent z-20 pointer-events-none" />
           
-          {/* Middle Column - DOWN (Inverse direction) */}
-          <ScrollingCardColumn products={[products[3], products[2], products[1], products[0]]} direction="down" duration={28} />
-          
-          {/* Right Column - UP */}
-          <ScrollingCardColumn products={[products[1], products[3], products[0], products[2]]} direction="up" duration={19} />
+          <div className="flex gap-4 h-full justify-center">
+            {/* Column 1 */}
+            <div className="flex flex-col gap-4 animate-scrollUp">
+              {[...cards, ...cards].map((_, i) => (
+                <ProductCard key={i} image={i % 2 === 0 ? "/hero1.png" : "/hero2.png"} />
+              ))}
+            </div>
+            {/* Column 2 */}
+            <div className="flex flex-col gap-4 animate-scrollDown pt-10">
+              {[...cards, ...cards].map((_, i) => (
+                <ProductCard key={i} image={i % 2 !== 0 ? "/hero1.png" : "/hero2.png"} />
+              ))}
+            </div>
+            {/* Column 3 */}
+            <div className="flex flex-col gap-4 animate-scrollUp">
+              {[...cards, ...cards].map((_, i) => (
+                <ProductCard key={i} image={i % 2 === 0 ? "/hero1.png" : "/hero2.png"} />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
+
+      <style>{`
+        @keyframes scrollUp {
+          from { transform: translateY(0); }
+          to { transform: translateY(-50%); }
+        }
+        @keyframes scrollDown {
+          from { transform: translateY(-50%); }
+          to { transform: translateY(0); }
+        }
+        .animate-scrollUp { animation: scrollUp 20s linear infinite; }
+        .animate-scrollDown { animation: scrollDown 22s linear infinite; }
+      `}</style>
+
+      {/* Brand Logos Bar */}
+      <BrandLogosBar />
     </section>
   );
-}
+};
+
+export default HeroSection;
