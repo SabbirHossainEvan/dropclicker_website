@@ -22,6 +22,7 @@ export default function MyImportPage() {
       fetchImportCategories(),
       fetchImportedProducts(),
     ]).then(([shopify, cats, prods]) => {
+      // setShopifyConnected(false);
       setShopifyConnected(shopify.connected);
       setCategories(cats);
       setProducts(prods);
@@ -69,10 +70,10 @@ export default function MyImportPage() {
 
       <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5">
         {filteredProducts.map(product => (
-          <ImportProductCard 
-            key={product.id} 
-            product={product} 
-            onShare={() => setShareProduct(product)} 
+          <ImportProductCard
+            key={product.id}
+            product={product}
+            onShare={() => setShareProduct(product)}
           />
         ))}
       </div>
