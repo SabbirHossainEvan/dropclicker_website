@@ -90,6 +90,7 @@
 //   );
 // }
 
+import Image from 'next/image';
 import React from 'react';
 
 const LandingNavbar = () => {
@@ -98,12 +99,14 @@ const LandingNavbar = () => {
       <div className="bg-white/90 backdrop-blur-md border border-gray-100 shadow-sm rounded-full px-6 py-3 flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-indigo-600 rounded-lg flex items-center justify-center shadow-inner">
-             <div className="w-4 h-4 bg-white rounded-sm rotate-45" />
-          </div>
-          <span className="text-xl font-bold bg-gradient-to-r from-indigo-900 to-blue-600 bg-clip-text text-transparent">
-            DropClicker
-          </span>
+         <Image
+                   src="/Dropclicker.png"
+                   alt="DropClicker Logo"
+                   width={140}
+                   height={40}
+                   priority
+                   className="h-8 w-auto object-contain"
+                 />
         </div>
 
         {/* Links */}

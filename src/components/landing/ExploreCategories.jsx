@@ -26,6 +26,16 @@ const cards = [
     desc: "Physical therapy sessions at home for rehabilitation.",
     image: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=400",
   },
+    {
+    title: "Sports & Fitness",
+    desc: "Physical therapy sessions at home for rehabilitation.",
+    image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=80&w=400",
+  },
+  {
+    title: "Home & Kitchen",
+    desc: "Physical therapy sessions at home for rehabilitation.",
+    image: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=400",
+  },
 ];
 
 export default function ExploreCategories() {
@@ -37,7 +47,7 @@ export default function ExploreCategories() {
     if (timerRef.current) clearInterval(timerRef.current);
     timerRef.current = setInterval(() => {
       setFeaturedIdx((prev) => (prev + 1) % cards.length);
-    }, 3000);
+    }, 1800);
   }, []);
 
   useEffect(() => {
@@ -62,10 +72,8 @@ export default function ExploreCategories() {
   };
 
   // Rotate array so the card at featuredIdx is always first
-  const visibleCards = [
-    ...cards.slice(featuredIdx),
-    ...cards.slice(0, featuredIdx),
-  ];
+  const rotated = [...cards.slice(featuredIdx), ...cards.slice(0, featuredIdx)];
+  const visibleCards = rotated.slice(0, 4);
 
   return (
     <section className="relative w-full bg-white py-24 overflow-hidden" id="explore-categories ">
@@ -101,7 +109,7 @@ export default function ExploreCategories() {
         </div>
 
         {/* 3. Card Container */}
-        <div className="max-w-7xl mx-auto px-8 relative">
+        <div className="w-full max-w-[1400px] mx-auto px-12 relative">
           {/* Floating Orange Decorators */}
           <div className="absolute z-20 pointer-events-none" style={{ top: '18%', right: '30%' }}>
             <span style={{ color: '#FB923C', fontWeight: 'bold', fontSize: '22px', position: 'absolute', top: 0, left: 0 }}>+</span>
@@ -116,13 +124,13 @@ export default function ExploreCategories() {
                   key={card.title}
                   className={`
                     bg-white rounded-2xl border border-gray-100 overflow-hidden flex flex-col
-                    transition-all duration-500 ease-in-out flex-shrink-0
-                    ${isFeatured ? 'w-[240px] -mt-8' : 'w-[210px] mt-0'}
+                    transition-all duration-300 ease-in-out flex-shrink-0
+                    ${isFeatured ? 'w-[300px] -mt-10 shadow-md' : 'w-[250px] mt-0'}
                   `}
                 >
                   {isFeatured ? (
                     /* Featured Card: Edge-to-edge image */
-                    <div className="relative w-full h-48 bg-gray-50 overflow-hidden rounded-t-2xl">
+                    <div className="relative w-full h-60 bg-gray-50 overflow-hidden rounded-t-2xl">
                       <img 
                         src={card.image} 
                         alt={card.title} 
@@ -132,7 +140,7 @@ export default function ExploreCategories() {
                   ) : (
                     /* Normal Card: Inset image with padding */
                     <div className="pt-3 px-3">
-                      <div className="relative w-full h-40 bg-gray-50 rounded-xl overflow-hidden">
+                      <div className="relative w-full h-44 bg-gray-50 rounded-xl overflow-hidden">
                         <img 
                           src={card.image} 
                           alt={card.title} 
