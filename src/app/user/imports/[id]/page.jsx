@@ -23,118 +23,124 @@ export default function ImportDetailPage() {
   if (!product) return null;
 
   return (
-    <div className="max-w-6xl mx-auto space-y-8">
-      {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 text-xs font-bold">
-        <button onClick={() => router.push('/user/imports')} className="text-blue-600">My Imports</button>
-        <ChevronRight size={14} className="text-gray-400" />
-        <span className="text-gray-400">{product.name}</span>
-      </nav>
+    <div className="bg-gray-50 min-h-screen">
+      <div className="max-w-[1100px] mx-auto px-4 sm:px-6 py-5 space-y-0">
+        {/* Breadcrumb */}
+        <nav className="flex items-center gap-2 text-xs text-blue-500 font-medium mb-4">
+          <span className="cursor-pointer">Home Goods</span>
+          <ChevronRight size={12} className="text-gray-400" />
+          <span className="cursor-pointer">Furniture</span>
+        </nav>
 
-      <div className="bg-white rounded-[32px] border border-gray-100 p-8 shadow-sm grid lg:grid-cols-3 gap-10">
-        {/* Left: Gallery */}
-        <div className="space-y-4">
-          <div className="aspect-square rounded-3xl overflow-hidden border border-gray-50">
-            <img src={product.images[activeImg]} className="w-full h-full object-cover" />
-          </div>
-          <div className="flex gap-3">
-            {product.images.map((img, i) => (
-              <button 
-                key={i} 
-                onClick={() => setActiveImg(i)}
-                className={`w-20 h-20 rounded-xl overflow-hidden border-2 transition-all ${activeImg === i ? 'border-blue-600' : 'border-transparent opacity-50'}`}
-              >
-                <img src={img} className="w-full h-full object-cover" />
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Center: Info */}
-        <div className="space-y-6">
-          <h1 className="text-2xl font-black text-gray-900 leading-tight">{product.name}</h1>
-          <div className="flex items-center gap-2">
-            <div className="flex gap-0.5">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} size={16} className={i < 4 ? "fill-yellow-400 text-yellow-400" : "text-gray-200"} />
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 mb-6 grid lg:grid-cols-[auto_1fr_auto] gap-6">
+          {/* Left: Gallery */}
+          <div className="w-full lg:w-[200px] flex-shrink-0">
+            <div className="aspect-square rounded-2xl overflow-hidden border border-gray-100 mb-3">
+              <img src={product.images[activeImg]} className="w-full h-full object-cover" />
+            </div>
+            <div className="flex gap-2">
+              {product.images.map((img, i) => (
+                <button
+                  key={i}
+                  onClick={() => setActiveImg(i)}
+                  className={`w-[66px] h-[56px] rounded-xl overflow-hidden border-2 transition-all ${activeImg === i ? 'border-blue-500' : 'border-transparent opacity-60'}`}
+                >
+                  <img src={img} className="w-full h-full object-cover" />
+                </button>
               ))}
             </div>
-            <span className="text-sm font-bold text-gray-400">{product.rating} ({product.reviews})</span>
           </div>
-          <div className="text-4xl font-black text-gray-900">£{product.price.toFixed(2)}</div>
-          
-          <div className="bg-[#F0FDF4] border border-[#DCFCE7] rounded-2xl p-4 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="bg-white p-2 rounded-xl text-green-600 shadow-sm"><TrendingUp size={20} /></div>
-              <div>
-                <p className="text-sm font-bold text-green-700">Your Profit</p>
-                <p className="text-[10px] text-green-600 font-bold uppercase">Margin: {product.marginPercent}%</p>
+
+          {/* Center: Info */}
+          <div className="space-y-3">
+            <h1 className="text-xl font-bold text-gray-900 leading-tight">{product.name}</h1>
+            <div className="flex items-center gap-2 mb-3">
+              <div className="flex gap-0.5">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={14} className={i < 4 ? "fill-yellow-400 text-yellow-400" : "text-gray-200"} />
+                ))}
               </div>
+              <span className="text-xs text-gray-500 font-semibold">{product.rating} (124)</span>
             </div>
-            <div className="text-right">
-              <p className="text-xl font-black text-green-700">£{product.profitPerUnit.toFixed(2)}</p>
-              <p className="text-[10px] text-gray-400 font-bold">PER UNIT</p>
-            </div>
-          </div>
+            <div className="text-2xl font-bold text-gray-900 mb-4">£{product.price.toFixed(2)}</div>
 
-          <div className="flex gap-3">
-            <button onClick={() => setShareProduct(product)} className="flex-1 py-4 border border-gray-200 rounded-2xl font-bold flex items-center justify-center gap-2 text-gray-700 hover:bg-gray-50 transition-all">
-              <Share2 size={18} /> Share
-            </button>
-            <button className="flex-[2] py-4 bg-blue-600 text-white rounded-2xl font-bold shadow-lg shadow-blue-100 hover:bg-blue-700 transition-all">
-              + Import to My Store
-            </button>
-          </div>
-        </div>
-
-        {/* Right: Perks */}
-        <div className="bg-gray-50 rounded-3xl p-6 space-y-6">
-          {product.perks.map((perk, i) => {
-            const Icon = iconMap[perk.icon];
-            return (
-              <div key={i} className="flex gap-4">
-                <div className={`${perk.bg} ${perk.color} p-2.5 rounded-xl h-fit`}><Icon size={20} /></div>
+            <div className="bg-green-50 border border-green-100 rounded-xl p-3.5 mb-6 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="bg-white p-1.5 rounded-lg text-green-600 shadow-sm flex items-center justify-center">
+                  <TrendingUp size={18} />
+                </div>
                 <div>
-                  <h4 className="font-bold text-gray-900 text-sm">{perk.title}</h4>
-                  <p className="text-xs text-gray-400 leading-relaxed">{perk.desc}</p>
+                  <p className="text-xs font-bold text-green-700">Your Profit</p>
+                  <p className="text-[10px] text-green-600 font-medium leading-none mt-0.5">Margin: 4%</p>
                 </div>
               </div>
-            );
-          })}
-        </div>
-      </div>
+              <div className="text-right">
+                <p className="text-base font-bold text-green-700">£16.00</p>
+                <p className="text-[10px] text-gray-400 font-medium">Per unit</p>
+              </div>
+            </div>
 
-      {/* Tabs */}
-      <div className="border-b border-gray-100 flex gap-10">
-        {['Description', 'You May Also Like'].map((tab) => (
-          <button 
-            key={tab}
-            onClick={() => setActiveTab(tab === 'Description' ? 'description' : 'related')}
-            className={`pb-4 text-sm font-bold transition-all border-b-2 ${
-              (activeTab === 'description' && tab === 'Description') || (activeTab === 'related' && tab === 'You May Also Like')
-              ? 'border-gray-900 text-gray-900' : 'border-transparent text-gray-400'
-            }`}
-          >
-            {tab}
-          </button>
-        ))}
-      </div>
-
-      <div className="pb-20">
-        {activeTab === 'description' ? (
-          <p className="text-sm text-gray-500 leading-relaxed whitespace-pre-line max-w-4xl">
-            {product.description}
-          </p>
-        ) : (
-          <div className="grid grid-cols-4 gap-6">
-            {product.relatedProducts.map(p => (
-              <ImportProductCard key={p.id} product={p} onShare={() => setShareProduct(p)} />
-            ))}
+            <div className="flex gap-2">
+              <button
+                onClick={() => setShareProduct(product)}
+                className="px-4 py-2.5 border border-gray-200 rounded-xl text-sm font-semibold flex items-center gap-2 text-gray-700 hover:bg-gray-50 transition-all"
+              >
+                <Share2 size={18} className="text-gray-600" /> Share
+              </button>
+              <button className="flex-[2] py-2.5 bg-blue-600 text-white rounded-xl text-sm font-bold shadow-md shadow-blue-100 hover:bg-blue-700 transition-all">
+                Import to My Store
+              </button>
+            </div>
           </div>
-        )}
-      </div>
 
-      {shareProduct && <ShareModal product={shareProduct} onClose={() => setShareProduct(null)} />}
+          {/* Right: Perks */}
+          <div className="w-full lg:w-[200px] flex-shrink-0 bg-gray-50/50 rounded-2xl p-4 space-y-4">
+            {product.perks.map((perk, i) => {
+              const Icon = iconMap[perk.icon];
+              return (
+                <div key={i} className="flex gap-3">
+                  <div className={`${perk.bg} ${perk.color} w-9 h-9 items-center justify-center flex rounded-xl flex-shrink-0`}><Icon size={18} /></div>
+                  <div>
+                    <h4 className="font-bold text-gray-900 text-xs">{perk.title}</h4>
+                    <p className="text-[11px] text-gray-500 leading-relaxed mt-0.5">{perk.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Tabs */}
+        <div className="mt-5 mb-0 border-b border-gray-200 flex gap-8">
+          {['Description', 'You May Also Like'].map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab === 'Description' ? 'description' : 'related')}
+              className={`pb-3 text-sm font-semibold transition-all border-b-2 ${(activeTab === 'description' && tab === 'Description') || (activeTab === 'related' && tab === 'You May Also Like')
+                  ? 'border-gray-900 text-gray-900' : 'border-transparent text-gray-400'
+                }`}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+
+        <div className="py-5">
+          {activeTab === 'description' ? (
+            <div className="max-w-4xl text-sm text-gray-600 leading-relaxed whitespace-pre-line">
+              {product.description}
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {product.relatedProducts.concat(product.relatedProducts.slice(0, 4)).map((p, i) => (
+                <ImportProductCard key={`${p.id}-${i}`} product={p} onShare={() => setShareProduct(p)} />
+              ))}
+            </div>
+          )}
+        </div>
+
+        {shareProduct && <ShareModal product={shareProduct} onClose={() => setShareProduct(null)} />}
+      </div>
     </div>
   );
 }

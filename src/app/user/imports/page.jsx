@@ -2,7 +2,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { checkShopifyConnection, fetchImportCategories, fetchImportedProducts } from '@/services/userImportsService';
 import ShopifyEmptyState from '@/components/user-dashboard/user-imports/ShopifyEmptyState';
-import ImportCategoryBar from '@/components/user-dashboard/user-products/CategoryBar'; // Custom version below
+import ImportCategoryBar from '@/components/user-dashboard/user-imports/ImportCategoryBar';
 import ImportToolbar from '@/components/user-dashboard/user-imports/ImportToolbar';
 import ImportProductCard from '@/components/user-dashboard/user-imports/ImportProductCard';
 import ShareModal from '@/components/user-dashboard/user-imports/ShareModal';
@@ -22,8 +22,8 @@ export default function MyImportPage() {
       fetchImportCategories(),
       fetchImportedProducts(),
     ]).then(([shopify, cats, prods]) => {
-      // setShopifyConnected(false);
-      setShopifyConnected(shopify.connected);
+      setShopifyConnected(false);
+      // setShopifyConnected(shopify.connected);
       setCategories(cats);
       setProducts(prods);
     }).finally(() => setLoading(false));
@@ -48,27 +48,14 @@ export default function MyImportPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <section>
-        <h1 className="text-xl font-bold text-gray-900 mb-4">Category</h1>
-        <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
-          {categories.map(cat => (
-            <button
-              key={cat.id}
-              onClick={() => setActiveCategory(cat.id)}
-              className="relative w-36 h-28 rounded-2xl overflow-hidden flex-shrink-0 group"
-            >
-              <img src={cat.image} className="absolute inset-0 w-full h-full object-cover transition-transform group-hover:scale-110" />
-              <div className={`absolute inset-0 ${activeCategory === cat.id ? 'bg-black/20' : 'bg-black/40'}`} />
-              <span className="absolute bottom-3 left-3 text-white text-xs font-bold">{cat.label}</span>
-            </button>
-          ))}
-        </div>
-      </section>
+    <div className="w-full">
+      <ImportCategoryBar activeCategory={activeCategory} onSelect={setActiveCategory} />
 
-      <ImportToolbar searchQuery={searchQuery} onSearch={setSearchQuery} count={filteredProducts.length} />
+      <div className="mb-5">
+        <ImportToolbar searchQuery={searchQuery} onSearch={setSearchQuery} count={filteredProducts.length} />
+      </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5">
+      <div className="mt-5 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
         {filteredProducts.map(product => (
           <ImportProductCard
             key={product.id}
