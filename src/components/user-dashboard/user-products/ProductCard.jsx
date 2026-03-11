@@ -4,14 +4,14 @@ import Link from 'next/link';
 
 export default function ProductCard({ product }) {
   return (
-    <Link href={`/user/products/${product.id}`} className="group h-full">
+    <Link href={`/user/products/${product.id}`} className="group h-full flex flex-col">
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden 
-        hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 h-full flex flex-col">
+        transition-all duration-300 flex flex-col hover:-translate-y-0.5 hover:shadow-md">
 
-        <div className="relative w-full" style={{ paddingBottom: '75%' }}>
+        <div className="relative w-full pb-[75%] rounded-2xl overflow-hidden">
           <img src={product.image} alt={product.name} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
           <span className="absolute bottom-2.5 left-2.5 bg-blue-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg">
-            {product.categoryLabel}
+            {product.categoryLabel || 'Furniture'}
           </span>
           {product.isNew && (
             <span className="absolute top-2.5 right-2.5 bg-white border border-gray-200 text-gray-700 text-[10px] font-semibold px-2 py-0.5 rounded-full shadow-sm">
@@ -20,14 +20,14 @@ export default function ProductCard({ product }) {
           )}
         </div>
 
-        <div className="p-3.5 flex flex-col flex-1">
+        <div className="p-3.5 flex flex-col">
           <div className="flex items-center gap-1.5 mb-1.5">
-            <Star size={12} className="fill-yellow-400 text-yellow-400" />
-            <span className="text-[11px] font-bold text-gray-800">{product.rating}</span>
-            <span className="text-[11px] text-gray-400">({product.reviews >= 1000 ? `${(product.reviews / 1000).toFixed(0)}k` : product.reviews})</span>
+            <Star size={11} className="fill-yellow-400 text-yellow-400" />
+            <span className="text-[11px] font-bold text-gray-800">{product.rating || '4.4'}</span>
+            <span className="text-[11px] text-gray-400">({product.reviews >= 1000 ? `${(product.reviews / 1000).toFixed(0)}k` : product.reviews || '22k'})</span>
           </div>
 
-          <h3 className="text-[13px] font-bold text-gray-900 leading-snug line-clamp-2 mb-3 flex-1 group-hover:text-blue-600">
+          <h3 className="text-[13px] font-bold text-gray-900 leading-snug line-clamp-2 mb-2 group-hover:text-blue-600">
             {product.name}
           </h3>
 
