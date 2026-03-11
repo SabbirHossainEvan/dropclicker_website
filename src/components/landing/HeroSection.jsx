@@ -3,7 +3,7 @@ import { Package, Star, Tag, CheckCircle2 } from 'lucide-react';
 import BrandLogosBar from './BrandLogosBar';
 
 const ProductCard = ({ image }) => (
-  <div className="w-[220px] bg-white rounded-3xl p-3 pb-5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100 flex-shrink-0 transition-transform hover:-translate-y-1">
+  <div className="w-[180px] bg-white rounded-3xl p-3 pb-5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100 flex-shrink-0 transition-transform hover:-translate-y-1">
     <div className="relative w-full h-36 rounded-2xl overflow-hidden bg-gray-50 mb-3">
       <img src={image} alt="Sofa" className="w-full h-full object-cover" />
       <span className="absolute bottom-2 left-2 bg-[#E1F1FF] text-blue-700 text-[11px] font-bold px-3 py-1 rounded-full">
@@ -141,16 +141,71 @@ const HeroSection = () => {
 
           <h1 className="text-6xl font-bold text-slate-900 leading-[1.1] tracking-tight">
             Your All-in-One Tool <br />
-            for UK <span className="relative inline-block px-2 ml-1">
-              <span className="text-blue-500 font-medium">Dropshipping</span>
-              {/* UI Selection Handles */}
-              <span className="absolute inset-0 border-[2px] border-blue-400/60 rounded-sm -m-1">
-                <span className="absolute -top-1.5 -left-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
-                <span className="absolute -top-1.5 -right-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
-                <span className="absolute -bottom-1.5 -left-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
-                <span className="absolute -bottom-1.5 -right-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
-              </span>
-            </span> <br />
+            for UK
+       
+<span className="relative inline-block px-2 ml-1">
+  
+  {/* SVG Background */}
+  <svg
+    className="absolute left-1/2 -translate-x-1/2 -bottom-6 w-[400px] h-[120px] mt-10 z-0 pointer-events-none"
+    viewBox="0 0 416 109"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <g opacity="0.6" filter="url(#filter0_g_2685_16522)">
+      <rect x="52" y="52" width="312" height="5" fill="#3786FB" />
+    </g>
+    <defs>
+      <filter
+        id="filter0_g_2685_16522"
+        x="0"
+        y="0"
+        width="416"
+        height="109"
+        filterUnits="userSpaceOnUse"
+        colorInterpolationFilters="sRGB"
+      >
+        <feFlood floodOpacity="0" result="BackgroundImageFix"/>
+        <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.3333333432674408 0.3333333432674408"
+          numOctaves="3"
+          seed="8811"
+        />
+        <feDisplacementMap
+          in="shape"
+          scale="104"
+          xChannelSelector="R"
+          yChannelSelector="G"
+          result="displacedImage"
+          width="100%"
+          height="100%"
+        />
+        <feMerge result="effect1_texture_2685_16522">
+          <feMergeNode in="displacedImage"/>
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  {/* Text */}
+  <span className="relative z-10 text-blue-500 font-medium">
+    Dropshipping
+  </span>
+
+  {/* UI Selection Handles */}
+  <span className="absolute inset-0 border-[2px] border-blue-400/60 rounded-sm -m-1">
+    <span className="absolute -top-1.5 -left-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
+    <span className="absolute -top-1.5 -right-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
+    <span className="absolute -bottom-1.5 -left-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
+    <span className="absolute -bottom-1.5 -right-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
+  </span>
+
+</span>
+
+
+            <br />
             Success
           </h1>
 
