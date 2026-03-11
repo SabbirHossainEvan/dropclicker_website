@@ -34,7 +34,7 @@ const HeroSection = () => {
   const cards = Array(6).fill(null);
 
   return (
-    <section className="relative w-full min-h-screen pt-32 pb-20 overflow-hidden ">
+    <section className="relative w-full min-h-screen pt-23 pb-0 overflow-hidden ">
       <style>{`
         @keyframes scrollUp { from { transform: translateY(0); } to { transform: translateY(-50%); } }
         @keyframes scrollDown { from { transform: translateY(-50%); } to { transform: translateY(0); } }
@@ -142,67 +142,67 @@ const HeroSection = () => {
           <h1 className="text-6xl font-bold text-slate-900 leading-[1.1] tracking-tight">
             Your All-in-One Tool <br />
             for UK
-       
-<span className="relative inline-block px-2 ml-1">
-  
-  {/* SVG Background */}
-  <svg
-    className="absolute left-1/2 -translate-x-1/2 -bottom-6 w-[400px] h-[120px] mt-10 z-0 pointer-events-none"
-    viewBox="0 0 416 109"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <g opacity="0.6" filter="url(#filter0_g_2685_16522)">
-      <rect x="52" y="52" width="312" height="5" fill="#3786FB" />
-    </g>
-    <defs>
-      <filter
-        id="filter0_g_2685_16522"
-        x="0"
-        y="0"
-        width="416"
-        height="109"
-        filterUnits="userSpaceOnUse"
-        colorInterpolationFilters="sRGB"
-      >
-        <feFlood floodOpacity="0" result="BackgroundImageFix"/>
-        <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-        <feTurbulence
-          type="fractalNoise"
-          baseFrequency="0.3333333432674408 0.3333333432674408"
-          numOctaves="3"
-          seed="8811"
-        />
-        <feDisplacementMap
-          in="shape"
-          scale="104"
-          xChannelSelector="R"
-          yChannelSelector="G"
-          result="displacedImage"
-          width="100%"
-          height="100%"
-        />
-        <feMerge result="effect1_texture_2685_16522">
-          <feMergeNode in="displacedImage"/>
-        </feMerge>
-      </filter>
-    </defs>
-  </svg>
 
-  {/* Text */}
-  <span className="relative z-10 text-blue-500 font-medium">
-    Dropshipping
-  </span>
+            <span className="relative inline-block px-2 ml-1">
 
-  {/* UI Selection Handles */}
-  <span className="absolute inset-0 border-[2px] border-blue-400/60 rounded-sm -m-1">
-    <span className="absolute -top-1.5 -left-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
-    <span className="absolute -top-1.5 -right-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
-    <span className="absolute -bottom-1.5 -left-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
-    <span className="absolute -bottom-1.5 -right-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
-  </span>
+              {/* SVG Background */}
+              <svg
+                className="absolute left-1/2 -translate-x-1/2 -bottom-6 w-[400px] h-[120px] mt-10 z-0 pointer-events-none"
+                viewBox="0 0 416 109"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g opacity="0.6" filter="url(#filter0_g_2685_16522)">
+                  <rect x="52" y="52" width="312" height="5" fill="#3786FB" />
+                </g>
+                <defs>
+                  <filter
+                    id="filter0_g_2685_16522"
+                    x="0"
+                    y="0"
+                    width="416"
+                    height="109"
+                    filterUnits="userSpaceOnUse"
+                    colorInterpolationFilters="sRGB"
+                  >
+                    <feFlood floodOpacity="0" result="BackgroundImageFix" />
+                    <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+                    <feTurbulence
+                      type="fractalNoise"
+                      baseFrequency="0.3333333432674408 0.3333333432674408"
+                      numOctaves="3"
+                      seed="8811"
+                    />
+                    <feDisplacementMap
+                      in="shape"
+                      scale="104"
+                      xChannelSelector="R"
+                      yChannelSelector="G"
+                      result="displacedImage"
+                      width="100%"
+                      height="100%"
+                    />
+                    <feMerge result="effect1_texture_2685_16522">
+                      <feMergeNode in="displacedImage" />
+                    </feMerge>
+                  </filter>
+                </defs>
+              </svg>
 
-</span>
+              {/* Text */}
+              <span className="relative z-10 text-blue-500 font-medium">
+                Dropshipping
+              </span>
+
+              {/* UI Selection Handles */}
+              <span className="absolute inset-0 border-[2px] border-blue-400/60 rounded-sm -m-1">
+                <span className="absolute -top-1.5 -left-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
+                <span className="absolute -top-1.5 -right-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
+                <span className="absolute -bottom-1.5 -left-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
+                <span className="absolute -bottom-1.5 -right-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
+              </span>
+
+            </span>
 
 
             <br />
@@ -245,19 +245,19 @@ const HeroSection = () => {
             {/* Column 1 */}
             <div className="flex flex-col gap-4 animate-scrollUp">
               {[...cards, ...cards].map((_, i) => (
-                <ProductCard key={i} image={i % 2 === 0 ? "/hero1.png" : "/hero2.png"} />
+                <ProductCard key={i} image={i % 2 === 0 ? "/hero.png" : "/hero.png"} />
               ))}
             </div>
             {/* Column 2 */}
             <div className="flex flex-col gap-4 animate-scrollDown pt-10">
               {[...cards, ...cards].map((_, i) => (
-                <ProductCard key={i} image={i % 2 !== 0 ? "/hero1.png" : "/hero2.png"} />
+                <ProductCard key={i} image={i % 2 !== 0 ? "/hero.png" : "/hero.png"} />
               ))}
             </div>
             {/* Column 3 */}
             <div className="flex flex-col gap-4 animate-scrollUp">
               {[...cards, ...cards].map((_, i) => (
-                <ProductCard key={i} image={i % 2 === 0 ? "/hero1.png" : "/hero2.png"} />
+                <ProductCard key={i} image={i % 2 === 0 ? "/hero.png" : "/hero.png"} />
               ))}
             </div>
           </div>

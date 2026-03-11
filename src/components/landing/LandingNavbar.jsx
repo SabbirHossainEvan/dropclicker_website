@@ -91,6 +91,7 @@
 // }
 
 import Image from 'next/image';
+import Link from 'next/link';
 import React from 'react';
 
 const LandingNavbar = () => {
@@ -99,14 +100,16 @@ const LandingNavbar = () => {
       <div className="bg-white/90 backdrop-blur-md border border-gray-100 shadow-sm rounded-full px-6 py-3 flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-center gap-2">
-         <Image
-                   src="/Dropclicker.png"
-                   alt="DropClicker Logo"
-                   width={140}
-                   height={40}
-                   priority
-                   className="h-8 w-auto object-contain"
-                 />
+          <Link href="/">
+            <Image
+              src="/Dropclicker.png"
+              alt="DropClicker Logo"
+              width={140}
+              height={40}
+              priority
+              className="h-8 w-auto object-contain cursor-pointer"
+            />
+          </Link>
         </div>
 
         {/* Links */}
@@ -120,10 +123,12 @@ const LandingNavbar = () => {
 
         {/* CTA */}
         <div className="flex items-center gap-6">
-          <button className="text-sm font-semibold text-blue-600 hover:text-blue-700">Log In</button>
-          <button className="bg-blue-600 text-white px-6 py-2.5 rounded-full text-sm font-semibold shadow-lg shadow-blue-200 hover:bg-blue-700 transition-all">
+          <Link href="/" className="text-sm font-semibold text-blue-600 hover:text-blue-700">
+            Log In
+          </Link>
+          <Link href="/signup" className="flex items-center justify-center bg-blue-600 text-white px-6 py-2.5 rounded-full text-sm font-semibold shadow-lg shadow-blue-200 hover:bg-blue-700 transition-all">
             Sign Up
-          </button>
+          </Link>
         </div>
       </div>
     </nav>
