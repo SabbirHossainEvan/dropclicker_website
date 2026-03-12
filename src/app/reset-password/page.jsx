@@ -23,7 +23,7 @@ export default function ResetPasswordPage() {
     console.log('Resetting password to:', password);
     setIsSuccess(true);
     setTimeout(() => {
-      router.push('/');
+      router.push('/login');
     }, 3000);
   };
 

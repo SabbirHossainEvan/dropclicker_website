@@ -27,7 +27,7 @@ export default function ForgotPasswordPage() {
       <div className="w-full max-w-[500px] bg-white rounded-[32px] shadow-2xl p-8 lg:p-12 relative z-10 border border-white/50 backdrop-blur-sm">
         
         <div className="mb-8">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-blue-600 transition-colors mb-6">
+          <Link href="/login" className="inline-flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-blue-600 transition-colors mb-6">
             <ArrowLeft size={16} />
             Back to Login
           </Link>
@@ -64,7 +64,7 @@ export default function ForgotPasswordPage() {
 
         <p className="mt-8 text-center text-sm font-medium text-gray-500">
           Remembered your password?{' '}
-          <Link href="/" className="text-blue-600 hover:text-blue-700 font-bold hover:underline">
+          <Link href="/login" className="text-blue-600 hover:text-blue-700 font-bold hover:underline">
             Login here
           </Link>
         </p>

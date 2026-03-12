@@ -126,10 +126,9 @@ export default function TrendingMarketplace() {
           ))}
         </div>
 
-        {/* SEE MORE LINK — Pointing to login page */}
         <div className="flex justify-center mt-10">
           <Link
-            href="/"
+            href="/login"
             className="flex items-center gap-2 px-8 py-3 rounded-full border border-gray-200 bg-white text-sm font-semibold text-gray-700 hover:border-blue-400 hover:text-blue-600 transition-all shadow-sm hover:shadow-md group"
           >
             See More <ChevronRight size={16} className="transition-transform group-hover:translate-x-1" />
