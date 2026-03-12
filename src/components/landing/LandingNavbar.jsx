@@ -57,7 +57,7 @@ const LandingNavbar = () => {
           </Link>
           <Link href="/signup" className="flex items-center justify-center bg-blue-600 text-white px-6 py-2.5 rounded-full text-sm font-semibold shadow-lg shadow-blue-200 hover:bg-blue-700 transition-all">
             Sign Up
-          </button>
+          </Link>
         </div>
       </div>
     </nav>
