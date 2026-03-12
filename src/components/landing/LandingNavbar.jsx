@@ -20,6 +20,7 @@ const LandingNavbar = () => {
               className="h-8 w-auto object-contain"
             />
           </Link>
+
         </div>
 
         {/* Links */}

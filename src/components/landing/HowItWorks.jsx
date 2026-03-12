@@ -76,30 +76,30 @@ import { Zap, RefreshCw, ShoppingCart, ShieldCheck, ArrowRight } from 'lucide-re
 
 export default function HowItWorks() {
   const features = [
-    { 
-      icon: <Zap size={20} className="text-blue-600" />, 
-      title: "One-click product imports", 
-      bg: "bg-blue-100" 
+    {
+      icon: <Zap size={20} className="text-blue-600" />,
+      title: "One-click product imports",
+      bg: "bg-blue-100"
     },
-    { 
-      icon: <RefreshCw size={20} className="text-orange-500" />, 
-      title: "Real-time inventory sync", 
-      bg: "bg-orange-100" 
+    {
+      icon: <RefreshCw size={20} className="text-orange-500" />,
+      title: "Real-time inventory sync",
+      bg: "bg-orange-100"
     },
-    { 
-      icon: <ShoppingCart size={20} className="text-blue-600" />, 
-      title: "Automatic order fulfillment", 
-      bg: "bg-blue-100" 
+    {
+      icon: <ShoppingCart size={20} className="text-blue-600" />,
+      title: "Automatic order fulfillment",
+      bg: "bg-blue-100"
     },
-    { 
-      icon: <ShieldCheck size={20} className="text-green-600" />, 
-      title: "UK VAT compliance built-in", 
-      bg: "bg-green-100" 
+    {
+      icon: <ShieldCheck size={20} className="text-green-600" />,
+      title: "UK VAT compliance built-in",
+      bg: "bg-green-100"
     },
   ];
 
   return (
-    <section className="relative w-full bg-white overflow-hidden py-10" id="how-it-works">
+    <section className="relative w-full bg-white overflow-hidden" id="how-it-works">
       {/* Background Grid Layer */}
       <div
         className="absolute inset-0 z-0 pointer-events-none opacity-40"
@@ -111,18 +111,21 @@ export default function HowItWorks() {
 
       {/* Main Content Container */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
-        <div className="w-full lg:w-1/2 flex flex-col items-start py-24 max-w-[480px]">
+        <div className="relative w-full lg:w-1/2 flex flex-col items-start py-14 max-w-[480px]">
           {/* Section Label Badge */}
-          <div className="border border-gray-200 rounded-full px-3 py-1 text-xs text-gray-500 bg-white shadow-sm mb-4">
+          <div className="border border-gray-200 rounded-full px-3 py-1 text-xs text-[#0C0407] bg-white shadow-sm mb-4">
             How It Works
           </div>
 
+          {/* Floating Icon */}
+          <img src="/image2.png" alt="icon" className="absolute top-25 right-0 w-12 h-12 object-contain" />
+
           {/* Heading */}
-          <h2 className="text-4xl font-bold text-gray-900 leading-tight mb-4">
+          <h2 className="text-3xl font-bold text-gray-900 leading-tight mb-4">
             Run your store on autopilot
           </h2>
 
-          {/* Description */}
+
           <p className="text-sm text-gray-500 max-w-md mb-8 leading-relaxed">
             Connect your store, import products from verified UK suppliers, and let our system handle orders, tracking, and inventory automatically.
           </p>
@@ -142,7 +145,7 @@ export default function HowItWorks() {
           </div>
 
           {/* CTA Button */}
-          <button className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-6 py-3.5 mt-10 font-semibold flex items-center gap-2 transition-colors shadow-lg shadow-blue-200">
+          <button className="bg-[#2D6FFC] hover:bg-blue-600 text-white rounded-full px-6 py-3.5 mt-10 font-semibold flex items-center gap-2 transition-colors shadow-lg shadow-blue-200">
             Join Us Free Trial <ArrowRight size={18} />
           </button>
         </div>

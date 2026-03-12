@@ -33,7 +33,7 @@ export default function FeatureSuite() {
   ];
 
   return (
-    <section className="relative w-full bg-white py-24 overflow-hidden" id="features">
+    <section className="relative w-full bg-white py-12 overflow-hidden" id="features">
       {/* GRID BACKGROUND — FULL OPACITY CSS VERSION */}
       <div
         className="absolute inset-0 z-0 pointer-events-none opacity-40"
@@ -44,7 +44,7 @@ export default function FeatureSuite() {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6">
-        
+
         {/* SECTION HEADER — REFINED SIZES */}
         <div className="text-center mb-16 relative z-10">
           <span className="inline-block border border-gray-300 rounded-full px-4 py-1 text-xs text-gray-500 bg-white mb-5">
@@ -62,7 +62,7 @@ export default function FeatureSuite() {
 
         {/* CENTERED CONTAINER */}
         <div className="relative max-w-[520px] mx-auto px-8">
-          
+
           {/* VERTICAL DASHED LINE */}
           <div
             className="absolute z-0 pointer-events-none"
@@ -77,8 +77,8 @@ export default function FeatureSuite() {
 
           <div className="flex flex-col">
             {features.map((feature, idx) => (
-              <div 
-                key={idx} 
+              <div
+                key={idx}
                 className={`relative z-10 flex flex-row items-start gap-6 ${idx < features.length - 1 ? 'mb-16' : ''}`}
               >
                 {/* ICON BOX — SQUIRCLE SHAPE */}

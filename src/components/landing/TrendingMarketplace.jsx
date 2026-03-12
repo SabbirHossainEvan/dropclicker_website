@@ -1,8 +1,7 @@
-
-
 'use client';
 
-import React from 'react';
+import Link from 'next/link';
+import { ChevronRight } from 'lucide-react';
 
 /**
  * TrendingMarketplace Component
@@ -12,10 +11,9 @@ import React from 'react';
  */
 
 // 1. DEMO DATA ARRAY — EASY TO REPLACE WITH API LATER
-const DEMO_PRODUCTS = Array.from({ length: 12 }, (_, i) => ({
+const DEMO_PRODUCTS = Array.from({ length: 16 }, (_, i) => ({
   id: i + 1,
-  // Using verified local paths from HeroSection; falls back to placeholder if missing
-  image: i % 2 === 0 ? "/landingpagecard.png" : "/landingpagecard.png",
+  image: "/landingpagecard.png",
   category: "Furniture",
   rating: 4.4,
   reviews: "22k",
@@ -24,23 +22,24 @@ const DEMO_PRODUCTS = Array.from({ length: 12 }, (_, i) => ({
   profitPerUnit: 19.00,
 }));
 
+const INITIAL_COUNT = 4;
+
 // 2. PRODUCT CARD COMPONENT — INLINE FOR PIXEL-PERFECT CONTROL
 function ProductCard({ product }) {
   return (
     <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden flex flex-col transition-shadow hover:shadow-md">
-      
-      {/* IMAGE AREA WITH OVERLAY BADGE */}
+      {/* IMAGE AREA */}
       <div className="relative w-full aspect-[4/3] bg-gray-50 overflow-hidden">
         <img
           src={product.image}
           alt={product.name}
           className="absolute inset-0 w-full h-full object-cover"
           // Fallback mechanism to ensure the grid never looks broken
-          onError={(e) => { 
-            e.currentTarget.src = 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=400&q=80'; 
+          onError={(e) => {
+            e.currentTarget.src = 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=400&q=80';
           }}
         />
-        
+
         {/* CATEGORY BADGE — Bottom-left overlay exactly as seen in screenshot */}
         <div className="absolute bottom-3 left-3 bg-[#BAE6FD] text-[#0369A1] text-[10px] font-bold px-3 py-1 rounded-lg">
           {product.category}
@@ -49,7 +48,7 @@ function ProductCard({ product }) {
 
       {/* CARD CONTENT */}
       <div className="p-4 flex flex-col gap-1.5">
-        
+
         {/* RATING ROW */}
         <div className="flex items-center gap-1">
           <span className="text-yellow-400 text-xs">★</span>
@@ -67,17 +66,17 @@ function ProductCard({ product }) {
           <span className="text-base font-bold text-gray-900">
             £{product.price.toFixed(2)}
           </span>
-          
+
           {/* PROFIT BADGE — Green with trending icon */}
           <span className="flex items-center gap-1 bg-emerald-50 text-emerald-600 text-[10px] font-bold px-2 py-1 rounded-lg">
-            <svg 
-              width="12" 
-              height="12" 
-              viewBox="0 0 24 24" 
-              fill="none" 
-              stroke="currentColor" 
-              strokeWidth="3" 
-              strokeLinecap="round" 
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinecap="round"
               strokeLinejoin="round"
             >
               <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
@@ -94,10 +93,12 @@ function ProductCard({ product }) {
 
 // 3. MAIN SECTION COMPONENT
 export default function TrendingMarketplace() {
+  const visibleProducts = DEMO_PRODUCTS.slice(0, INITIAL_COUNT);
+
   return (
-    <section className="relative w-full bg-white overflow-hidden py-20 border-t border-gray-50">
-      
-      {/* FAINT CSS GRID BACKGROUND — Matches site-wide aesthetic */}
+    <section className="relative w-full bg-white overflow-hidden py-12 border-t border-gray-50">
+
+      {/* FAINT CSS GRID BACKGROUND */}
       <div
         className="absolute inset-0 z-0 pointer-events-none opacity-40"
         style={{
@@ -107,8 +108,8 @@ export default function TrendingMarketplace() {
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 w-full">
-        
-        {/* SECTION HEADER — Centered and compact */}
+
+        {/* SECTION HEADER */}
         <div className="text-center mb-12">
           <h2 className="text-3xl font-extrabold text-[#111827] tracking-tight mb-3">
             Trending Marketplace
@@ -118,12 +119,23 @@ export default function TrendingMarketplace() {
           </p>
         </div>
 
-        {/* RESPONSIVE GRID — 1 col mobile, 2 col tablet, 4 col desktop */}
+        {/* PRODUCT GRID */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {DEMO_PRODUCTS.map((product) => (
+          {visibleProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
+
+        {/* SEE MORE LINK — Pointing to login page */}
+        <div className="flex justify-center mt-10">
+          <Link
+            href="/"
+            className="flex items-center gap-2 px-8 py-3 rounded-full border border-gray-200 bg-white text-sm font-semibold text-gray-700 hover:border-blue-400 hover:text-blue-600 transition-all shadow-sm hover:shadow-md group"
+          >
+            See More <ChevronRight size={16} className="transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
+
       </div>
     </section>
   );
