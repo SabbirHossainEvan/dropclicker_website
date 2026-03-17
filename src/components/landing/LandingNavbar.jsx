@@ -91,22 +91,22 @@ const LandingNavbar = () => {
               </Link>
             ))}
           </div>
-          
+
           <div className="flex flex-col gap-3 pt-2">
             <Link
               href="/login"
-            onClick={() => setIsMenuOpen(false)}
-            className="w-full text-center py-3 text-sm font-semibold text-blue-600 border border-blue-100 rounded-2xl hover:bg-blue-50 transition-colors"
-          >
-            Log In
-          </Link>
-          <Link
-            href="/signup"
-            onClick={() => setIsMenuOpen(false)}
-            className="w-full text-center bg-blue-600 text-white py-3 rounded-2xl text-sm font-semibold shadow-lg shadow-blue-200 hover:bg-blue-700 transition-all"
-          >
-            Sign Up
-          </Link>
+              onClick={() => setIsMenuOpen(false)}
+              className="w-full text-center py-3 text-sm font-semibold text-blue-600 border border-blue-100 rounded-2xl hover:bg-blue-50 transition-colors"
+            >
+              Log In
+            </Link>
+            <Link
+              href="/signup"
+              onClick={() => setIsMenuOpen(false)}
+              className="w-full text-center bg-blue-600 text-white py-3 rounded-2xl text-sm font-semibold shadow-lg shadow-blue-200 hover:bg-blue-700 transition-all"
+            >
+              Sign Up
+            </Link>
           </div>
         </div>
       )}
