@@ -7,6 +7,8 @@ import OrdersTable from '@/components/user-dashboard/user-orders/OrdersTable';
 import SupplierDetailsPanel from '@/components/user-dashboard/user-orders/SupplierDetailsPanel';
 import CompletePaymentModal from '@/components/user-dashboard/user-orders/CompletePaymentModal';
 import { fetchOrderStats, fetchOrders, fetchSupplierDetails, exportOrders } from '@/services/userOrdersService';
+import CreateOrderModal from '@/components/user-dashboard/user-orders/CreateOrderModal';
+
 
 export default function UserOrdersPage() {
   const [stats, setStats] = useState([]);
@@ -19,6 +21,8 @@ export default function UserOrdersPage() {
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [supplierDetails, setSupplierDetails] = useState(null);
   const [loadingSupplier, setLoadingSupplier] = useState(false);
+  const [showCreateOrder, setShowCreateOrder] = useState(false);
+
 
   useEffect(() => {
     Promise.all([fetchOrderStats(), fetchOrders()])
@@ -72,9 +76,13 @@ export default function UserOrdersPage() {
           >
             <Plus size={15} /> Export
           </button>
-          <button className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-5 py-2.5 text-sm font-black shadow-lg shadow-blue-100 transition-all active:scale-95">
+          <button 
+            onClick={() => setShowCreateOrder(true)}
+            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-5 py-2.5 text-sm font-black shadow-lg shadow-blue-100 transition-all active:scale-95"
+          >
             <Plus size={15} strokeWidth={3} /> Create order
           </button>
+
         </div>
       </div>
 
@@ -125,6 +133,12 @@ export default function UserOrdersPage() {
           }} 
         />
       )}
+      {/* Create Order Modal */}
+      <CreateOrderModal 
+        isOpen={showCreateOrder} 
+        onClose={() => setShowCreateOrder(false)} 
+      />
     </div>
+
   );
 }
