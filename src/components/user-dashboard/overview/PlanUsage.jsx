@@ -2,6 +2,8 @@
 
 'use client';
 
+import GradientButton from "../GradientButton";
+
 export default function PlanUsage({ planUsage }) {
   if (!planUsage) return null;
 
@@ -19,12 +21,14 @@ export default function PlanUsage({ planUsage }) {
               <span>{usage.label}</span>
               <span>{usage.percent}%</span>
             </div>
-            <div className="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
+            <div className="w-full h-[30px] bg-gray-100 rounded-full overflow-hidden">
               <div
                 className="h-full rounded-full transition-all duration-700"
                 style={{
                   width: `${usage.percent}%`,
-                  background: 'linear-gradient(90deg, #3b82f6, #2563eb)'
+                  // background: 'linear-gradient(90deg, #3b82f6, #2563eb)',
+backgroundColor: '#1093F1',
+height: '30px',
                 }}
               />
             </div>
@@ -32,12 +36,14 @@ export default function PlanUsage({ planUsage }) {
         ))}
       </div>
 
-      <button
+      {/* <button
         className="w-full py-4 rounded-xl text-white font-bold text-sm shadow-lg shadow-blue-100 transition-all active:scale-[0.98] cursor-pointer"
-        style={{ background: 'linear-gradient(135deg, #3b82f6, #2563eb)' }}
+        style={{ background: 'linear-gradient(135deg, #0F73F7, #3A8FFF, #0F73F7)',
+  boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.25), inset 0 -1px 0 rgba(0,0,0,0.15)' }}
       >
         Upgrade Plan
-      </button>
+      </button>  */}
+   <GradientButton className="font-medium text-[18px] w-full py-4">Upgrade Plan</GradientButton>
     </div>
   );
 }

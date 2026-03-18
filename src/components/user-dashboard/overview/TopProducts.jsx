@@ -19,9 +19,9 @@ export default function TopProducts({ products }) {
               </div>
               <span className="text-sm font-bold text-gray-900 flex-shrink-0 text-right">{product.revenue}</span>
             </div>
-            <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+            <div className="w-full h-[8px] bg-gray-100 rounded-full overflow-hidden">
               <div
-                className="h-full bg-blue-600 rounded-full transition-all duration-1000"
+                className="h-full bg-gradient-to-br from-[#0F73F7] via-[#3A8FFF] to-[#0F73F7] rounded-full transition-all duration-1000"
                 style={{ width: `${product.barWidth}%` }}
               />
             </div>
