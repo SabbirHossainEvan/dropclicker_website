@@ -7,9 +7,9 @@ export const revenueData = {
 };
 
 export const statsData = [
-  { id: 1, label: 'Total Products', value: '85,420', icon: 'Package', color: 'blue', trend: null },
-  { id: 2, label: 'Total Orders', value: '5,420', icon: 'ShoppingCart', color: 'green', trend: '+12' },
-  { id: 3, label: 'Active Orders', value: '85,420', icon: 'Package', color: 'orange', trend: '+12' },
+  { id: 1, label: 'Total Products', value: '85,420', icon: 'TotalProducts', color: 'blue', trend: null },
+  { id: 2, label: 'Total Orders', value: '5,420', icon: 'TotalOrders', color: 'green', trend: '+12' },
+  { id: 3, label: 'Active Orders', value: '85,420', icon: 'ActiveOrders', color: 'orange', trend: '+12' },
 ];
 
 export const growthTrendData = [
