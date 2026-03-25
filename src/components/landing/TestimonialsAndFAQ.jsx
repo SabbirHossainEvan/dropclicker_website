@@ -5,7 +5,7 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronRight, MessageSquare, Star, ArrowLeft, ArrowRight } from 'lucide-react';
 
-// TESTIMONIALS — replace with API fetch later
+
 const DEMO_TESTIMONIALS = [
   {
     id: 1,
@@ -36,7 +36,7 @@ const DEMO_TESTIMONIALS = [
   }
 ];
 
-// FAQ — replace with API fetch or CMS later
+
 const DEMO_FAQ = [
   {
     id: 1,

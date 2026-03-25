@@ -238,7 +238,7 @@ const HeroSection = () => {
         {/* Right Column - Scrolling Cards */}
         <div className="relative h-[650px] overflow-hidden">
           {/* Fades */}
-          <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-white to-transparent z-20 pointer-events-none" />
+          <div className="absolute top-0 left-0 w-full h-32  z-20 pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-full h-32  z-20 pointer-events-none" />
 
           <div className="flex gap-4 h-full justify-center">
