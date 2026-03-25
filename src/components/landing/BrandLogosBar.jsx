@@ -72,7 +72,7 @@ const brands = [
 
 const BrandLogosBar = () => {
   return (
-    <div className="relative border-y border-gray-100 py-6 overflow-hidden bg-white/50 backdrop-blur-sm mt-1">
+    <div className="relative  py-2 overflow-hidden  mt-1">
       {/* Edge Fades */}
       <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-white via-white/80 to-transparent z-10" />
       <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-white via-white/80 to-transparent z-10" />

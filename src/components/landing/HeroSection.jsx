@@ -34,7 +34,7 @@ const HeroSection = () => {
   const cards = Array(6).fill(null);
 
   return (
-    <section className="relative w-full min-h-screen pt-23 pb-0 overflow-hidden ">
+    <section className="relative w-full  pt-23 pb-0 overflow-hidden ">
       <style>{`
         @keyframes scrollUp { from { transform: translateY(0); } to { transform: translateY(-50%); } }
         @keyframes scrollDown { from { transform: translateY(-50%); } to { transform: translateY(0); } }
@@ -239,7 +239,7 @@ const HeroSection = () => {
         <div className="relative h-[650px] overflow-hidden">
           {/* Fades */}
           <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-white to-transparent z-20 pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white to-transparent z-20 pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-full h-32  z-20 pointer-events-none" />
 
           <div className="flex gap-4 h-full justify-center">
             {/* Column 1 */}

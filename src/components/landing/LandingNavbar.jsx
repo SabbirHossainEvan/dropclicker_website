@@ -19,17 +19,17 @@ const LandingNavbar = () => {
 
   return (
     <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl">
-      <div className="bg-white/90 backdrop-blur-md border border-gray-100 shadow-sm rounded-full px-6 py-3 flex items-center justify-between relative">
+      <div className="bg-white/90 backdrop-blur-md border border-gray-100 shadow-sm rounded-xl px-6 py-1 flex items-center justify-between relative">
         {/* Logo */}
         <div className="flex items-center gap-2">
           <Link href="/">
             <Image
               src="/Dropclicker.png"
               alt="Dropclicker Logo"
-              width={140}
-              height={40}
+              width={180}
+              height={80}
               priority
-              className="h-8 w-auto object-contain"
+              className="h-12 w-auto object-contain"
             />
           </Link>
 
