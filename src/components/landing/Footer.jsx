@@ -15,13 +15,11 @@ export default function Footer() {
             <Image
               src="/logo.png"
               alt="DropClicker"
-              width={28}
-              height={28}
+              width={140}
+              height={34}
               className="object-contain"
             />
-            <span className="text-xl font-bold tracking-tight">
-              DropClicker
-            </span>
+
           </Link>
           <p className="text-gray-400 text-sm max-w-[220px] mb-6 leading-relaxed">
             The all-in-one automation tool for UK dropshipping success. Fast shipping, high margins, zero hassle.
@@ -77,7 +75,7 @@ export default function Footer() {
       {/* Bottom Bar */}
       <div className="max-w-7xl mx-auto px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-4">
         <p className="text-sm text-gray-500">
-          © 2025 DropClicker. All rights reserved.
+          © 2026 DropClicker. All rights reserved.
         </p>
         <div className="flex items-center gap-6">
           <Link href="#" className="text-sm text-gray-400 hover:text-white transition-colors">Privacy</Link>
