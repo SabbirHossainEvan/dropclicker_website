@@ -37,11 +37,11 @@ export default function LoginPage() {
           <div className="relative z-10">
             <Link href="/" className="inline-block mb-12">
               <Image
-                src="/Dropclicker.png"
+                src="/logo.png"
                 alt="DropClicker Logo"
                 width={160}
                 height={40}
-                className="brightness-0 invert object-contain h-10 w-auto"
+                className="  object-contain h-10 w-auto"
               />
             </Link>
 

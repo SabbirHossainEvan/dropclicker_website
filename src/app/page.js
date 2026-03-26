@@ -2,6 +2,7 @@ import BrandLogosBar from "@/components/landing/BrandLogosBar";
 import ComparisonTable from "@/components/landing/ComparisonTable";
 import CTABanner from "@/components/landing/CTABanner";
 import ExploreCategories from "@/components/landing/ExploreCategories";
+import FAQ from "@/components/landing/FAQ";
 import FeatureSuite from "@/components/landing/FeatureSuite";
 import Footer from "@/components/landing/Footer";
 import HeroSection from "@/components/landing/HeroSection";
@@ -26,7 +27,7 @@ export default function Home() {
         <TrendingMarketplace></TrendingMarketplace>
         <JourneySection></JourneySection>
         <InfluencerTestimonials></InfluencerTestimonials>
-        {/* <TestimonialsAndFAQ></TestimonialsAndFAQ> */}
+        <FAQ></FAQ>        {/* <TestimonialsAndFAQ></TestimonialsAndFAQ> */}
         <CTABanner></CTABanner>
         <Footer></Footer>
         {/* Further sections like #how-it-works can be added here */}
