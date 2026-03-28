@@ -5,34 +5,43 @@ const CATEGORIES = [
   { id: 'all', label: 'All Categories', icon: 'ShoppingCart' },
   { id: 'toys', label: 'Toys & Hobbies', icon: 'Gamepad2' },
   { id: 'home-garden', label: 'Home & Garden', icon: 'Home' },
-  { id: 'tools', label: 'Home Improvements & Tools', icon: 'Wrench' },
+  { id: 'tools', label: 'Tools', icon: 'Wrench' },
   { id: 'outdoors', label: 'Outdoors', icon: 'Umbrella' },
   { id: 'sports', label: 'Sports & Fitness', icon: 'CircleDot' },
   { id: 'pets', label: 'Pets', icon: 'PawPrint' },
-  { id: 'electronics', label: 'Electronics & Gadgets', icon: 'Smartphone' },
-  { id: 'clothing', label: 'Clothing, Shoes & Jewelry', icon: 'Shirt' },
-  { id: 'beauty', label: 'Beauty & Personal Care', icon: 'Sparkles' },
-  { id: 'automotive', label: 'Automotive & Motorcycle', icon: 'Car' },
-  { id: 'other', label: 'Other Category', icon: 'Package' },
+  { id: 'electronics', label: 'Electronics', icon: 'Smartphone' },
+  { id: 'clothing', label: 'Clothing', icon: 'Shirt' },
+  { id: 'beauty', label: 'Beauty & Care', icon: 'Sparkles' },
+  { id: 'automotive', label: 'Automotive', icon: 'Car' },
+  { id: 'other', label: 'Other', icon: 'Package' },
 ];
 
 export default function CategoryBar({ activeCategory, onSelect }) {
   return (
-    <div className="w-full">
-      <h2 className="text-xl font-bold text-gray-900 mb-5">Category</h2>
-      <div className="flex gap-6 overflow-x-auto pb-4 
-        [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+    <div className="w-full px-4 lg:px-6 pt-5 pb-4">
+      <h2 className="text-xl font-bold text-gray-900 mb-4">Category</h2>
+      <div className="grid grid-cols-6 lg:grid-cols-12 gap-2">
         {CATEGORIES.map(cat => {
           const Icon = Icons[cat.icon] || Icons.Package;
           const isActive = activeCategory === cat.id;
           return (
-            <button key={cat.id} onClick={() => onSelect(cat.id)}
-              className="flex flex-col items-center gap-2 min-w-fit flex-shrink-0 group">
-              <div className={`w-14 h-14 rounded-full flex items-center justify-center transition-all duration-200 group-hover:bg-gray-200 ${isActive ? 'bg-gray-200' : 'bg-gray-100'}`}>
-                <Icon size={22} strokeWidth={1.5} className="text-gray-600" />
+            <button
+              key={cat.id}
+              onClick={() => onSelect(cat.id)}
+              className="flex flex-col items-center gap-1.5 group"
+            >
+              <div className={`w-full aspect-square max-w-[52px] mx-auto rounded-full flex items-center justify-center transition-all duration-200
+                ${isActive ? 'bg-blue-100 ring-2 ring-blue-400' : 'bg-gray-100 group-hover:bg-gray-200'}`}
+              >
+                <Icon
+                  size={20}
+                  strokeWidth={1.5}
+                  className={isActive ? 'text-blue-600' : 'text-gray-500'}
+                />
               </div>
-              <span className={`text-[11px] text-center leading-tight max-w-[72px]
-                ${isActive ? 'font-semibold text-gray-800' : 'font-normal text-gray-500'}`}>
+              <span className={`text-[10px] text-center leading-tight w-full truncate px-0.5
+                ${isActive ? 'font-semibold text-blue-600' : 'font-normal text-gray-500'}`}
+              >
                 {cat.label}
               </span>
             </button>
