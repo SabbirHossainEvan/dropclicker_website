@@ -12,7 +12,7 @@ const StepIndicator = ({ currentStep }) => {
   ];
 
   return (
-    <div className="w-full flex items-center mb-8">
+    <div className="w-full flex flex-wrap lg:flex-nowrap items-center gap-y-4 mb-8">
       {steps.map((step, index) => {
         const stepNumber = index + 1;
         const isCompleted = stepNumber < currentStep;
@@ -20,29 +20,27 @@ const StepIndicator = ({ currentStep }) => {
 
         return (
           <React.Fragment key={index}>
-            <div className="flex items-center gap-2.5 flex-shrink-0">
+            <div className="flex items-center gap-2 flex-shrink-0">
               <div
-                className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300
-                  ${isCompleted
-                    ? 'bg-green-500 text-white'
-                    : isCurrent
-                    ? 'bg-blue-600 text-white ring-4 ring-blue-100'
-                    : 'bg-gray-100 text-gray-400 border border-gray-200'}
+                className={`w-[22px] h-[22px] rounded-full flex items-center justify-center text-[#F9FAFB] text-xs font-bold transition-all duration-300
+                  ${stepNumber === 1 || isCompleted
+                    ? 'bg-[#00B67A]'
+                    : 'bg-[#93A3B4]'}
                 `}
               >
-                {isCompleted ? <Check size={15} strokeWidth={3} /> : stepNumber}
+                {stepNumber === 1 || isCompleted ? <Check size={14} strokeWidth={3.5} /> : stepNumber}
               </div>
-              <span className={`text-xs font-semibold whitespace-nowrap transition-colors duration-300
-                ${isCurrent ? 'text-gray-900' : isCompleted ? 'text-gray-600' : 'text-gray-400'}
+              <span className={`text-[14px] font-medium whitespace-nowrap transition-colors duration-300
+                ${stepNumber === 1 || isCompleted ? 'text-[#1F2937]' : 'text-[#93A3B4]'}
               `}>
                 {step}
               </span>
             </div>
 
             {index < steps.length - 1 && (
-              <div className="flex-1 mx-3 h-[1.5px] bg-gray-200 min-w-[20px]">
+              <div className="hidden lg:block flex-1 mx-4 h-[2px] bg-[#E5E7EB] min-w-[20px]">
                 <div
-                  className={`h-full bg-blue-500 transition-all duration-500 ${isCompleted ? 'w-full' : 'w-0'}`}
+                  className={`h-full bg-[#00B67A] transition-all duration-500 ${isCompleted ? 'w-full' : 'w-0'}`}
                 ></div>
               </div>
             )}

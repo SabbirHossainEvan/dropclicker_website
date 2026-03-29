@@ -104,7 +104,7 @@ const StoreBuilderPage = () => {
 
             <div className="flex flex-col gap-8 items-start mt-4">
               {/* Form Panel */}
-              <div className="w-full bg-white rounded-3xl border border-gray-100 shadow-sm p-8 max-h-[calc(100vh-280px)] overflow-y-auto no-scrollbar">
+              <div className="w-full bg-white rounded-[12px] border border-gray-200 shadow-sm p-4 md:p-8 overflow-visible">
                 {currentStep === 1 && (
                   <Step1_StoreSettings
                     onContinue={nextStep}
