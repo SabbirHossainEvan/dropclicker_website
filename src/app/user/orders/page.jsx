@@ -98,8 +98,11 @@ export default function UserOrdersPage() {
       <OrdersTable 
         orders={filteredOrders} 
         onView={handleViewOrder} 
-        onPay={(order) => { 
-          handleViewOrder(order);
+        onPay={async (order) => { 
+          setLoadingSupplier(true);
+          const details = await fetchSupplierDetails(order.id);
+          setSupplierDetails(details);
+          setLoadingSupplier(false);
           setShowPaymentModal(true); 
         }} 
       />

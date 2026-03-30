@@ -5,7 +5,14 @@ import { X, Mail, Phone, MapPin, MessageSquare, CreditCard, ChevronRight } from 
 export default function SupplierDetailsPanel({ supplier, onClose, onPayOrder, loading }) {
   const [activeTab, setActiveTab] = useState('overview');
 
-  if (!supplier && loading) return null;
+  if (loading || !supplier) {
+    return (
+      <div className="fixed right-0 top-0 h-full w-full max-w-[420px] bg-white shadow-2xl z-40 flex flex-col items-center justify-center p-10">
+        <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin" />
+        <p className="mt-4 text-sm font-bold text-gray-400">Loading order details...</p>
+      </div>
+    );
+  }
 
   return (
     <div className={`fixed right-0 top-0 h-full w-full max-w-[420px] bg-white shadow-2xl z-40 flex flex-col transition-transform duration-300 transform translate-x-0`}>
