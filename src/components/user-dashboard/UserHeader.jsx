@@ -125,7 +125,7 @@
 
 
 'use client';
-import { Search, Bell } from 'lucide-react';
+import { Search, Bell, Menu } from 'lucide-react';
 import { useUserNavigation } from '@/context/UserNavigationContext';
 
 export default function UserHeader() {
@@ -135,18 +135,31 @@ export default function UserHeader() {
   return (
     <header className="flex items-center justify-between gap-3 px-4 py-3 bg-white rounded-2xl border border-gray-100 shadow-sm mb-4 sm:mb-6">
 
-      {/* Search Bar */}
-      <div className="flex items-center gap-2.5 flex-1 min-w-0 border border-gray-200 rounded-xl px-3 py-2"
-        style={{
-          boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)'
-        }}
-      >
-        <Search size={16} className="text-gray-400 flex-shrink-0" />
+      {/* Left: Hamburger (mobile only) + Search Bar */}
+      <div className="flex items-center gap-2.5 flex-1 min-w-0">
+        
+        {/* Mobile Sidebar Toggle — Visible only on small screens */}
+        <button
+          onClick={() => setSidebarOpen(true)}
+          className="lg:hidden flex h-9 w-9 items-center justify-center rounded-xl border border-gray-200 text-gray-500 hover:bg-gray-50 hover:text-gray-700 transition-colors flex-shrink-0"
+          aria-label="Open menu"
+        >
+          <Menu size={18} strokeWidth={2} />
+        </button>
+
+        {/* Search Bar */}
+        <div className="flex items-center gap-2.5 flex-1 max-w-full min-w-0 border border-gray-200 rounded-xl px-3 py-2"
+          style={{
+            boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)'
+          }}
+        >
+          <Search size={16} className="text-gray-400 flex-shrink-0" />
         <input
           type="text"
           placeholder="Search products"
           className="w-full text-sm text-gray-700 placeholder-gray-400 bg-transparent outline-none"
         />
+      </div>
       </div>
 
       {/* Right: Shopify Badge + Bell */}

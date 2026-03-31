@@ -4,10 +4,6 @@ import React from 'react';
 import { Search, Bell, Menu } from 'lucide-react';
 import { useNavigation } from '@/context/NavigationContext';
 
-/**
- * ADMIN DASHBOARD HEADER (src/components/dashboard/Header.jsx)
- * Visuals synced with UserHeader, but uses Admin 'NavigationContext'.
- */
 export default function Header() {
   const { setSidebarOpen } = useNavigation();
   const isConnected = true;
@@ -67,3 +63,4 @@ export default function Header() {
     </header>
   );
 }
+
