@@ -4,7 +4,7 @@ import { useState, useMemo, useEffect } from 'react';
 import { collectionStatusOptions, collectionTypeOptions } from '@/data/collectionsData';
 
 export default function CreateCollectionModal({ isOpen, onClose }) {
-  const [form, setForm] = useState({ name: '', desc: '', banner: '', status: 'Active', type: 'Manual' });
+  const [form, setForm] = useState({ name: '', desc: '', banner: '', status: 'Active', type: 'Manual', products: 'Furniture' });
   const [isRendered, setIsRendered] = useState(false);
 
   useEffect(() => {
@@ -35,7 +35,6 @@ export default function CreateCollectionModal({ isOpen, onClose }) {
         <div className="px-8 py-6 border-b border-gray-100 flex items-center justify-between bg-white shrink-0">
           <div>
             <h2 className="text-xl font-bold text-gray-900">Create Collection</h2>
-            <p className="text-xs text-gray-400 mt-1 font-medium italic">Create a new product group for your store</p>
           </div>
           <button onClick={onClose} className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-50 rounded-full transition-all">
             <X size={20} />
@@ -47,10 +46,9 @@ export default function CreateCollectionModal({ isOpen, onClose }) {
           
           {/* Collection Image */}
           <div className="space-y-3">
-            <label className="text-[13px] font-bold text-gray-700 uppercase tracking-wider">Collection Image</label>
-            <div className="w-24 h-24 border-2 border-dashed border-gray-100 rounded-2xl flex flex-col items-center justify-center cursor-pointer hover:border-blue-400 hover:bg-blue-50/30 group transition-all gap-2 bg-gray-50/50">
+            <label className="text-[13px] font-bold text-gray-700 uppercase tracking-wider">Banar Image</label>
+            <div className="w-24 h-24 border-2 border-dashed border-gray-200 rounded-2xl flex flex-col items-center justify-center cursor-pointer hover:border-blue-400 hover:bg-blue-50/30 group transition-all gap-2 bg-gray-50/50">
               <Plus className="text-gray-300 group-hover:text-blue-500 transition-colors" size={24} />
-              <span className="text-[11px] font-bold text-gray-400 group-hover:text-blue-500 uppercase">Upload</span>
             </div>
           </div>
 
@@ -58,21 +56,39 @@ export default function CreateCollectionModal({ isOpen, onClose }) {
           <div className="space-y-6">
             <div className="space-y-2">
               <label className="text-[13px] font-bold text-gray-700 uppercase tracking-wider">
-                Collection Name <span className="text-red-500">*</span>
+                Collection Name *
               </label>
               <input
                 type="text" 
-                placeholder="e.g. Summer Essentials 2024"
+                placeholder="Announcement title"
                 className="w-full border border-gray-200 rounded-xl px-4 py-3 text-[13px] outline-none focus:ring-4 focus:ring-blue-500/5 focus:border-blue-400 placeholder:text-gray-300 transition-all font-medium"
                 value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
               />
+            </div>
+
+            {/* Add Products Dropdown */}
+            <div className="space-y-2">
+              <label className="text-[13px] font-bold text-gray-700 uppercase tracking-wider">Add Products</label>
+              <div className="relative">
+                <select 
+                  className="w-full border border-gray-100 rounded-xl px-4 py-3 text-[13px] font-bold outline-none appearance-none bg-[#F4FAFF] cursor-pointer focus:ring-4 focus:ring-blue-500/5 focus:border-blue-400 transition-all text-gray-700 shadow-sm" 
+                  value={form.products} 
+                  onChange={(e) => setForm({ ...form, products: e.target.value })}
+                >
+                  <option value="Furniture">Furniture</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Clothing">Clothing</option>
+                  <option value="Home Decor">Home Decor</option>
+                </select>
+                <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" size={16} />
+              </div>
             </div>
 
             <div className="space-y-2">
               <label className="text-[13px] font-bold text-gray-700 uppercase tracking-wider">Description</label>
               <textarea
                 rows={5} 
-                placeholder="Describe your collection..."
+                placeholder="Announcement message"
                 className="w-full border border-gray-200 rounded-xl px-4 py-3 text-[13px] font-medium outline-none focus:ring-4 focus:ring-blue-500/5 focus:border-blue-400 placeholder:text-gray-300 transition-all resize-none"
                 value={form.desc} onChange={(e) => setForm({ ...form, desc: e.target.value })}
               />
@@ -82,7 +98,7 @@ export default function CreateCollectionModal({ isOpen, onClose }) {
               <label className="text-[13px] font-bold text-gray-700 uppercase tracking-wider">Banner Image URL</label>
               <input
                 type="text" 
-                placeholder="https://example.com/banner.jpg"
+                placeholder="/page or https://..."
                 className="w-full border border-gray-200 rounded-xl px-4 py-3 text-[13px] font-medium outline-none focus:ring-4 focus:ring-blue-500/5 focus:border-blue-400 placeholder:text-gray-300 transition-all"
                 value={form.banner} onChange={(e) => setForm({ ...form, banner: e.target.value })}
               />
@@ -130,9 +146,9 @@ export default function CreateCollectionModal({ isOpen, onClose }) {
             </button>
             <button
               disabled={!isValid}
-              className={`py-3.5 rounded-xl text-[13px] font-bold transition-all active:scale-[0.98] ${isValid ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20 hover:bg-blue-700' : 'bg-gray-100 text-gray-400 cursor-not-allowed'}`}
+              className={`py-3.5 rounded-xl text-[13px] font-bold transition-all active:scale-[0.98] ${isValid ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20 hover:bg-blue-700' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}`}
             >
-              Save Collection
+              Save
             </button>
           </div>
         </div>
