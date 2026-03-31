@@ -55,13 +55,13 @@ export default function UserDashboardPage() {
         <RevenueCard revenue={data.revenue} stats={data.stats} />
 
         {/* Section 2: Charts & Performance */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           <GrowthChart data={data.growthData} period={period} onPeriodChange={setPeriod} />
           <TopProducts products={data.topProducts} />
         </div>
 
         {/* Section 3: Usage & Logs */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           <PlanUsage planUsage={data.planUsage} />
           <RecentActivity activities={data.activity} />
         </div>

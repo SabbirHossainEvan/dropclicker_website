@@ -8,7 +8,7 @@ export default function PlanUsage({ planUsage }) {
   if (!planUsage) return null;
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-6">
+    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-6 h-full">
       <div className="mb-4 sm:mb-6">
         <h3 className="font-bold text-gray-900">Plan Usage</h3>
         <p className="text-xs text-gray-400">Current plan: {planUsage.planName}</p>
