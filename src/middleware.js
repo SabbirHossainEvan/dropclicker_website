@@ -75,19 +75,19 @@ export function middleware(request) {
     return NextResponse.next();
   }
 
-  if (!sessionToken && (isDashboardPage || isUserPage)) {
-    const loginUrl = new URL('/login', request.url);
-    return NextResponse.redirect(loginUrl);
-  }
+  // if (!sessionToken && (isDashboardPage || isUserPage)) {
+  //   const loginUrl = new URL('/login', request.url);
+  //   return NextResponse.redirect(loginUrl);
+  // }
 
-  if (sessionToken && isAuthPage) {
-    const target = userRole === 'admin' ? '/dashboard' : '/user/dashboard';
-    return NextResponse.redirect(new URL(target, request.url));
-  }
+  // if (sessionToken && isAuthPage) {
+  //   const target = userRole === 'admin' ? '/dashboard' : '/user/dashboard';
+  //   return NextResponse.redirect(new URL(target, request.url));
+  // }
 
-  if (sessionToken && isDashboardPage && userRole !== 'admin') {
-    return NextResponse.redirect(new URL('/user/dashboard', request.url));
-  }
+  // if (sessionToken && isDashboardPage && userRole !== 'admin') {
+  //   return NextResponse.redirect(new URL('/user/dashboard', request.url));
+  // }
 
   return NextResponse.next();
 }
