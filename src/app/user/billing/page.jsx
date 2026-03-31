@@ -33,14 +33,14 @@ export default function UserBillingPage() {
     <div className="max-w-6xl mx-auto p-6 space-y-6 bg-gray-50/30 min-h-screen">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <PlanUsageCard planUsage={data.usage} />
-        <AICreditsCard 
-          packages={data.aiPackages} 
-          onBuy={() => { setSelectedPlan({ name: 'AI Credits', price: 8 }); setIsModalOpen(true); }} 
+        <AICreditsCard
+          packages={data.aiPackages}
+          onBuy={() => { setSelectedPlan({ name: 'AI Credits', price: 8 }); setIsModalOpen(true); }}
         />
       </div>
 
       <PricingPlans plans={data.plans} onGetStarted={handleOpenPayment} />
-      
+
       <BillingHistoryCard history={data.history} />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -48,10 +48,10 @@ export default function UserBillingPage() {
         <PayoutSettingsCard settings={data.payout} />
       </div>
 
-      <CompletePaymentModal 
-        isOpen={isModalOpen} 
-        onClose={() => setIsModalOpen(false)} 
-        plan={selectedPlan} 
+      <CompletePaymentModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        plan={selectedPlan}
       />
     </div>
   );

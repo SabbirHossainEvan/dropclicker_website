@@ -13,12 +13,11 @@ export default function AICreditsCard({ packages, onBuy }) {
 
       <div className="space-y-3 mb-6">
         {packages.map((pkg) => (
-          <div 
+          <div
             key={pkg.id}
             onClick={() => setSelectedId(pkg.id)}
-            className={`flex items-center justify-between border rounded-2xl px-5 py-3 cursor-pointer transition-all ${
-              selectedId === pkg.id ? 'border-blue-500 bg-blue-50/50' : 'border-gray-100 hover:border-blue-200'
-            }`}
+            className={`flex items-center justify-between border rounded-2xl px-5 py-3 cursor-pointer transition-all ${selectedId === pkg.id ? 'border-blue-500 bg-blue-50/50' : 'border-gray-100 hover:border-blue-200'
+              }`}
           >
             <div>
               <p className="font-bold text-gray-900">{pkg.credits}</p>
@@ -29,7 +28,7 @@ export default function AICreditsCard({ packages, onBuy }) {
         ))}
       </div>
 
-      <button 
+      <button
         disabled={!selectedId}
         onClick={onBuy}
         className="mt-auto w-full py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-200 text-white rounded-xl font-bold transition-all shadow-lg shadow-blue-100"
