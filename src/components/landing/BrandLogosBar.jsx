@@ -79,7 +79,7 @@ const BrandLogosBar = () => {
 
       <div className="flex animate-marquee whitespace-nowrap items-center">
         {[...brands, ...brands].map((brand, i) => (
-          <div key={i} className="flex items-center gap-3 mx-10 opacity-80 hover:opacity-100 transition-opacity cursor-default group mt-8 mb-3">
+          <div key={i} className="flex items-center gap-3 mx-4 opacity-80 hover:opacity-100 transition-opacity cursor-default group mt-8 mb-3">
             <brand.icon className="w-8 h-8 text-slate-900 transition-transform group-hover:scale-110 duration-300" />
             <span className={`text-slate-900 ${brand.textStyle || 'text-xl  font-bold font-sans'}`}>
               {brand.name}

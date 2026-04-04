@@ -192,16 +192,16 @@ const INFLUENCERS = [
         quote:
             "I'm amazed by DropClicker! Wish I had it when I started dropshipping. Clearly designed by dropshippers, it covers everything needed for a successful dropshipping journey.",
     },
-    {
-        id: 3,
-        name: "Yomi Denzel",
-        handle: "@YomiDenzel",
-        title: "8 Figure Entrepreneur, Influencer",
-        subscribers: "1.35M subscribers",
-        image: "https://i.pravatar.cc/600?img=15",
-        quote:
-            "Hustling makes money, but systems build wealth. DropClicker runs the backend so I can focus on scaling like a real business.",
-    },
+    // {
+    //     id: 3,
+    //     name: "Yomi Denzel",
+    //     handle: "@YomiDenzel",
+    //     title: "8 Figure Entrepreneur, Influencer",
+    //     subscribers: "1.35M subscribers",
+    //     image: "https://i.pravatar.cc/600?img=15",
+    //     quote:
+    //         "Hustling makes money, but systems build wealth. DropClicker runs the backend so I can focus on scaling like a real business.",
+    // },
     {
         id: 4,
         name: "Sebastian Ghiorghiu",

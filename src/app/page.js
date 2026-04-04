@@ -2,6 +2,7 @@ import BrandLogosBar from "@/components/landing/BrandLogosBar";
 import ComparisonTable from "@/components/landing/ComparisonTable";
 import CTABanner from "@/components/landing/CTABanner";
 import ExploreCategories from "@/components/landing/ExploreCategories";
+import DropshippingHub from "@/components/landing/DropshippingHub";
 import FAQ from "@/components/landing/FAQ";
 import FeatureSuite from "@/components/landing/FeatureSuite";
 import Footer from "@/components/landing/Footer";
@@ -12,6 +13,7 @@ import JourneySection from "@/components/landing/JourneySection";
 import LandingNavbar from "@/components/landing/LandingNavbar";
 import TestimonialsAndFAQ from "@/components/landing/TestimonialsAndFAQ";
 import TrendingMarketplace from "@/components/landing/TrendingMarketplace";
+import PricingPlan from "@/components/landing/pricingPlan";
 
 
 export default function Home() {
@@ -22,10 +24,13 @@ export default function Home() {
         <HeroSection />
         <HowItWorks></HowItWorks>
         <ExploreCategories></ExploreCategories>
-        <FeatureSuite></FeatureSuite>
-        <ComparisonTable></ComparisonTable>
+        <DropshippingHub></DropshippingHub>
+        {/* <FeatureSuite></FeatureSuite> */}
+        {/* <ComparisonTable></ComparisonTable> */}
         <TrendingMarketplace></TrendingMarketplace>
+
         <JourneySection></JourneySection>
+        <PricingPlan />
         <InfluencerTestimonials></InfluencerTestimonials>
         <FAQ></FAQ>        {/* <TestimonialsAndFAQ></TestimonialsAndFAQ> */}
         <CTABanner></CTABanner>
