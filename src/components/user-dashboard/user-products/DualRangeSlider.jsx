@@ -15,7 +15,7 @@ export default function DualRangeSlider({ min, max, initialMin, initialMax, onCh
       <div className="relative h-5 flex items-center">
         {/* Track Background */}
         <div className="absolute w-full h-1.5 bg-blue-100 rounded-full" />
-        
+
         {/* Active Fill */}
         <div
           className="absolute h-1.5 bg-blue-500 rounded-full"
