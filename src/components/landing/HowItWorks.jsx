@@ -42,7 +42,7 @@ export default function HowItWorks() {
           {/* Card 1 — Automatic Order Fulfillment */}
           <div className="col-span-12 lg:col-span-5 bg-[linear-gradient(160deg,#C8DCF5_0%,#D8E8F8_40%,#E8F0FA_100%)] rounded-[20px] border border-white/75 shadow-[0px_2px_20px_rgba(99,140,210,0.12)] relative overflow-hidden group min-h-[480px] flex flex-col justify-between transition-all duration-500 hover:translate-y-[-4px]">
             <div className="p-10 pt-12 pb-0 relative z-20">
-              <div className="w-[60px] h-[60px] bg-white rounded-2xl flex items-center justify-center mb-10 shadow-sm border border-blue-50">
+              <div className="w-[60px] h-[60px] rounded-2xl flex items-center justify-center shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
                 <Box size={26} className="text-[#2563EB]" strokeWidth={2.5} />
               </div>
               <h3 className="text-[28px] font-[900] text-[#0F172A] leading-tight mb-5 tracking-tight">
@@ -67,7 +67,7 @@ export default function HowItWorks() {
           {/* Card 2 — Find winning products */}
           <div className="col-span-12 lg:col-span-7 bg-[linear-gradient(135deg,#FFFFFF_0%,#F8F6FF_50%,#EDE6F8_100%)] rounded-[20px] border border-white/75 shadow-[0px_2px_20px_rgba(99,140,210,0.12)] flex flex-col overflow-hidden group min-h-[480px] transition-all duration-500 hover:translate-y-[-4px]">
             <div className="p-10 pt-12 pb-0 relative z-20">
-              <div className="w-[60px] h-[60px] bg-white rounded-2xl flex items-center justify-center mb-10 shadow-sm border border-blue-50">
+              <div className="w-[60px] h-[60px] rounded-2xl flex items-center justify-center shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
                 <Package size={26} className="text-[#2563EB]" strokeWidth={2.5} />
               </div>
               <h3 className="text-[28px] font-[900] text-[#0F172A] mb-5 tracking-tight">
@@ -93,7 +93,7 @@ export default function HowItWorks() {
         <div className="bg-[linear-gradient(160deg,#C8DCF5_0%,#D8E8F8_40%,#E8F0FA_100%)] rounded-[20px] border border-white/75 shadow-[0px_2px_20px_rgba(99,140,210,0.12)] overflow-hidden group relative transition-all duration-500 hover:translate-y-[-4px]">
           <div className="p-10 pb-0 lg:p-14 lg:pb-0 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12">
             <div className="flex flex-col lg:flex-row items-center lg:items-start gap-10 flex-1">
-              <div className="w-[72px] h-[72px] bg-white rounded-2xl flex items-center justify-center flex-shrink-0 shadow-sm border border-blue-100">
+              <div className="w-[72px] h-[72px] rounded-2xl flex items-center justify-center flex-shrink-0 shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
                 <Package size={30} className="text-[#2563EB]" strokeWidth={2.5} />
               </div>
               <div className="text-center lg:text-left flex-1 relative">
