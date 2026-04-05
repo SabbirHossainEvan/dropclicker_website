@@ -6,7 +6,7 @@ import Image from 'next/image';
 
 const DropshippingHub = () => {
     return (
-        <section className="relative w-full bg-white py-20 lg:py-32 overflow-hidden">
+        <section className="relative w-full bg-[#F8FAFF] py-20 lg:py-32 overflow-hidden">
             {/* Container */}
             <div className="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
 
@@ -16,16 +16,16 @@ const DropshippingHub = () => {
                         <Image src="/dropshippingHub.png" alt="Hero" width={625} height={605} />
                     </div>
                     {/* Background Grid Pattern */}
-                    {/* <div 
-            className="absolute inset-x-[-20%] inset-y-[-20%] z-0 pointer-events-none opacity-20"
-            style={{
-              backgroundImage: `
-                linear-gradient(to right, #E5E7EB 1px, transparent 1px),
-                linear-gradient(to bottom, #E5E7EB 1px, transparent 1px)
-              `,
-              backgroundSize: '40px 40px',
-            }}
-          /> */}
+                    <div
+                        className="absolute inset-0 z-0 pointer-events-none opacity-[0.25]"
+                        style={{
+                            backgroundImage: `
+                                linear-gradient(to right, #E2E8F0 1px, transparent 1px),
+                                linear-gradient(to bottom, #E2E8F0 1px, transparent 1px)
+                            `,
+                            backgroundSize: '110px 110px',
+                        }}
+                    />
 
 
                     {/* <div className="relative z-10 w-full max-w-[500px]">

@@ -16,7 +16,7 @@ const GRID_BG = {
 
 export default function HowItWorks() {
   return (
-    <section className="relative w-full bg-[#FAFBFF] overflow-hidden py-16 lg:py-24" id="how-it-works">
+    <section className="relative w-full bg-[#F8FAFF] overflow-hidden py-16 lg:py-24" id="how-it-works">
       {/* grid bg */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.25]" style={GRID_BG} />
 
@@ -40,8 +40,8 @@ export default function HowItWorks() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-8">
 
           {/* Card 1 — Automatic Order Fulfillment */}
-          <div className="col-span-12 lg:col-span-5 bg-gradient-to-b from-white to-[#F0F5FF] rounded-[48px] border border-white shadow-[0_40px_80px_-15px_rgba(37,99,235,0.1),0_20px_40px_-10px_rgba(255,255,255,1)] relative overflow-hidden group min-h-[480px] flex flex-col justify-between transition-all duration-500 hover:translate-y-[-4px] hover:shadow-[0_50px_100px_-20px_rgba(37,99,235,0.15)]">
-            <div className="p-10 pt-12 relative z-20">
+          <div className="col-span-12 lg:col-span-5 bg-[linear-gradient(160deg,#C8DCF5_0%,#D8E8F8_40%,#E8F0FA_100%)] rounded-[20px] border border-white/75 shadow-[0px_2px_20px_rgba(99,140,210,0.12)] relative overflow-hidden group min-h-[480px] flex flex-col justify-between transition-all duration-500 hover:translate-y-[-4px]">
+            <div className="p-10 pt-12 pb-0 relative z-20">
               <div className="w-[60px] h-[60px] bg-white rounded-2xl flex items-center justify-center mb-10 shadow-sm border border-blue-50">
                 <Box size={26} className="text-[#2563EB]" strokeWidth={2.5} />
               </div>
@@ -65,8 +65,8 @@ export default function HowItWorks() {
           </div>
 
           {/* Card 2 — Find winning products */}
-          <div className="col-span-12 lg:col-span-7 bg-gradient-to-b from-white to-[#F0F5FF] rounded-[48px] border border-white shadow-[0_40px_80px_-15px_rgba(37,99,235,0.1),0_20px_40px_-10px_rgba(255,255,255,1)] flex flex-col overflow-hidden group min-h-[480px] transition-all duration-500 hover:translate-y-[-4px] hover:shadow-[0_50px_100px_-20px_rgba(37,99,235,0.15)]">
-            <div className="p-10 pt-12 relative z-20">
+          <div className="col-span-12 lg:col-span-7 bg-[linear-gradient(135deg,#FFFFFF_0%,#F8F6FF_50%,#EDE6F8_100%)] rounded-[20px] border border-white/75 shadow-[0px_2px_20px_rgba(99,140,210,0.12)] flex flex-col overflow-hidden group min-h-[480px] transition-all duration-500 hover:translate-y-[-4px]">
+            <div className="p-10 pt-12 pb-0 relative z-20">
               <div className="w-[60px] h-[60px] bg-white rounded-2xl flex items-center justify-center mb-10 shadow-sm border border-blue-50">
                 <Package size={26} className="text-[#2563EB]" strokeWidth={2.5} />
               </div>
@@ -90,8 +90,8 @@ export default function HowItWorks() {
         </div>
 
         {/* ── ROW 2: Card 3 — Manage Everything ── */}
-        <div className="bg-gradient-to-b from-white to-[#F0F5FF] rounded-[48px] border border-white shadow-[0_40px_80px_-15px_rgba(37,99,235,0.1),0_20px_40px_-10px_rgba(255,255,255,1)] overflow-hidden group relative transition-all duration-500 hover:translate-y-[-4px] hover:shadow-[0_50px_100px_-20px_rgba(37,99,235,0.15)]">
-          <div className="p-10 lg:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12">
+        <div className="bg-[linear-gradient(160deg,#C8DCF5_0%,#D8E8F8_40%,#E8F0FA_100%)] rounded-[20px] border border-white/75 shadow-[0px_2px_20px_rgba(99,140,210,0.12)] overflow-hidden group relative transition-all duration-500 hover:translate-y-[-4px]">
+          <div className="p-10 pb-0 lg:p-14 lg:pb-0 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12">
             <div className="flex flex-col lg:flex-row items-center lg:items-start gap-10 flex-1">
               <div className="w-[72px] h-[72px] bg-white rounded-2xl flex items-center justify-center flex-shrink-0 shadow-sm border border-blue-100">
                 <Package size={30} className="text-[#2563EB]" strokeWidth={2.5} />

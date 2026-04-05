@@ -16,7 +16,7 @@ const GRID_BG = {
 
 const HeroSection = () => {
   return (
-    <section className="relative w-full pt-16 lg:pt-32 pb-16 lg:pb-0 overflow-hidden bg-[#FAFBFF]">
+    <section className="relative w-full pt-16 lg:pt-32 pb-16 lg:pb-0 overflow-hidden bg-[#F8FAFF]">
       {/* grid bg from HowItWorks */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.25]" style={GRID_BG} />
 

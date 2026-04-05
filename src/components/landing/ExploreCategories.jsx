@@ -92,12 +92,12 @@ export default function ExploreCategories() {
   const activeDotIdx = featuredIdx % cards.length;
 
   return (
-    <section className="relative w-full bg-white py-8 overflow-hidden" id="explore-categories ">
+    <section className="relative w-full bg-[#F8FAFF] py-8 overflow-hidden" id="explore-categories ">
       {/* CSS Grid Background */}
       <div
-        className="absolute inset-0 z-0 pointer-events-none opacity-40"
+        className="absolute inset-0 z-0 pointer-events-none opacity-[0.25]"
         style={{
-          backgroundImage: `linear-gradient(to right, #E5E7EB 1px, transparent 1px), linear-gradient(to bottom, #E5E7EB 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(to right, #E2E8F0 1px, transparent 1px), linear-gradient(to bottom, #E2E8F0 1px, transparent 1px)`,
           backgroundSize: '110px 110px',
         }}
       />
