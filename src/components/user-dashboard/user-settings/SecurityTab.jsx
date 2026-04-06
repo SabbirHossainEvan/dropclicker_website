@@ -19,13 +19,14 @@ export default function SecurityTab({ security, onChange, onSave, saving }) {
           Save Security Setting
         </button>
       </div>
-      
-      <ToggleRow 
-        title="New Orders" 
+
+      <ToggleRow
+        title="New Orders"
         description="Get notified when you receive new orders"
         value={security.newOrdersAlert}
         onChange={(v) => onChange('newOrdersAlert', v)}
-        bgColor="bg-red-50/50"
+        bgColor="bg-[#FCE9E9]"
+
       />
     </div>
   );
