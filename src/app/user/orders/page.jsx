@@ -88,24 +88,27 @@ export default function UserOrdersPage() {
 
       <OrderStatCards stats={stats} />
 
-      <OrderFilterTabs 
-        activeFilter={activeFilter} 
-        onFilter={setActiveFilter} 
-        searchQuery={searchQuery} 
-        onSearch={setSearchQuery} 
-      />
+      {/* ── Unified Toolbar & Table Card ── */}
+      <div className="bg-white rounded-[20px] border border-gray-100 shadow-sm overflow-visible pb-10">
+        <OrderFilterTabs 
+          activeFilter={activeFilter} 
+          onFilter={setActiveFilter} 
+          searchQuery={searchQuery} 
+          onSearch={setSearchQuery} 
+        />
 
-      <OrdersTable 
-        orders={filteredOrders} 
-        onView={handleViewOrder} 
-        onPay={async (order) => { 
-          setLoadingSupplier(true);
-          const details = await fetchSupplierDetails(order.id);
-          setSupplierDetails(details);
-          setLoadingSupplier(false);
-          setShowPaymentModal(true); 
-        }} 
-      />
+        <OrdersTable 
+          orders={filteredOrders} 
+          onView={handleViewOrder} 
+          onPay={async (order) => { 
+            setLoadingSupplier(true);
+            const details = await fetchSupplierDetails(order.id);
+            setSupplierDetails(details);
+            setLoadingSupplier(false);
+            setShowPaymentModal(true); 
+          }} 
+        />
+      </div>
 
       {/* Slide-in Overlay Logic */}
       {selectedOrder && (

@@ -2,12 +2,12 @@ import { CreditCard, Eye } from 'lucide-react';
 
 export default function OrdersTable({ orders, onView, onPay }) {
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-x-auto scrollbar-hide">
+    <div className="overflow-x-auto scrollbar-hide px-4 pb-4">
       <table className="w-full text-left border-collapse min-w-[1000px]">
-        <thead className="bg-gray-50 border-b border-gray-100">
-          <tr>
-            {['Order', 'Date', 'Customer', 'Stats', 'Items', 'Total', 'Payment', 'Action'].map((head) => (
-              <th key={head} className="text-[10px] font-black text-gray-400 uppercase px-5 py-4 tracking-wider whitespace-nowrap">
+        <thead>
+          <tr className="bg-[#EBF5FF]">
+            {['Order', 'Date', 'Customer', 'Stats', 'Items', 'Total', 'Payment', 'Action'].map((head, idx) => (
+              <th key={head} className={`text-sm font-bold text-gray-900 px-5 py-4 ${idx === 0 ? 'first:rounded-l-xl' : ''} ${idx === 7 ? 'last:rounded-r-xl' : ''}`}>
                 {head}
               </th>
             ))}
