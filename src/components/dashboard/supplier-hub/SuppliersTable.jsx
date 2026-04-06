@@ -1,5 +1,5 @@
-'use client';
-import { RefreshCw, Search, SlidersHorizontal, Plus } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { RefreshCw, Search, SlidersHorizontal, Plus, Check } from 'lucide-react';
 
 const SupplierStatusBadge = ({ status }) => {
   const isActive = status === 'Active';
@@ -11,44 +11,82 @@ const SupplierStatusBadge = ({ status }) => {
   );
 };
 
-export default function SuppliersTable({ data, onAddSupplier }) {
+export default function SuppliersTable({ data, onAddSupplier, onSearch, activeFilter, onFilter }) {
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const filterRef = useRef(null);
+  const filterOptions = ['All', 'Active', 'Inactive'];
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (filterRef.current && !filterRef.current.contains(e.target)) setIsFilterOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col">
+    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm flex flex-col overflow-visible">
       {/* Table Toolbar */}
-      <div className="px-4 py-4 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-2 w-full sm:w-auto">
-          <div className="relative flex-1 sm:w-80">
-            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
-            <input
-              type="text"
-              placeholder="Search by Order# or Customer"
-              className="w-full bg-white rounded-2xl border border-gray-200 pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/10 focus:border-blue-300 shadow-xs transition-all"
-            />
-          </div>
-          <button className="w-10 h-10 shrink-0 rounded-full border border-gray-200 bg-white text-gray-500 flex items-center justify-center hover:bg-gray-50 transition-colors shadow-sm">
-            <SlidersHorizontal size={16} />
-          </button>
+      <div className="px-4 py-5 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        {/* Search Bar */}
+        <div className="relative w-full sm:w-80 group">
+          <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-blue-500 transition-colors" />
+          <input
+            type="text"
+            placeholder="Search suppliers..."
+            onChange={(e) => onSearch(e.target.value)}
+            className="w-full bg-white rounded-xl border border-gray-100 pl-11 pr-4 py-2.5 text-sm focus:outline-none focus:border-blue-400 shadow-sm transition-all placeholder:text-gray-400"
+          />
         </div>
 
-        <button
-          onClick={onAddSupplier}
-          className="w-full sm:w-auto bg-blue-600 text-white rounded-xl px-4 py-2.5 text-sm font-bold flex items-center justify-center gap-2 hover:bg-blue-700 transition-all shadow-md shadow-blue-100 active:scale-95"
-        >
-          <Plus size={16} /> Add Suppler
-        </button>
+        {/* Action Buttons Group */}
+        <div className="flex items-center gap-3 w-full sm:w-auto">
+          {/* Filter Dropdown */}
+          <div className="relative" ref={filterRef}>
+            <button
+              onClick={() => setIsFilterOpen(!isFilterOpen)}
+              className={`h-10 w-10 shrink-0 flex items-center justify-center rounded-xl border border-gray-100 bg-white shadow-sm transition-all hover:bg-gray-50 ${isFilterOpen ? 'border-blue-500 text-blue-500' : 'text-gray-900'}`}
+            >
+              <SlidersHorizontal size={18} />
+            </button>
+
+            {isFilterOpen && (
+              <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-100 rounded-xl shadow-xl z-50 py-2 animate-in slide-in-from-top-2 duration-200">
+                <p className="px-4 py-2 text-[10px] font-bold text-gray-400 uppercase tracking-wider">Filter Status</p>
+                {filterOptions.map((option) => (
+                  <button
+                    key={option}
+                    onClick={() => { onFilter(option); setIsFilterOpen(false); }}
+                    className={`w-full flex items-center justify-between px-4 py-2.5 text-sm transition-colors hover:bg-blue-50 ${activeFilter === option ? 'text-blue-600 font-bold bg-blue-50/50' : 'text-gray-600'}`}
+                  >
+                    {option}
+                    {activeFilter === option && <Check size={14} />}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <button
+            onClick={onAddSupplier}
+            className="flex-1 sm:flex-none bg-blue-600 text-white rounded-xl px-5 py-2.5 text-sm font-bold flex items-center justify-center gap-2 hover:bg-blue-700 transition-all shadow-md shadow-blue-100 active:scale-95"
+          >
+            <Plus size={16} /> Add Supplier
+          </button>
+        </div>
       </div>
 
-      <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-gray-200 scrollbar-track-transparent">
+      <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-gray-200 scrollbar-track-transparent px-4 pb-12">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-blue-50/30 border-b border-gray-100">
-              <th className="px-6 py-3.5 text-xs font-semibold text-gray-500">Suppliers</th>
-              <th className="px-6 py-3.5 text-xs font-semibold text-gray-500 text-center">Products</th>
-              <th className="px-6 py-3.5 text-xs font-semibold text-gray-500 text-center">Status</th>
-              <th className="px-6 py-3.5 text-xs font-semibold text-gray-500 text-center">In Stock</th>
-              <th className="px-6 py-3.5 text-xs font-semibold text-gray-500 text-center">Low Stock</th>
-              <th className="px-6 py-3.5 text-xs font-semibold text-gray-500 text-center">Value</th>
-              <th className="px-6 py-3.5 text-xs font-semibold text-gray-500 text-right pr-6">Action</th>
+            <tr className="bg-[#EBF5FF]">
+              <th className="px-6 py-4 text-sm font-bold text-gray-900 first:rounded-l-xl">Suppliers</th>
+              <th className="px-6 py-4 text-sm font-bold text-gray-900 text-center">Products</th>
+              <th className="px-6 py-4 text-sm font-bold text-gray-900 text-center">Status</th>
+              <th className="px-6 py-4 text-sm font-bold text-gray-900 text-center">In Stock</th>
+              <th className="px-6 py-4 text-sm font-bold text-gray-900 text-center">Low Stock</th>
+              <th className="px-6 py-4 text-sm font-bold text-gray-900 text-center">Value</th>
+              <th className="px-6 py-4 text-sm font-bold text-gray-900 text-right pr-6 last:rounded-r-xl">Action</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-50">

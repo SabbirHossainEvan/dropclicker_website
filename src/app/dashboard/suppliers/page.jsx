@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Upload, RefreshCw } from 'lucide-react';
 
 // TODO: replace mock imports with API hooks
@@ -17,6 +17,17 @@ export default function SupplierHubPage() {
   const [showUploadProduct, setShowUploadProduct] = useState(false);
   const [showAddSupplier, setShowAddSupplier] = useState(false);
   const [showFeedSync, setShowFeedSync] = useState(false);
+
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeFilter, setActiveFilter] = useState('All');
+
+  const filteredData = useMemo(() => {
+    return suppliersTableData.filter(item => {
+      const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesFilter = activeFilter === 'All' || item.status === activeFilter;
+      return matchesSearch && matchesFilter;
+    });
+  }, [searchQuery, activeFilter]);
 
   return (
     <div className="p-4 sm:p-6 bg-gray-50/20 min-h-screen space-y-4 sm:space-y-6">
@@ -52,7 +63,10 @@ export default function SupplierHubPage() {
 
       {/* Main Table Area */}
       <SuppliersTable
-        data={suppliersTableData}
+        data={filteredData}
+        onSearch={setSearchQuery}
+        activeFilter={activeFilter}
+        onFilter={setActiveFilter}
         onAddSupplier={() => setShowAddSupplier(true)}
       />
 
