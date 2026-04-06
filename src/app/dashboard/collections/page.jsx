@@ -46,16 +46,19 @@ export default function CollectionsPage() {
         </button>
       </div>
 
-      <CollectionsToolbar
-        searchQuery={searchQuery}
-        onSearch={setSearchQuery}
-        onFilterToggle={() => setShowFilter(!showFilter)}
-        showFilter={showFilter}
-        filters={filters}
-        onFilterChange={(key, val) => setFilters(prev => ({ ...prev, [key]: val }))}
-      />
+      {/* ── Unified Toolbar & Table Card ── */}
+      <div className="bg-white rounded-[20px] border border-gray-100 shadow-sm overflow-visible pb-4">
+        <CollectionsToolbar
+          searchQuery={searchQuery}
+          onSearch={setSearchQuery}
+          onFilterToggle={() => setShowFilter(!showFilter)}
+          showFilter={showFilter}
+          filters={filters}
+          onFilterChange={(key, val) => setFilters(prev => ({ ...prev, [key]: val }))}
+        />
 
-      <CollectionsTable data={filteredData} />
+        <CollectionsTable data={filteredData} />
+      </div>
 
       <CreateCollectionModal
         isOpen={showCreateModal}

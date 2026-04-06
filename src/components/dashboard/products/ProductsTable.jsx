@@ -19,14 +19,14 @@ export default function ProductsTable({ data }) {
   return (
     <>
       {/* ── Desktop / Tablet table (md+) ── */}
-      <div className="hidden md:block bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+      <div className="hidden md:block overflow-visible px-4">
         <table className="w-full text-left border-collapse min-w-[700px]">
           <thead>
-            <tr className="bg-slate-50 border-b border-gray-100">
+            <tr className="bg-[#EBF5FF]">
               {['Product', 'Stats', 'Stock', 'Cost', 'Price', 'Margin', 'Category', 'Action'].map((h, i) => (
                 <th
                   key={i}
-                  className={`px-5 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider ${h === 'Action' ? 'text-right pr-6' : ''}`}
+                  className={`px-5 py-4 text-sm font-bold text-gray-900 ${i === 0 ? 'first:rounded-l-xl' : ''} ${i === 7 ? 'last:rounded-r-xl text-right pr-6' : ''}`}
                 >
                   {h}
                 </th>

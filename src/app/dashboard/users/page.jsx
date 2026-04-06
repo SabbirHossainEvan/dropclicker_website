@@ -33,7 +33,7 @@ export default function UsersPage() {
       </div>
 
       {/* SECTION 2 & 3: Search Bar & Users Table inside same div for Perfect Alignment */}
-      <div className="bg-white rounded-[20px] border border-gray-100 shadow-sm overflow-visible pb-6">
+      <div className="bg-white rounded-[20px] border border-gray-100 shadow-sm overflow-visible pb-2">
         <UserSearchBar 
           onSearch={setSearchQuery} 
           activeFilter={activeFilter} 

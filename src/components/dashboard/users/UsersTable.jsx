@@ -6,7 +6,7 @@ import UserActionMenu from './UserActionMenu';
 export default function UsersTable({ data }) {
   // TODO: replace data from usersData.js with paginated API response
   return (
-    <div className="overflow-x-auto scrollbar-hide px-4 pb-12">
+    <div className="overflow-x-auto scrollbar-hide px-4 pb-4">
       <table className="w-full text-left border-collapse min-w-[900px]">
         <thead>
           <tr className="bg-[#EBF5FF]">

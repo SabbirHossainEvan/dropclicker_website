@@ -64,54 +64,57 @@ export default function OrdersPage() {
         ))}
       </div>
 
-      {/* ── Toolbar ── */}
-      <OrdersToolbar
-        searchQuery={searchQuery}
-        onSearch={setSearchQuery}
-        onFilterToggle={() => {}}
-      />
+      {/* ── Unified Toolbar & Table Card ── */}
+      <div className="bg-white rounded-[20px] border border-gray-100 shadow-sm overflow-visible pb-8">
+        <OrdersToolbar
+          searchQuery={searchQuery}
+          onSearch={setSearchQuery}
+          activeFilter={filterStatus}
+          onFilterChange={setFilterStatus}
+        />
 
-      {/* ── Table: hidden on mobile, replaced by cards ── */}
-      <div className="hidden md:block bg-white rounded-2xl border border-gray-100 shadow-sm overflow-x-auto">
-        <table className="w-full text-left min-w-[600px]">
-          <thead>
-            <tr className="bg-slate-50 border-b border-gray-100 text-xs font-bold text-gray-500 uppercase">
-              <th className="px-6 py-4">Order</th>
-              <th className="px-6 py-4">Customer</th>
-              <th className="px-6 py-4">Stats</th>
-              <th className="px-6 py-4">Items</th>
-              <th className="px-6 py-4">Total</th>
-              <th className="px-6 py-4 text-right pr-10">Action</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-50">
-            {filteredData.map(order => (
-              <tr key={order.id} className="hover:bg-gray-50/50">
-                <td className="px-6 py-4">
-                  <p className="text-sm font-bold">{order.orderNo}</p>
-                  <p className="text-xs text-gray-400">{order.date}</p>
-                </td>
-                <td className="px-6 py-4">
-                  <div className="flex items-center gap-3">
-                    <img src={order.avatar} className="w-10 h-10 rounded-full flex-shrink-0" alt="" />
-                    <div className="min-w-0">
-                      <p className="text-sm font-bold truncate">{order.customerName}</p>
-                      <p className="text-xs text-gray-400 truncate">{order.customerEmail}</p>
-                    </div>
-                  </div>
-                </td>
-                <td className="px-6 py-4"><OrderStatusBadge status={order.status} /></td>
-                <td className="px-6 py-4 text-sm font-medium text-gray-500">{order.items} Items</td>
-                <td className="px-6 py-4 text-sm font-bold text-gray-900">{order.total}</td>
-                <td className="px-6 py-4 text-right pr-6">
-                  <button onClick={() => openOrder(order)} className="bg-blue-100 text-blue-600 p-2 rounded-full hover:bg-blue-200 transition-colors">
-                    <ExternalLink size={18} />
-                  </button>
-                </td>
+        {/* ── Table: hidden on mobile ── */}
+        <div className="hidden md:block overflow-x-auto px-4">
+          <table className="w-full text-left min-w-[600px]">
+            <thead>
+              <tr className="bg-[#EBF5FF]">
+                <th className="px-6 py-4 text-sm font-bold text-gray-900 first:rounded-l-xl">Order</th>
+                <th className="px-6 py-4 text-sm font-bold text-gray-900">Customer</th>
+                <th className="px-6 py-4 text-sm font-bold text-gray-900 text-center">Stats</th>
+                <th className="px-6 py-4 text-sm font-bold text-gray-900 text-center">Items</th>
+                <th className="px-6 py-4 text-sm font-bold text-gray-900">Total</th>
+                <th className="px-6 py-4 text-sm font-bold text-gray-900 text-right pr-6 last:rounded-r-xl">Action</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody className="divide-y divide-gray-50">
+              {filteredData.map(order => (
+                <tr key={order.id} className="hover:bg-gray-50/20 transition-colors">
+                  <td className="px-6 py-4">
+                    <p className="text-sm font-bold text-gray-900">{order.orderNo}</p>
+                    <p className="text-xs text-gray-400 font-medium">{order.date}</p>
+                  </td>
+                  <td className="px-6 py-4">
+                    <div className="flex items-center gap-3">
+                      <img src={order.avatar} className="w-10 h-10 rounded-full border border-gray-100 bg-gray-50 flex-shrink-0" alt="" />
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold text-gray-900 truncate leading-tight">{order.customerName}</p>
+                        <p className="text-xs text-gray-400 truncate font-medium">{order.customerEmail}</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td className="px-6 py-4"><div className="flex justify-center"><OrderStatusBadge status={order.status} /></div></td>
+                  <td className="px-6 py-4 text-sm font-bold text-gray-600 text-center">{order.items} Items</td>
+                  <td className="px-6 py-4 text-sm font-bold text-gray-900">{order.total}</td>
+                  <td className="px-6 py-4 text-right pr-6">
+                    <button onClick={() => openOrder(order)} className="bg-blue-50 text-blue-600 p-2 rounded-full hover:bg-blue-100 transition-colors inline-flex items-center justify-center">
+                      <ExternalLink size={18} />
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {/* ── Mobile order cards ── */}

@@ -3,7 +3,7 @@ import { Package, Search, Filter, ArrowUpDown } from 'lucide-react';
 
 export default function ProductToolbar({ searchQuery, onSearch, onFilterToggle, onSortToggle, sortLabel }) {
   return (
-    <div className="flex flex-col lg:flex-row lg:items-center gap-4 bg-white rounded-2xl border border-gray-100 px-4 py-3 shadow-sm">
+    <div className="flex flex-col lg:flex-row lg:items-center gap-4 px-6 py-5">
 
       {/* Left: "All" badge - always left/top */}
       <div className="flex items-center justify-between lg:justify-start">
@@ -21,27 +21,27 @@ export default function ProductToolbar({ searchQuery, onSearch, onFilterToggle, 
       {/* Right side: Search + Filter + Sort */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
         {/* Search Input */}
-        <div className="relative flex-1 sm:w-64">
-          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+        <div className="relative flex-1 max-w-[280px]">
+          <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => onSearch(e.target.value)}
-            placeholder="Search Product"
-            className="w-full bg-gray-50 border border-gray-100 rounded-full pl-9 pr-4 py-2 text-sm outline-none focus:bg-white focus:border-blue-300 focus:ring-2 focus:ring-blue-50 transition-all font-medium"
+            placeholder="Search Product..."
+            className="w-full bg-gray-50/50 rounded-xl border border-gray-100 pl-11 pr-4 py-2.5 text-sm outline-none focus:border-blue-400 focus:bg-white transition-all placeholder:text-gray-400 font-medium"
           />
         </div>
 
         <div className="flex items-center gap-2 flex-shrink-0">
           <button
             onClick={onFilterToggle}
-            className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-all active:scale-95"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-transparent border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-all active:scale-95"
           >
             <Filter size={15} /> Filter
           </button>
           <button
             onClick={onSortToggle}
-            className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-all active:scale-95 whitespace-nowrap"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-transparent border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-all active:scale-95 whitespace-nowrap"
           >
             <ArrowUpDown size={15} />
             <span>{sortLabel || 'Newest First'}</span>

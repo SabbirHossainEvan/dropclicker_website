@@ -133,33 +133,35 @@ export default function ProductsPage() {
         {productStatsData.map(stat => <ProductStatCard key={stat.id} {...stat} />)}
       </div>
 
-      {/* ── Toolbar + Dropdowns ── */}
-      <div className="relative">
-        <ProductToolbar
-          searchQuery={searchQuery}
-          onSearch={setSearchQuery}
-          onFilterToggle={() => setShowFilter(!showFilter)}
-          onSortToggle={() => setShowSort(!showSort)}
-          sortLabel={sortLabel}
-        />
-        <div ref={filterRef}>
-          <FilterSidebar
-            isOpen={showFilter}
-            filters={filters}
-            onFilterChange={(key, val) => setFilters(prev => ({ ...prev, [key]: val }))}
+      {/* ── Unified Toolbar & Table Card ── */}
+      <div className="bg-white rounded-[20px] border border-gray-100 shadow-sm overflow-visible pb-4">
+        <div className="relative">
+          <ProductToolbar
+            searchQuery={searchQuery}
+            onSearch={setSearchQuery}
+            onFilterToggle={() => setShowFilter(!showFilter)}
+            onSortToggle={() => setShowSort(!showSort)}
+            sortLabel={sortLabel}
           />
+          <div ref={filterRef}>
+            <FilterSidebar
+              isOpen={showFilter}
+              filters={filters}
+              onFilterChange={(key, val) => setFilters(prev => ({ ...prev, [key]: val }))}
+            />
+          </div>
+          <div ref={sortRef}>
+            <SortDropdown
+              isOpen={showSort}
+              currentSort={sortValue}
+              onSortChange={(val) => { setSortValue(val); setShowSort(false); }}
+            />
+          </div>
         </div>
-        <div ref={sortRef}>
-          <SortDropdown
-            isOpen={showSort}
-            currentSort={sortValue}
-            onSortChange={(val) => { setSortValue(val); setShowSort(false); }}
-          />
-        </div>
-      </div>
 
-      {/* ── Table ── */}
-      <ProductsTable data={paginatedData} />
+        {/* ── Table ── */}
+        <ProductsTable data={paginatedData} />
+      </div>
 
       {/* ── Pagination ── */}
       <Pagination
