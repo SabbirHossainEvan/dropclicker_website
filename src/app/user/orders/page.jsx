@@ -62,23 +62,23 @@ export default function UserOrdersPage() {
   return (
     <div className="space-y-6 max-w-[1600px] mx-auto pb-10">
       {/* Top Header Row */}
-      <div className="flex items-center justify-between">
-        <button className="flex items-center gap-2 border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold text-gray-700 bg-white hover:bg-gray-50 shadow-sm transition-all">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <button className="w-full md:w-auto flex items-center justify-center gap-2 border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold text-gray-700 bg-white hover:bg-gray-50 shadow-sm transition-all">
           <Calendar size={15} className="text-gray-400" />
           {dateRange}
           <ChevronDown size={15} className="text-gray-400" />
         </button>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 w-full md:w-auto">
           <button 
             onClick={exportOrders}
-            className="flex items-center gap-2 border border-gray-200 rounded-xl px-5 py-2.5 text-sm font-black text-gray-700 bg-white hover:bg-gray-50 shadow-sm transition-all"
+            className="flex-1 md:flex-none flex items-center justify-center gap-2 border border-gray-200 rounded-xl px-5 py-2.5 text-sm font-black text-gray-700 bg-white hover:bg-gray-50 shadow-sm transition-all"
           >
             <Plus size={15} /> Export
           </button>
           <button 
             onClick={() => setShowCreateOrder(true)}
-            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-5 py-2.5 text-sm font-black shadow-lg shadow-blue-100 transition-all active:scale-95"
+            className="flex-1 md:flex-none flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-5 py-2.5 text-sm font-black shadow-lg shadow-blue-100 transition-all active:scale-95"
           >
             <Plus size={15} strokeWidth={3} /> Create order
           </button>
