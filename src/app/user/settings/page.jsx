@@ -75,7 +75,7 @@ export default function UserSettingsPage() {
   );
 
   return (
-    <div className="p-6 max-w-7xl mx-auto animate-in fade-in duration-500">
+    <div className="p-4 sm:p-6 max-w-7xl mx-auto animate-in fade-in duration-500">
       <SettingsTabBar tabs={tabs} activeTab={activeTab} onTabChange={setActiveTab} />
       
       <div className="transition-all duration-300">
