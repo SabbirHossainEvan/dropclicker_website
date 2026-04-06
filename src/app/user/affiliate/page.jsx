@@ -52,9 +52,14 @@ export default function AffiliatePage() {
   )
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6 animate-in fade-in duration-500">
+    <div className="p-4 sm:p-6 max-w-7xl mx-auto space-y-6 animate-in fade-in duration-500 lg:pb-20">
+      <div className="flex flex-col gap-1 mb-2">
+        <h1 className="text-2xl font-black text-gray-900 tracking-tight">Affiliate Program</h1>
+        <p className="text-sm text-gray-400 font-medium tracking-tight">Track your earnings and referral statistics in real-time</p>
+      </div>
+
       {/* Row 1: 3 Stat Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {stats.map(stat => (
           <AffiliateStatCard key={stat.id} {...stat} />
         ))}
