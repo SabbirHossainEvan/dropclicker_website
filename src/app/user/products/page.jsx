@@ -43,13 +43,18 @@ export default function UserProductsPage() {
 
   const [searchQuery, setSearchQuery] = useState('');
 
-  const [showFilter, setShowFilter] = useState(true);
+  const [showFilter, setShowFilter] = useState(false);
 
   const [filters, setFilters] = useState(INITIAL_FILTERS);
 
 
 
   useEffect(() => {
+
+    // Default to show on desktop (>=1024px), hide on mobile
+    if (window.innerWidth >= 1024) {
+      setShowFilter(true);
+    }
 
     fetchProducts().then(res => { setAllProducts(res); setLoading(false); });
 
@@ -88,13 +93,14 @@ export default function UserProductsPage() {
 
 
   return (
+
     <div className="w-full">
       <CategoryBar activeCategory={activeCategory} onSelect={setActiveCategory} />
 
       <div className="w-full px-4 lg:px-6 py-6">
         <div className="flex gap-5 items-start">
           {showFilter && (
-            <div className="fixed inset-0 z-50 lg:relative lg:inset-auto lg:z-0 shrink-0">
+            <div className="fixed top-[64px] inset-x-0 bottom-0 z-40 lg:relative lg:inset-auto lg:z-0 shrink-0">
               <div className="absolute inset-0 bg-black/20 lg:hidden" onClick={() => setShowFilter(false)} />
               <div className="relative h-full lg:h-auto w-[260px]">
                 <FilterPanel
