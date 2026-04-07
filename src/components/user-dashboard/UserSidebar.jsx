@@ -1,7 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import Image from 'next/image';
 import {
   LayoutDashboard, Package, Bot, Upload, ShoppingCart,
   CreditCard, Share2, BookOpen, Settings,
@@ -110,17 +109,7 @@ const SidebarContent = ({ onClose }) => {
   };
 
   return (
-    <div className="flex flex-col h-full lg:pt-8">
-      {/* Logo - Mobile View Only */}
-      <div
-        role="button"
-        tabIndex={0}
-        onClick={() => { router.push('/'); onClose?.(); }}
-        className="lg:hidden flex items-center justify-center px-6 pt-8 pb-10 cursor-pointer"
-      >
-        <Image src="/logo.png" width={144} height={40} priority alt="DropClicker Logo" className="h-8 w-auto object-contain" />
-      </div>
-
+    <div className="flex flex-col h-full pt-4 lg:pt-8">
       {/* Nav */}
       <div className="flex-1 px-4 overflow-y-auto">
         <div className="mb-6">
@@ -165,7 +154,7 @@ const UserSidebar = () => {
       {/* ── MOBILE/TABLET (<lg): slide-in drawer ── */}
       <aside
         className={`
-          lg:hidden fixed left-0 top-[70px] h-[calc(100vh-70px)] w-72 max-w-[85vw]
+          lg:hidden fixed left-0 top-[64px] sm:top-[70px] h-[calc(100vh-64px)] sm:h-[calc(100vh-70px)] w-72 max-w-[85vw]
           bg-[#1a0a4b] text-white shadow-2xl flex flex-col z-[40]
           transition-transform duration-300 ease-in-out
           ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
@@ -175,7 +164,7 @@ const UserSidebar = () => {
         {/* Close button */}
         <button
           onClick={() => setSidebarOpen(false)}
-          className="absolute top-4 right-4 h-8 w-8 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-10"
+          className="absolute top-2 right-4 h-8 w-8 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-10"
           aria-label="Close menu"
         >
           <X size={16} />

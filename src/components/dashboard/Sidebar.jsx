@@ -7,7 +7,6 @@ import {
   ShoppingCart, Megaphone, FileText, Settings, X, User,
 } from 'lucide-react';
 import { useNavigation } from '@/context/NavigationContext';
-import Image from 'next/image';
 
 const menuItems = [
   { name: 'Overview',      icon: LayoutDashboard, path: '/dashboard' },
@@ -54,22 +53,7 @@ const SidebarContent = ({ onNavigate, onClose }) => {
   };
 
   return (
-    <div className="flex flex-col h-full lg:pt-8">
-
-      {/* Logo - Mobile View Only (Header has it on Desktop) */}
-      <div
-        className="lg:hidden px-6 pt-8 pb-10 flex items-center justify-center cursor-pointer flex-shrink-0"
-        onClick={() => { router.push('/'); onClose?.(); }}
-      >
-        <Image
-          src="/logo.png"
-          alt="DropClicker Logo"
-          width={180}
-          height={56}
-          priority
-          className="h-8 w-auto object-contain"
-        />
-      </div>
+    <div className="flex flex-col h-full pt-4 lg:pt-8">
 
       {/* Nav */}
       <div className="flex-1 px-4 overflow-y-auto">
@@ -134,7 +118,7 @@ const Sidebar = () => {
         {/* Close button */}
         <button
           onClick={() => setSidebarOpen(false)}
-          className="absolute top-4 right-4 h-8 w-8 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-10"
+          className="absolute top-2 right-4 h-8 w-8 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-10"
           aria-label="Close menu"
         >
           <X size={16} />
