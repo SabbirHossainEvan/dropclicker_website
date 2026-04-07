@@ -114,7 +114,7 @@ export default function UserOrdersPage() {
       {selectedOrder && (
         <>
           <div 
-            className={`fixed inset-0 bg-black/20 backdrop-blur-[1px] transition-opacity z-30 ${showPaymentModal ? 'opacity-0' : 'opacity-100'}`} 
+            className={`fixed inset-0 bg-black/20 backdrop-blur-[1px] transition-opacity z-[130] ${showPaymentModal ? 'opacity-0' : 'opacity-100'}`} 
             onClick={() => setSelectedOrder(null)} 
           />
           {!showPaymentModal && (

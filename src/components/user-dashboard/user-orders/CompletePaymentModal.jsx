@@ -13,7 +13,7 @@ export default function CompletePaymentModal({ supplier, onClose, onSubmit }) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 bg-black/60 z-[150] flex items-center justify-center p-4 backdrop-blur-sm">
       <div className="bg-white rounded-[32px] shadow-2xl w-full max-w-[460px] max-h-[90vh] overflow-y-auto flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between p-6 pb-4 border-b border-gray-100">

@@ -9,7 +9,7 @@ export default function SendEmailModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-[60] flex items-end sm:items-center justify-center sm:p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 bg-black/50 z-[160] flex items-end sm:items-center justify-center sm:p-4 backdrop-blur-sm">
       <div className="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl w-full sm:max-w-[380px] p-5 sm:p-6 animate-in slide-in-from-bottom sm:zoom-in-95 duration-200">
 
         {/* Header */}

@@ -29,13 +29,13 @@ export default function CreateOrderModal({ isOpen, onClose }) {
     <>
       {/* Backdrop */}
       <div 
-        className="fixed inset-0 bg-black/50 z-40 animate-in fade-in duration-300" 
+        className="fixed inset-0 bg-black/50 z-[150] animate-in fade-in duration-300" 
         onClick={onClose} 
       />
 
       {/* Drawer */}
       <div className="fixed right-0 top-0 h-full w-full max-w-[460px]
-        bg-white shadow-2xl z-50 flex flex-col
+        bg-white shadow-2xl z-[200] flex flex-col
         animate-in slide-in-from-right duration-300 overflow-y-auto">
 
         {/* Header */}
