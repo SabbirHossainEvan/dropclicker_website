@@ -36,7 +36,7 @@ export default function CreateAnnouncementModal({ isOpen, onClose, onCreated }) 
   const isFormValid = form.title.length > 0;
 
   return (
-    <div className="fixed inset-0 bg-black/40 z-50 flex justify-end">
+    <div className="fixed inset-0 bg-black/40 z-[150] flex justify-end">
       <div className="bg-white h-full w-full max-w-[480px] flex flex-col shadow-2xl rounded-l-2xl animate-in slide-in-from-right duration-300">
         <form onSubmit={handleSubmit} className="h-full flex flex-col overflow-hidden">
           {/* Scrollable Content */}

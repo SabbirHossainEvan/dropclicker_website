@@ -1,17 +1,32 @@
 'use client';
+import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Search, Bell, Menu, User, ChevronDown } from 'lucide-react';
+import { Search, Bell, Menu, User, ChevronDown, LogOut, Settings } from 'lucide-react';
 import { useUserNavigation } from '@/context/UserNavigationContext';
 import Image from 'next/image';
 
 /**
  * Pixel-perfect UserHeader based on the provided design.
  * Features a dark theme, pill-shaped layout, centered search, and right-side actions.
+ * Now includes a user dropdown for logout and profile info.
  */
 export default function UserHeader() {
   const { setSidebarOpen } = useUserNavigation();
   const router = useRouter();
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
   const isConnected = true;
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setDropdownOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   return (
     <header className="flex items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 md:px-10 h-[64px] sm:h-[70px] bg-[#14083A] shadow-xl fixed top-0 left-0 w-full z-[100]">
@@ -76,56 +91,57 @@ export default function UserHeader() {
           <Bell size={18} className="sm:size-[22px] text-black" strokeWidth={1.5} />
         </button>
 
-        {/* Profile */}
-        <div className="flex items-center gap-2 sm:gap-4 group cursor-pointer pl-0.5">
-          <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-full bg-white flex items-center justify-center border-2 border-white/20 overflow-hidden shadow-2xl transition-transform group-hover:scale-105">
-            <User size={18} className="text-black sm:size-[22px]" />
+        {/* Profile with Dropdown */}
+        <div className="relative" ref={dropdownRef}>
+          <div 
+            onClick={() => setDropdownOpen(!dropdownOpen)}
+            className="flex items-center gap-2 sm:gap-4 group cursor-pointer pl-0.5"
+          >
+            <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-full bg-white flex items-center justify-center border-2 border-white/20 overflow-hidden shadow-2xl transition-transform group-hover:scale-105">
+              <User size={18} className="text-black sm:size-[22px]" />
+            </div>
+            <div className="hidden md:flex items-center gap-1.5">
+              <span className="text-xs sm:text-sm font-bold text-white tracking-wide">User140624</span>
+              <ChevronDown 
+                size={14} 
+                className={`text-white/40 transition-all transform ${dropdownOpen ? 'rotate-180' : 'group-hover:translate-y-0.5'}`} 
+              />
+            </div>
           </div>
-          <div className="hidden md:flex items-center gap-1.5">
-            <span className="text-xs sm:text-sm font-bold text-white tracking-wide">User140624</span>
-            <ChevronDown size={14} className="text-white/40 group-hover:text-white transition-all transform group-hover:translate-y-0.5" />
-          </div>
+
+          {/* Dropdown Menu */}
+          {dropdownOpen && (
+            <div className="absolute right-0 mt-3 w-64 bg-white rounded-2xl shadow-2xl border border-gray-100 py-3 animate-in fade-in zoom-in duration-200 origin-top-right z-[110]">
+              <div className="px-4 py-3 border-b border-gray-50 mb-2">
+                <p className="text-xs text-gray-400 font-semibold tracking-widest uppercase mb-1">Signed in as</p>
+                <p className="text-sm font-bold text-gray-900 truncate">Jenny Wilson</p>
+                <p className="text-[11px] text-gray-500 truncate">jen.wilson@example.com</p>
+              </div>
+              
+              <div className="px-2 space-y-1">
+                <button 
+                  onClick={() => { router.push('/user/settings'); setDropdownOpen(false); }}
+                  className="flex w-full items-center gap-3 px-3 py-2.5 text-sm font-semibold text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all"
+                >
+                  <Settings size={18} />
+                  Settings
+                </button>
+                
+                <div className="h-px bg-gray-50 my-1 mx-2" />
+                
+                <button 
+                  onClick={() => { router.push('/'); setDropdownOpen(false); }}
+                  className="flex w-full items-center gap-3 px-3 py-2.5 text-sm font-bold text-red-500 hover:bg-red-50 rounded-xl transition-all"
+                >
+                  <LogOut size={18} />
+                  Log out
+                </button>
+              </div>
+            </div>
+          )}
         </div>
 
       </div>
     </header>
   );
 }
-
-/* 
-// Previous UserHeader version commented out below:
-
-import { Search, Bell, Menu } from 'lucide-react';
-import { useUserNavigation } from '@/context/UserNavigationContext';
-
-function OldUserHeader() {
-  const { setSidebarOpen } = useUserNavigation();
-  const isConnected = true;
-
-  return (
-    <header className="flex items-center justify-between gap-3 px-4 py-3 bg-white rounded-2xl border border-gray-100 shadow-sm mb-4 sm:mb-6">
-      <div className="flex items-center gap-2.5 flex-1 min-w-0">
-        <button
-          onClick={() => setSidebarOpen(true)}
-          className="lg:hidden flex h-9 w-9 items-center justify-center rounded-xl border border-gray-200 text-gray-500 hover:bg-gray-50 hover:text-gray-700 transition-colors flex-shrink-0"
-        >
-          <Menu size={18} strokeWidth={2} />
-        </button>
-        <div className="flex items-center gap-2.5 flex-1 max-w-full min-w-0 border border-gray-200 rounded-xl px-3 py-2">
-          <Search size={16} className="text-gray-400 flex-shrink-0" />
-          <input type="text" placeholder="Search products" className="w-full text-sm text-gray-700 bg-transparent outline-none" />
-        </div>
-      </div>
-      <div className="flex items-center gap-2.5 flex-shrink-0">
-        <div className="flex items-center gap-2 border border-gray-200 rounded-full px-3.5 py-1.5">
-          <span className="text-sm font-semibold text-gray-800">Connected</span>
-          <span className="w-2 h-2 rounded-full bg-green-500" />
-        </div>
-        <button className="rounded-full border border-gray-200 p-2.5 hover:bg-gray-50 transition-colors">
-          <Bell size={17} className="text-gray-400" />
-        </button>
-      </div>
-    </header>
-  );
-}
-*/
