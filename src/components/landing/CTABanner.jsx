@@ -26,15 +26,15 @@ export default function CTABanner() {
             </g>
           </svg>
         </div>
-
+        {/* sdf;lsdf */}
         {/* Content Layer */}
         <div className="relative z-10 flex flex-col items-center justify-center text-center py-14 px-8 w-full">
           <h2 className="text-2xl font-bold text-[#1E3A5F] max-w-lg mx-auto leading-snug mb-6 uppercase tracking-wide">
             Interested In Growing Your Online Presence?
           </h2>
-          <button className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-8 py-3 text-sm font-semibold shadow-md transition-all hover:scale-105 active:scale-95">
+          {/* <button className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-8 py-3 text-sm font-semibold shadow-md transition-all hover:scale-105 active:scale-95">
             Let's Talk
-          </button>
+          </button> */}
         </div>
       </div>
     </section>
