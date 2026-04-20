@@ -5,30 +5,30 @@ import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 
 const DropshippingHub = () => {
-    return (
-        <section className="relative w-full bg-[#F8FAFF] py-20 lg:py-32 overflow-hidden">
-            {/* Container */}
-            <div className="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+  return (
+    <section className="relative w-full bg-[#F8FAFF] py-20 lg:py-32 overflow-hidden">
+      {/* Container */}
+      <div className="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
 
-                {/* Left Side: Visual Mockup */}
-                <div className="relative w-full lg:w-1/2 flex items-center justify-center translate-y-10 lg:translate-y-0">
-                    <div>
-                        <Image src="/dropshippingHub.png" alt="Hero" width={625} height={605} />
-                    </div>
-                    {/* Background Grid Pattern */}
-                    <div
-                        className="absolute inset-0 z-0 pointer-events-none opacity-[0.25]"
-                        style={{
-                            backgroundImage: `
+        {/* Left Side: Visual Mockup */}
+        <div className="relative w-full lg:w-1/2 flex items-center justify-center translate-y-10 lg:translate-y-0">
+          <div>
+            <Image src="/hub.png" alt="Hero" width={625} height={605} />
+          </div>
+          {/* Background Grid Pattern */}
+          <div
+            className="absolute inset-0 z-0 pointer-events-none opacity-[0.25]"
+            style={{
+              backgroundImage: `
                                 linear-gradient(to right, #E2E8F0 1px, transparent 1px),
                                 linear-gradient(to bottom, #E2E8F0 1px, transparent 1px)
                             `,
-                            backgroundSize: '110px 110px',
-                        }}
-                    />
+              backgroundSize: '110px 110px',
+            }}
+          />
 
 
-                    {/* <div className="relative z-10 w-full max-w-[500px]">
+          {/* <div className="relative z-10 w-full max-w-[500px]">
             
             <div className="grid grid-cols-3 gap-4 mb-4">
           
@@ -79,35 +79,35 @@ const DropshippingHub = () => {
               </div>
             </div>
           </div> */}
-                </div>
+        </div>
 
-                {/* Right Side: Text Content */}
-                <div className="w-full lg:w-1/2 flex flex-col items-start max-w-[600px] z-10">
-                    {/* Badge Label */}
-                    <div className="bg-[#EFF6FF] text-[#2563EB] px-5 py-2.5 rounded-full text-[14px] font-extrabold mb-8 shadow-sm border border-[#2563EB1A]">
-                        Dropshipping Hub
-                    </div>
+        {/* Right Side: Text Content */}
+        <div className="w-full lg:w-1/2 flex flex-col items-start max-w-[600px] z-10">
+          {/* Badge Label */}
+          <div className="bg-[#EFF6FF] text-[#2563EB] px-5 py-2.5 rounded-full text-[14px] font-extrabold mb-8 shadow-sm border border-[#2563EB1A]">
+            Dropshipping Hub
+          </div>
 
-                    {/* Heading */}
-                    <h2 className="text-[40px] lg:text-[48px] font-[500] text-[#111827] leading-[1.1] mb-8 tracking-tight">
-                        Take Full Control of Your Store with Smart Analytics
-                    </h2>
+          {/* Heading */}
+          <h2 className="text-[40px] lg:text-[48px] font-[500] text-[#111827] leading-[1.1] mb-8 tracking-tight">
+            Take Full Control of Your Store with Smart Analytics
+          </h2>
 
-                    {/* Description */}
-                    <p className="text-[14px] lg:text-[16px] text-[#4B5563] leading-[1.6] mb-12 max-w-[540px] font-[400] opacity-80">
-                        Easily monitor your store&apos;s health in one place—track sales, profit margins, and daily revenue. Stay on track with a clear financial structure that helps you scale your dropshipping business effortlessly.
-                    </p>
+          {/* Description */}
+          <p className="text-[14px] lg:text-[16px] text-[#4B5563] leading-[1.6] mb-12 max-w-[540px] font-[400] opacity-80">
+            Easily monitor your store&apos;s health in one place—track sales, profit margins, and daily revenue. Stay on track with a clear financial structure that helps you scale your dropshipping business effortlessly.
+          </p>
 
-                    {/* CTA Button */}
-                    <button className="bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-[900] text-[17px] px-12 py-5 rounded-[20px] transition-all duration-300 shadow-xl shadow-blue-200 active:scale-95 flex items-center gap-3 group">
-                        Get Started
-                        <ArrowRight size={22} strokeWidth={2.5} className="group-hover:translate-x-1 transition-transform" />
-                    </button>
-                </div>
+          {/* CTA Button */}
+          <button className="bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-[900] text-[17px] px-12 py-5 rounded-[20px] transition-all duration-300 shadow-xl shadow-blue-200 active:scale-95 flex items-center gap-3 group">
+            Get Started
+            <ArrowRight size={22} strokeWidth={2.5} className="group-hover:translate-x-1 transition-transform" />
+          </button>
+        </div>
 
-            </div>
-        </section>
-    );
+      </div>
+    </section>
+  );
 };
 
 export default DropshippingHub;

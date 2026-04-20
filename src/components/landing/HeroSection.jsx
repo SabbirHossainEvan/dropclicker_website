@@ -109,13 +109,17 @@ const HeroSection = () => {
         {/* Right Column: Hero Illustration */}
         <div className="relative order-1 lg:order-2 w-full flex justify-center items-center">
           <div className="relative w-full max-w-[500px] lg:max-w-none transform transition-all duration-1000 hover:scale-[1.01]">
+            {/* Luminous Glow / White Mist beneath the image */}
+            <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-[85%] h-[40px] bg-white/60 blur-[60px] rounded-full z-[-1]" />
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[60%] h-[20px] bg-white/40 blur-[40px] rounded-full z-[-1]" />
+
             <Image
-              src="/heroImage.png"
+              src="/Hiro.png"
               alt="DropClicker Success Dashboard"
               width={625}
               height={605}
               priority
-              className="w-full h-auto object-contain drop-shadow-2xl"
+              className="w-full h-auto object-contain drop-shadow-[0_35px_35px_rgba(255,255,255,0.8)]"
             />
           </div>
         </div>

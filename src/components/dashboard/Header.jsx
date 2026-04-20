@@ -1,6 +1,7 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { Search, Bell, Menu, User, ChevronDown, LogOut, Settings } from 'lucide-react';
 import { useNavigation } from '@/context/NavigationContext';
 import Image from 'next/image';
@@ -41,10 +42,8 @@ export default function Header() {
           <Menu size={18} className="sm:size-5" />
         </button>
 
-        <div
-          role="button"
-          tabIndex={0}
-          onClick={() => router.push('/')}
+        <a
+          href="/"
           className="flex items-center justify-center h-full cursor-pointer hover:opacity-80 transition-opacity"
         >
           <Image
@@ -55,7 +54,7 @@ export default function Header() {
             alt="DropClicker Logo"
             className="h-7 sm:h-9 md:h-10 w-auto object-contain"
           />
-        </div>
+        </a>
       </div>
 
       {/* Center: Search Bar - Hidden on mobile/tablet, centered on desktop */}

@@ -22,7 +22,7 @@ const LandingNavbar = () => {
       <div className="bg-white/90 backdrop-blur-md border border-gray-100 shadow-sm rounded-xl px-6 py-1 flex items-center justify-between relative">
         {/* Logo */}
         <div className="flex items-center gap-2">
-          <Link href="/">
+          <a href="/">
             <Image
               src="/Dropclicker.png"
               alt="Dropclicker Logo"
@@ -31,7 +31,7 @@ const LandingNavbar = () => {
               priority
               className="h-12 w-auto object-contain"
             />
-          </Link>
+          </a>
 
         </div>
 

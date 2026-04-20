@@ -31,8 +31,9 @@ export default function Home() {
 
         <JourneySection></JourneySection>
         <PricingPlan />
-        <InfluencerTestimonials></InfluencerTestimonials>
-        <FAQ></FAQ>        {/* <TestimonialsAndFAQ></TestimonialsAndFAQ> */}
+        {/* <InfluencerTestimonials></InfluencerTestimonials> */}
+        {/* <FAQ></FAQ>         */}
+        <TestimonialsAndFAQ></TestimonialsAndFAQ>
         <CTABanner></CTABanner>
         <Footer></Footer>
         {/* Further sections like #how-it-works can be added here */}
