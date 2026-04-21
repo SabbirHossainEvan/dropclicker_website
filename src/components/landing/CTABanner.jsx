@@ -2,7 +2,7 @@ import React from 'react';
 
 export default function CTABanner() {
   return (
-    <section className="w-full relative">
+    <section className="w-full relative ">
       <div className="w-full relative overflow-hidden flex flex-col items-center justify-center">
 
         {/* SVG Background */}
@@ -14,16 +14,11 @@ export default function CTABanner() {
             className="w-full h-full"
             preserveAspectRatio="xMidYMid slice"
           >
-            <rect width="1444" height="460" fill="#F3FAFE" />
+            <rect width="1444" height="460" fill="#88C9F8" />
             <mask id="mask0_2663_8145" style={{ maskType: 'alpha' }} maskUnits="userSpaceOnUse" x="0" y="0" width="1444" height="460">
               <rect width="1444" height="460" fill="#E7F4FE" />
             </mask>
-            <g mask="url(#mask0_2663_8145)">
-              <rect opacity="0.4" x="-49.7158" y="-101" width="638.002" height="584.472" rx="50" transform="rotate(45 -49.7158 -101)" fill="#1093F1" />
-              <rect x="-183.716" y="-96" width="638.002" height="584.472" rx="50" transform="rotate(45 -183.716 -96)" fill="#B7DFFB" />
-              <rect opacity="0.1" x="1455.36" y="-150.929" width="125.311" height="584.472" rx="50" transform="rotate(45 1455.36 -150.929)" fill="#1093F1" />
-              <rect opacity="0.14" x="1678.28" y="-147" width="137.698" height="584.472" rx="50" transform="rotate(45 1678.28 -147)" fill="#1093F1" />
-            </g>
+
           </svg>
         </div>
         {/* sdf;lsdf */}

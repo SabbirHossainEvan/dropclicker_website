@@ -90,6 +90,23 @@ export default function ExploreCategories() {
   };
 
   const activeDotIdx = featuredIdx % cards.length;
+  const [transitionDuration, setTransitionDuration] = useState(0.7);
+
+  // Seamless looping logic
+  useEffect(() => {
+    const total = cards.length;
+    // When we get near the end of our 30x buffer, jump back to the middle
+    if (featuredIdx >= total * 25 || featuredIdx <= total * 5) {
+      const timer = setTimeout(() => {
+        setTransitionDuration(0);
+        const newIdx = (total * 10) + (featuredIdx % total);
+        setFeaturedIdx(newIdx);
+        // Reset transition after jump
+        setTimeout(() => setTransitionDuration(0.7), 50);
+      }, 700); // wait for existing transition to complete
+      return () => clearTimeout(timer);
+    }
+  }, [featuredIdx, cards.length]);
 
   return (
     <section className="relative w-full bg-[#F8FAFF] py-8 overflow-hidden" id="explore-categories ">
@@ -102,11 +119,22 @@ export default function ExploreCategories() {
         }}
       />
 
-      {/* Mountain Shapes Background from Image */}
-      <div
-        className="absolute inset-x-0 bottom-0 top-1/4 z-0 pointer-events-none opacity-60 bg-no-repeat bg-cover bg-bottom mix-blend-multiply"
-        style={{ backgroundImage: `url('/Frame%202147238494.png')` }}
-      />
+      {/* Decorative SVG Background Shape */}
+      <div className="absolute left-0 right-0 bottom-0 z-0 pointer-events-none opacity-50 mix-blend-multiply">
+        <svg
+          width="1423"
+          height="721"
+          viewBox="0 0 1423 721"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="w-[800px] lg:w-[1423px] h-auto"
+        >
+          <path
+            d="M7.32626 27.157C19.9479 2.59608 50.0903 -7.08261 74.6512 5.539L1395.81 684.47C1420.37 697.092 1430.05 727.234 1417.43 751.795L944.976 1671.17C932.357 1695.72 902.383 1705.49 877.824 1692.87C761.486 1633.12 440.907 1468.44 217.565 1353.56C-5.25335 1238.95 -327.011 1073.67 -443.647 1013.76C-468.214 1001.14 -477.742 971.073 -465.118 946.508L7.32626 27.157Z"
+            fill="#CFE9FC"
+          />
+        </svg>
+      </div>
 
       <div className="relative z-10 w-full overflow-hidden">
         {/* Header Section */}
@@ -134,7 +162,7 @@ export default function ExploreCategories() {
                 width: 'max-content',
                 gap: `${GAP}px`,
                 transform: `translateX(-${featuredIdx * OFFSET_PER_SLIDE}px)`,
-                transition: 'transform 0.7s cubic-bezier(0.25, 1, 0.5, 1)'
+                transition: `transform ${transitionDuration}s cubic-bezier(0.25, 1, 0.5, 1)`
               }}
             >
               {EXTENDED_CARDS.map((card, idx) => {
@@ -151,10 +179,10 @@ export default function ExploreCategories() {
                         : 'w-[260px] h-[350px] lg:h-[360px]'
                       }
                     `}
-                    style={{ transition: 'all 0.7s cubic-bezier(0.25, 1, 0.5, 1)' }}
+                    style={{ transition: `all ${transitionDuration}s cubic-bezier(0.25, 1, 0.5, 1)` }}
                   >
                     {/* Image Area */}
-                    <div className={`relative w-full bg-gray-50 overflow-hidden ${isFeatured ? 'h-48 lg:h-52' : 'h-44'}`} style={{ transition: 'all 0.7s cubic-bezier(0.25, 1, 0.5, 1)' }}>
+                    <div className={`relative w-full bg-gray-50 overflow-hidden ${isFeatured ? 'h-48 lg:h-52' : 'h-44'}`} style={{ transition: `all ${transitionDuration}s cubic-bezier(0.25, 1, 0.5, 1)` }}>
                       <img
                         src={card.image}
                         alt={card.title}
@@ -164,7 +192,7 @@ export default function ExploreCategories() {
 
                     {/* Text Content */}
                     <div className="p-5 flex flex-col flex-1">
-                      <h3 className={`font-bold text-gray-900 mb-2 ${isFeatured ? 'text-[19px]' : 'text-[16px]'}`} style={{ transition: 'all 0.7s cubic-bezier(0.25, 1, 0.5, 1)' }}>
+                      <h3 className={`font-bold text-gray-900 mb-2 ${isFeatured ? 'text-[19px]' : 'text-[16px]'}`} style={{ transition: `all ${transitionDuration}s cubic-bezier(0.25, 1, 0.5, 1)` }}>
                         {card.title}
                       </h3>
                       <p className={`text-gray-500 leading-relaxed max-w-[280px] ${isFeatured ? 'text-[14px] mb-6 line-clamp-3' : 'text-[13px] mb-4 line-clamp-2'}`}>

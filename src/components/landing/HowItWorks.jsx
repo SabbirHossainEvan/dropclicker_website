@@ -46,21 +46,22 @@ export default function HowItWorks() {
                 <Box size={26} className="text-[#2563EB]" strokeWidth={2.5} />
               </div>
               <h3 className="text-[28px] font-[900] text-[#0F172A] leading-tight mb-5 tracking-tight">
-                Automatic Order Fulfillment
+                Real-Time Analytics
               </h3>
               <p className="text-[16px] text-[#4B5563] leading-[1.7] max-w-[340px] font-medium opacity-90">
-                When a customer buys from your store, DropClicker instantly forwards the order details and payment to
-                the UK supplier. You don&apos;t have to lift a finger
+                Monitor performance as it happens. Instantly access live metrics to make faster, smarter decisions across your business.
               </p>
             </div>
 
             {/* mockup image bottom */}
             <div className="relative mt-auto flex justify-center translate-y-6 group-hover:translate-y-4 transition-transform duration-500">
               <img
-                src="/automic.png"
+                src="/123.png"
                 alt="Automatic Fulfillment"
-                className="w-full h-auto object-cover rounded-t-2xl shadow-2xl shadow-blue-900/10"
+                className="w-full h-auto object-cover rounded-t-2xl mb-4 shadow-2xl shadow-blue-900/10"
               />
+              {/* White Mist/Shadow for Blending */}
+              <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white via-white/20 to-transparent pointer-events-none z-10" />
             </div>
           </div>
 
@@ -79,12 +80,27 @@ export default function HowItWorks() {
               </p>
             </div>
             {/* product mockup area */}
-            <div className="px-10 mt-auto flex justify-center translate-y-8 group-hover:translate-y-6 transition-transform duration-500">
-              <img
-                src="/winningProduct.png"
-                alt="Find winning products"
-                className="w-full h-auto rounded-t-[32px] shadow-2xl shadow-blue-900/10 border-x border-t border-gray-100"
-              />
+            <div className="px-10 mt-auto flex justify-center translate-y-2 group-hover:translate-y-0 transition-transform duration-500 relative">
+              <div className="relative w-full">
+                <img
+                  src="/topLine.png"
+                  alt="Top Decorator"
+                  className="absolute -top-1 lg:-top-2 left-1/2 -translate-x-1/2 w-[180px] lg:w-[240px] h-auto z-30 pointer-events-none"
+                />
+                <img
+                  src="/winningProduct.png"
+                  alt="Find winning products"
+                  className="w-full h-auto rounded-t-[32px] shadow-2xl shadow-blue-900/10 border-x border-t border-gray-100"
+                />
+                {/* Secondary Overlay Image */}
+                <img
+                  src="/winningProductAboveImage.png"
+                  alt="Winning Product Detail"
+                  className="absolute bottom-0 -right-2 w-[160px] lg:w-[220px] h-auto z-20 translate-y-4"
+                />
+              </div>
+              {/* White Mist/Shadow for Blending */}
+              <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white via-white/20 to-transparent pointer-events-none z-10 mx-10" />
             </div>
           </div>
         </div>
@@ -129,10 +145,17 @@ export default function HowItWorks() {
           <div className="px-10 pb-0 lg:px-20">
             <div className="relative group/img overflow-hidden rounded-t-[40px] border-x border-t border-gray-100/50 shadow-[0_48px_96px_-24px_rgba(0,0,0,0.15)] translate-y-10 group-hover:translate-y-6 transition-transform duration-700">
               <img
+                src="/topLine.png"
+                alt="Top Decorator"
+                className="absolute -top-2 lg:-top-3 left-1/2 -translate-x-1/2 w-[240px] lg:w-[320px] h-auto z-30 pointer-events-none"
+              />
+              <img
                 src="/oneDashboard.png"
                 alt="Management Dashboard"
                 className="w-full h-auto object-cover"
               />
+              {/* White Mist/Shadow for Blending */}
+              <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-white via-white/20 to-transparent pointer-events-none z-10" />
             </div>
           </div>
         </div>

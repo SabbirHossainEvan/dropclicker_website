@@ -182,7 +182,7 @@ export default function TestimonialsAndFAQ() {
       {/* ── Background SVGs (Testimonials & FAQ) ── */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden flex flex-col items-start">
         {/* Testimonials BG */}
-        <svg className="w-full lg:w-[1232px] h-auto" preserveAspectRatio="xMinYMin slice" viewBox="0 0 1232 582" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg className="w-full lg:w-[1332px] h-auto" preserveAspectRatio="xMinYMin slice" viewBox="0 0 1232 582" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path opacity="0.88" d="M-237.889 -79.5291C-225.267 -104.09 -195.124 -113.768 -170.563 -101.145L1203.89 605.227C1228.45 617.849 1238.13 647.992 1225.5 672.552L860.262 1383.24C847.641 1407.79 817.599 1417.52 793.04 1404.9C673.679 1343.58 339.051 1171.66 106.223 1051.92C-126.06 932.46 -461.924 759.9 -581.587 698.424C-606.153 685.804 -615.747 655.702 -603.123 631.138L-237.889 -79.5291Z" fill="url(#paint0_linear_3281_18137)" />
           <defs>
             <linearGradient id="paint0_linear_3281_18137" x1="938.5" y1="963" x2="82.5" y2="-15.4999" gradientUnits="userSpaceOnUse">
@@ -194,7 +194,7 @@ export default function TestimonialsAndFAQ() {
         </svg>
 
         {/* FAQ BG */}
-        <svg className="w-full lg:w-[1179px] h-auto -mt-2 md:-mt-10" preserveAspectRatio="xMinYMin slice" viewBox="0 0 1179 703" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg className="w-full lg:w-[1279px] h-auto -mt-0 md:-mt-0" preserveAspectRatio="xMinYMin slice" viewBox="0 0 1179 703" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path opacity="0.88" d="M-290.889 -787.529C-278.267 -812.09 -248.124 -821.768 -223.563 -809.145L1150.89 -102.773C1175.45 -90.1508 1185.13 -60.0081 1172.5 -35.4475L807.262 675.236C794.641 699.793 764.599 709.521 740.04 696.904C620.679 635.584 286.051 463.659 53.2228 343.919C-179.06 224.46 -514.924 51.9005 -634.587 -9.57606C-659.153 -22.1965 -668.747 -52.2979 -656.123 -76.8615L-290.889 -787.529Z" fill="url(#paint0_linear_3281_18197)" />
           <defs>
             <linearGradient id="paint0_linear_3281_18197" x1="885.5" y1="255" x2="29.5" y2="-723.5" gradientUnits="userSpaceOnUse">
