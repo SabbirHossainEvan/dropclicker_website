@@ -9,7 +9,7 @@ const LandingNavbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navLinks = [
-    { name: "How it Works", href: "#how-it-works" },
+    { name: "How it Works", href: "/how-it-works" },
     { name: "Product", href: "#product" },
     { name: "Pricing", href: "#pricing" },
     { name: "Contact", href: "#contact" },

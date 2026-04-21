@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { CheckCircle2 } from 'lucide-react';
-import BrandLogosBar from './BrandLogosBar';
 import Image from 'next/image';
 
 /* ── dot + grid background ── */
@@ -101,8 +100,22 @@ const HeroSection = () => {
             </div>
           </div>
 
-          <div className="w-full pt-4 overflow-hidden">
-            <BrandLogosBar />
+          {/* Stats Section inspired by screenshot */}
+          <div className="w-full pt-10 border-t border-slate-100/80 mt-8 relative z-20">
+            <div className="flex flex-row items-center justify-between sm:justify-start gap-12 lg:gap-16">
+              <div className="flex flex-col items-center">
+                <span className="text-3xl md:text-5xl font-light text-slate-800 tracking-tight">100k+</span>
+                <span className="text-[14px] md:text-[16px] text-gray-400 font-medium mt-2">Products</span>
+              </div>
+              <div className="flex flex-col items-center border-l border-slate-100/60 pl-8 lg:pl-12">
+                <span className="text-3xl md:text-5xl font-light text-slate-800 tracking-tight">£1M+</span>
+                <span className="text-[14px] md:text-[16px] text-gray-400 font-medium mt-2">Earned</span>
+              </div>
+              <div className="flex flex-col items-center   rounded-3xl p-6 lg:p-8 shadow-2xl shadow-blue-900/5 -my-4">
+                <span className="text-3xl md:text-5xl font-light text-slate-800 tracking-tight">1,000+</span>
+                <span className="text-[14px] md:text-[16px] text-gray-400 font-medium mt-2">Members</span>
+              </div>
+            </div>
           </div>
         </div>
 
