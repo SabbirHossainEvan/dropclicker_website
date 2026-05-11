@@ -60,7 +60,7 @@ export default function StartSellingSteps() {
             return (
               <article
                 key={step.title}
-                className="group animate-fade-up grid items-center gap-8 rounded-[28px] bg-[#f5ede7] p-4 shadow-[0_12px_40px_rgba(97,71,39,0.06)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_54px_rgba(97,71,39,0.1)] lg:grid-cols-[1.12fr_0.88fr] lg:gap-10 lg:p-6"
+                className="group animate-fade-up grid items-center gap-8 rounded-[28px] bg-[#f8f2e8]/96 p-4 shadow-[0_12px_40px_rgba(97,71,39,0.06)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_54px_rgba(97,71,39,0.1)] lg:grid-cols-[1.12fr_0.88fr] lg:gap-10 lg:p-6"
                 style={{ animationDelay: `${0.1 + index * 0.12}s` }}
               >
                 <div className="px-4 py-4 lg:px-5 lg:py-5">

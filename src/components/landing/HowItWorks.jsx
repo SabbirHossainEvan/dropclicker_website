@@ -16,7 +16,7 @@ const GRID_BG = {
 
 export default function HowItWorks() {
   return (
-    <section className="relative w-full bg-[#F8FAFF] overflow-hidden py-16 lg:py-24" id="how-it-works">
+    <section className="relative w-full bg-[#f8f2e8]/96 overflow-hidden py-16 lg:py-24" id="how-it-works">
       {/* grid bg */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.25]" style={GRID_BG} />
 
