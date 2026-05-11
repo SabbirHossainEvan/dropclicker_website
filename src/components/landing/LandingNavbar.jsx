@@ -18,9 +18,9 @@ export default function LandingNavbar() {
   return (
     <nav className="fixed inset-x-0 top-0 z-50">
       <div className="mx-auto max-w-[1600px]">
-        <div className="rounded-b-[20px] border border-[#e7ddcd] bg-[#f8f2e8]/96 px-6 py-3 shadow-[0_6px_22px_rgba(76,60,34,0.05)] backdrop-blur md:px-10">
+        <div className="animate-fade-down rounded-b-[20px] border border-[#e7ddcd] bg-[#f8f2e8]/96 px-6 py-3 shadow-[0_6px_22px_rgba(76,60,34,0.05)] backdrop-blur md:px-10">
           <div className="flex items-center justify-between">
-            <Link href="/" className="flex shrink-0 items-center">
+            <Link href="/" className="animate-fade-down flex shrink-0 items-center animation-delay-100">
               <Image
                 src="/Dropclicker.png"
                 alt="DropClicker Logo"
@@ -36,7 +36,8 @@ export default function LandingNavbar() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className="text-[14px] font-normal text-[#1f1d1a] transition-colors hover:text-[#6d49cb]"
+                  className="animate-fade-down text-[14px] font-normal text-[#1f1d1a] transition-colors hover:text-[#6d49cb]"
+                  style={{ animationDelay: `${0.18 + navLinks.indexOf(link) * 0.08}s` }}
                 >
                   {link.name}
                 </Link>
@@ -46,13 +47,13 @@ export default function LandingNavbar() {
             <div className="hidden items-center gap-5 md:flex">
               <Link
                 href="/login"
-                className="text-[14px] font-semibold text-[#6d49cb] transition-colors hover:text-[#5d39bc]"
+                className="animate-fade-down text-[14px] font-semibold text-[#6d49cb] transition-colors hover:text-[#5d39bc] animation-delay-500"
               >
                 Log In
               </Link>
               <Link
                 href="/signup"
-                className="rounded-[14px] bg-[#7550d8] px-7 py-3 text-[14px] font-semibold text-white shadow-[0_10px_20px_rgba(117,80,216,0.18)] transition-colors hover:bg-[#6844cb]"
+                className="animate-fade-down rounded-[14px] bg-[#7550d8] px-7 py-3 text-[14px] font-semibold text-white shadow-[0_10px_20px_rgba(117,80,216,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#6844cb] hover:shadow-[0_16px_28px_rgba(117,80,216,0.24)] animation-delay-600"
               >
                 Sign Up
               </Link>
@@ -61,7 +62,7 @@ export default function LandingNavbar() {
             <button
               type="button"
               onClick={() => setIsMenuOpen((open) => !open)}
-              className="rounded-full p-2 text-[#2b2723] hover:bg-white/70 md:hidden"
+              className="animate-fade-down rounded-full p-2 text-[#2b2723] transition-colors hover:bg-white/70 md:hidden animation-delay-150"
               aria-label="Toggle navigation menu"
             >
               {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -69,7 +70,7 @@ export default function LandingNavbar() {
           </div>
 
           {isMenuOpen && (
-            <div className="mt-4 rounded-[18px] border border-[#eadfce] bg-white/95 p-4 shadow-lg md:hidden">
+            <div className="animate-fade-up mt-4 rounded-[18px] border border-[#eadfce] bg-white/95 p-4 shadow-lg md:hidden">
               <div className="flex flex-col gap-2">
                 {navLinks.map((link) => (
                   <Link
