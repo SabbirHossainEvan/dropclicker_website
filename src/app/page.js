@@ -14,6 +14,7 @@ import LandingNavbar from "@/components/landing/LandingNavbar";
 import TestimonialsAndFAQ from "@/components/landing/TestimonialsAndFAQ";
 import TrendingMarketplace from "@/components/landing/TrendingMarketplace";
 import PricingPlan from "@/components/landing/pricingPlan";
+import StartSellingSteps from "@/components/landing/StartSellingSteps";
 
 
 export default function Home() {
@@ -22,6 +23,7 @@ export default function Home() {
       <LandingNavbar />
       <main>
         <HeroSection />
+        <StartSellingSteps />
         <HowItWorks></HowItWorks>
         <ExploreCategories></ExploreCategories>
         <DropshippingHub></DropshippingHub>
