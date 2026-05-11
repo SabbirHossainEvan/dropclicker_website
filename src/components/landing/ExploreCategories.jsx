@@ -146,7 +146,7 @@ export default function ExploreCategories() {
         </div>
 
         {/* Card Container Layout */}
-        <div className="w-full max-w-[1240px] mx-auto relative px-6 xl:px-0">
+        <div className="w-full max-w-[1600px] mx-auto relative px-6 xl:px-0">
 
           {/* Floating Orange Decorators */}
           <div className="absolute z-20 pointer-events-none" style={{ top: '8%', right: '15%' }}>

@@ -17,7 +17,7 @@ export default function TrendingMarketplace() {
         }}
       />
 
-      <div className="relative z-10 max-w-[1280px] mx-auto px-6">
+      <div className="relative z-10 max-w-[1600px] mx-auto px-6">
         {/* Header Section */}
         {/* <div className="text-center mb-16 lg:mb-20">
           <h2 className="text-[42px] lg:text-[64px] font-[900] text-[#111827] leading-[1.1] mb-6 tracking-tight">

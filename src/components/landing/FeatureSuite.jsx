@@ -43,7 +43,7 @@ export default function FeatureSuite() {
         }}
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
+      <div className="relative z-10 max-w-[1600px] mx-auto px-6">
 
         {/* SECTION HEADER — REFINED SIZES */}
         <div className="text-center mb-16 relative z-10">

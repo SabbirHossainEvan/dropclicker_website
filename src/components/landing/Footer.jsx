@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="w-full bg-[#0D1B2A] text-white">
       {/* Top Section */}
-      <div className="max-w-7xl mx-auto px-8 py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
+      <div className="max-w-[1600px] mx-auto px-8 py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
         {/* Column 1: Brand */}
         <div className="flex flex-col">
           <Link href="/" className="flex items-center gap-2 mb-4">
@@ -73,7 +73,7 @@ export default function Footer() {
       <div className="w-full border-t border-gray-800" />
 
       {/* Bottom Bar */}
-      <div className="max-w-7xl mx-auto px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div className="max-w-[1600px] mx-auto px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-4">
         <p className="text-sm text-gray-500">
           © 2026 DropClicker. All rights reserved.
         </p>

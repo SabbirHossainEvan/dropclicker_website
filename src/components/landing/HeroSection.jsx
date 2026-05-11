@@ -1,145 +1,102 @@
 'use client';
 
-import React from 'react';
-import { CheckCircle2 } from 'lucide-react';
 import Image from 'next/image';
+import { CheckCircle2 } from 'lucide-react';
+import heroImage from '../../../public/Hiro.png';
 
-/* ── dot + grid background ── */
 const GRID_BG = {
   backgroundImage: `
-    linear-gradient(to right, #E2E8F0 1px, transparent 1px),
-    linear-gradient(to bottom, #E2E8F0 1px, transparent 1px)
+    linear-gradient(to right, rgba(229, 219, 202, 0.46) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(229, 219, 202, 0.46) 1px, transparent 1px)
   `,
-  backgroundSize: '110px 110px',
+  backgroundSize: '73px 73px',
 };
 
-const HeroSection = () => {
+const stats = [
+  { value: '100k+', label: 'Products' },
+  { value: '£1M+', label: 'Earned' },
+  { value: '1,000+', label: 'Members' },
+];
+
+export default function HeroSection() {
   return (
-    <section className="relative w-full pt-16 lg:pt-32 pb-16 lg:pb-0 overflow-hidden bg-[#F8FAFF]">
-      {/* grid bg from HowItWorks */}
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.25]" style={GRID_BG} />
+    <section className="relative overflow-hidden bg-[#f7f1e6] pb-14 pt-28 lg:pb-0 lg:pt-[104px]">
+      <div className="absolute inset-0 opacity-75" style={GRID_BG} />
+      <div className="absolute inset-x-0 top-0 h-24 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.72),_transparent_72%)]" />
 
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
-
-        {/* Left Column: Text Content */}
-        <div className="z-10 space-y-8 flex flex-col items-center lg:items-start text-center lg:text-left order-2 lg:order-1 mb-12 lg:mb-0">
-
-          {/* Label Badge */}
-          <div className="inline-flex items-center gap-2 bg-white border border-blue-100 shadow-sm rounded-full px-4 py-1.5 focus-within:ring-2 focus-within:ring-blue-100 transition-all">
+      <div className="relative mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-10 px-6 lg:grid-cols-[540px_minmax(0,1fr)] lg:gap-3 lg:px-8">
+        <div className="max-w-[540px] pt-6 lg:pt-12">
+          <div className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-[#dbd1c1] bg-white px-3.5 py-2 shadow-[0_8px_18px_rgba(76,60,34,0.05)]">
             <img
-              src='https://upload.wikimedia.org/wikipedia/en/a/ae/Flag_of_the_United_Kingdom.svg'
+              src="https://upload.wikimedia.org/wikipedia/en/a/ae/Flag_of_the_United_Kingdom.svg"
               alt="UK Flag"
-              className="w-5 h-4"
+              className="h-[18px] w-[27px] rounded-sm object-cover"
             />
-            <span className="text-[10px] font-bold text-gray-700  tracking-widest whitespace-nowrap">Exclusive UK Suppliers</span>
+            <span className="text-[14px] font-medium text-[#27211d]">
+              Exclusive UK Suppliers
+            </span>
           </div>
 
-          {/* Heading */}
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.1] tracking-tight">
-            Your All-in-One Tool <br />
-            for UK
-            <span className="relative inline-block px-2 ml-1">
-              {/* Highlight SVG Swash */}
-              <svg
-                className="absolute left-1/2 -translate-x-1/2 -bottom-4 lg:-bottom-6 w-[280px] md:w-[350px] lg:w-[400px] h-[80px] lg:h-[120px] mt-10 z-0 pointer-events-none"
-                viewBox="0 0 416 109"
-                fill="none"
-              >
-                <g opacity="0.6" filter="url(#hero-swash-ref)">
-                  <rect x="52" y="52" width="312" height="5" fill="#3786FB" />
-                </g>
-                <defs>
-                  <filter id="hero-swash-ref" x="0" y="0" width="416" height="109" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
-                    <feFlood floodOpacity="0" result="BackgroundImageFix" />
-                    <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
-                    <feTurbulence type="fractalNoise" baseFrequency="0.33" numOctaves="3" seed="8811" />
-                    <feDisplacementMap in="shape" scale="104" xChannelSelector="R" yChannelSelector="G" />
-                  </filter>
-                </defs>
-              </svg>
-
-              <span className="relative z-10 text-blue-500 font-medium">
-                Dropshipping
-              </span>
-
-              {/* Selection Handles Brackets */}
-              <span className="absolute inset-0 border-[2px] border-blue-400/60 rounded-sm -m-1">
-                <span className="absolute -top-1.5 -left-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
-                <span className="absolute -top-1.5 -right-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
-                <span className="absolute -bottom-1.5 -left-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
-                <span className="absolute -bottom-1.5 -right-1.5 w-2.5 h-2.5 bg-white border border-blue-500" />
-              </span>
-            </span>
+          <h1 className="max-w-[520px] text-[44px] font-medium leading-[0.98] tracking-[-0.045em] text-[#302c28] sm:text-[58px] lg:text-[62px]">
+            Your All-in-One Tool
+            <br />
+            for UK <span className="text-[#6a47c4]">Dropshipping</span>
             <br />
             Success
           </h1>
 
-          <p className="text-base md:text-lg text-slate-600 leading-relaxed max-w-[500px]">
-            Save time and boost profits with DropClicker. Automate everything from finding high-margin UK products to fulfilling orders with 24-48 hour delivery.
+          <p className="mt-5 max-w-[520px] text-[18px] leading-[1.42] text-[#746c63] lg:text-[17px]">
+            Save time and boost profits with DropClicker. Automate everything
+            from finding high-margin UK products to fulfilling orders with
+            24-48 hour delivery.
           </p>
 
-          <div className="w-full max-w-md space-y-4">
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center p-1.5 bg-white border border-gray-100 rounded-2xl sm:rounded-full shadow-xl shadow-gray-200/50">
-              <input
-                type="email"
-                placeholder="Enter your work email"
-                className="flex-1 px-6 py-3.5 bg-transparent outline-none text-sm text-gray-700"
-              />
-              <button className="bg-blue-600 text-white px-8 py-3.5 rounded-xl sm:rounded-full text-sm font-semibold hover:bg-blue-700 transition-all active:scale-[0.98]">
-                Start your trial
-              </button>
-            </div>
+          <div className="mt-8 flex max-w-[442px] flex-col gap-3 sm:flex-row">
+            <input
+              type="email"
+              placeholder="Enter your work email"
+              className="h-[48px] flex-1 rounded-[14px] border border-[#ddd2c2] bg-white px-7 text-[15px] text-[#3d372f] outline-none placeholder:text-[#a59c91] shadow-[0_6px_18px_rgba(88,71,43,0.05)]"
+            />
+            <button className="h-[48px] rounded-[14px] bg-[#7550d8] px-8 text-[15px] font-semibold text-white shadow-[0_12px_28px_rgba(117,80,216,0.22)] transition-colors hover:bg-[#6947ca]">
+              Start your trial
+            </button>
+          </div>
 
-            <div className="flex flex-wrap justify-center lg:justify-start gap-4 lg:gap-6 px-1">
-              <div className="flex items-center gap-2 text-[13px] md:text-sm text-gray-500">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" /> No credit card required
-              </div>
-              <div className="flex items-center gap-2 text-[13px] md:text-sm text-gray-500">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" /> 14-day free trial
-              </div>
+          <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 text-[14px] text-[#9b9185]">
+            <div className="flex items-center gap-2.5">
+              <CheckCircle2 className="h-4.5 w-4.5 text-[#24bbca]" />
+              <span>No credit card required</span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <CheckCircle2 className="h-4.5 w-4.5 text-[#24bbca]" />
+              <span>14-day free trial</span>
             </div>
           </div>
 
-          {/* Stats Section inspired by screenshot */}
-          <div className="w-full pt-10 border-t border-slate-100/80 mt-8 relative z-20">
-            <div className="flex flex-row items-center justify-between sm:justify-start gap-12 lg:gap-16">
-              <div className="flex flex-col items-center">
-                <span className="text-3xl md:text-5xl font-light text-slate-800 tracking-tight">100k+</span>
-                <span className="text-[14px] md:text-[16px] text-gray-400 font-medium mt-2">Products</span>
+          <div className="mt-12 grid max-w-[465px] grid-cols-3 border-t border-[#dfd4c5] pt-8">
+            {stats.map((stat) => (
+              <div key={stat.label} className="text-center">
+                <div className="text-[34px] font-medium tracking-[-0.05em] text-[#36312d] lg:text-[33px]">
+                  {stat.value}
+                </div>
+                <div className="mt-1.5 text-[14px] text-[#9c9488]">{stat.label}</div>
               </div>
-              <div className="flex flex-col items-center border-l border-slate-100/60 pl-8 lg:pl-12">
-                <span className="text-3xl md:text-5xl font-light text-slate-800 tracking-tight">£1M+</span>
-                <span className="text-[14px] md:text-[16px] text-gray-400 font-medium mt-2">Earned</span>
-              </div>
-              <div className="flex flex-col items-center   rounded-3xl p-6 lg:p-8 shadow-2xl shadow-blue-900/5 -my-4">
-                <span className="text-3xl md:text-5xl font-light text-slate-800 tracking-tight">1,000+</span>
-                <span className="text-[14px] md:text-[16px] text-gray-400 font-medium mt-2">Members</span>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 
-        {/* Right Column: Hero Illustration */}
-        <div className="relative order-1 lg:order-2 w-full flex justify-center items-center">
-          <div className="relative w-full max-w-[500px] lg:max-w-none transform transition-all duration-1000 hover:scale-[1.01]">
-            {/* Luminous Glow / White Mist beneath the image */}
-            <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-[85%] h-[40px] bg-white/60 blur-[60px] rounded-full z-[-1]" />
-            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[60%] h-[20px] bg-white/40 blur-[40px] rounded-full z-[-1]" />
-
+        <div className="relative flex items-end justify-center lg:min-h-[610px] lg:justify-end">
+          <div className="absolute bottom-10 right-[10%] h-12 w-[70%] rounded-full bg-white/80 blur-[32px]" />
+          <div className="relative w-full max-w-[660px] lg:max-w-[690px]">
             <Image
-              src="/Hiro.png"
-              alt="DropClicker Success Dashboard"
-              width={625}
-              height={605}
+              src={heroImage}
+              alt="DropClicker hero preview"
               priority
-              className="w-full h-auto object-contain drop-shadow-[0_35px_35px_rgba(255,255,255,0.8)]"
+              className="mx-auto h-auto w-full object-contain lg:translate-x-5"
             />
           </div>
         </div>
-
       </div>
     </section>
   );
-};
-
-export default HeroSection;
+}

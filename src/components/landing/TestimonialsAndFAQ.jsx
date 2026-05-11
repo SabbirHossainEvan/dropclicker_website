@@ -256,7 +256,7 @@ export default function TestimonialsAndFAQ() {
         </div>
 
         {/* ══ FAQ SECTION ══ */}
-        <div className="max-w-[1100px] mx-auto mt-24 px-6 relative z-10">
+        <div className="max-w-[1600px] mx-auto mt-24 px-6 relative z-10">
           <h2 className="text-[46px] font-bold text-gray-900 text-center tracking-tight leading-snug mb-12">
             Frequently Ask Questions
           </h2>

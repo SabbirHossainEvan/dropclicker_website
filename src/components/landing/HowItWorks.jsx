@@ -20,7 +20,7 @@ export default function HowItWorks() {
       {/* grid bg */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.25]" style={GRID_BG} />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
+      <div className="relative z-10 max-w-[1600px] mx-auto px-6">
 
         {/* ── Header ── */}
         <div className="flex flex-col items-center text-center mb-16 lg:mb-24">

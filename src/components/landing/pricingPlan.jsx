@@ -63,7 +63,7 @@ const PricingPlan = () => {
             <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.03]"
                 style={{ backgroundImage: `linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)`, backgroundSize: '110px 110px' }} />
 
-            <div className="relative z-10 max-w-7xl mx-auto px-6">
+            <div className="relative z-10 max-w-[1600px] mx-auto px-6">
                 {/* Header */}
                 <div className="text-center mb-16 lg:mb-24">
                     <h2 className="text-[32px] lg:text-[48px] font-[400] text-[#111827] leading-[1.1] mb-6 tracking-tight">
