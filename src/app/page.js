@@ -1,4 +1,5 @@
 import BrandLogosBar from "@/components/landing/BrandLogosBar";
+import AutopilotBanner from "@/components/landing/AutopilotBanner";
 import ComparisonTable from "@/components/landing/ComparisonTable";
 import CTABanner from "@/components/landing/CTABanner";
 import ExploreCategories from "@/components/landing/ExploreCategories";
@@ -25,6 +26,7 @@ export default function Home() {
         <HeroSection />
         <StartSellingSteps />
         <HowItWorks></HowItWorks>
+        <AutopilotBanner />
         <ExploreCategories></ExploreCategories>
         <DropshippingHub></DropshippingHub>
         {/* <FeatureSuite></FeatureSuite> */}
