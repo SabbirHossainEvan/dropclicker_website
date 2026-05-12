@@ -37,7 +37,7 @@ export default function UserDashboardPage() {
       }
     }
     loadAll();
-  }, []);
+  }, [period]);
 
   if (loading) {
     return (
