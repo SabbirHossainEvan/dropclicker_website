@@ -1,8 +1,10 @@
-import Footer from '@/components/landing/Footer';
-import DropshippingHub from '@/components/landing/DropshippingHub';
-import LandingNavbar from '@/components/landing/LandingNavbar';
-import ExploreCategories from '@/components/landing/ExploreCategories';
-import ResourcesTrialCTA from '@/components/landing/ResourcesTrialCTA';
+import Footer from "@/components/landing/Footer";
+import DropshippingHub from "@/components/landing/DropshippingHub";
+import LandingNavbar from "@/components/landing/LandingNavbar";
+import ExploreCategories from "@/components/landing/ExploreCategories";
+import ResourcesTrialCTA from "@/components/landing/ResourcesTrialCTA";
+import TrendingMarketplace from "@/components/landing/TrendingMarketplace";
+import TestimonialsAndFAQ from "@/components/landing/TestimonialsAndFAQ";
 
 export default function ResourcesPage() {
   return (
@@ -11,7 +13,9 @@ export default function ResourcesPage() {
       <main>
         <DropshippingHub />
         <ExploreCategories />
+        <TrendingMarketplace />
         <ResourcesTrialCTA />
+        <TestimonialsAndFAQ></TestimonialsAndFAQ>
       </main>
       <Footer />
     </div>
