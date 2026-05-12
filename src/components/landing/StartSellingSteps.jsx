@@ -13,20 +13,6 @@ const GRID_BG = {
 
 const steps = [
   {
-    icon: Store,
-    title: 'Connect Store',
-    description: 'Link your Shopify store in seconds with our secure integration.',
-    image: '/newSection/add-product-connect.png',
-    imageAlt: 'Connect your store screen',
-  },
-  {
-    icon: PackagePlus,
-    title: 'Pick Products',
-    description: 'Choose from thousands of UK-stocked products and import with one click.',
-    image: '/newSection/add-product-pick.png',
-    imageAlt: 'Pick products preview',
-  },
-  {
     icon: Rocket,
     title: 'Start Selling',
     description: 'Orders are fulfilled automatically. Focus on growing your brand.',
@@ -44,7 +30,7 @@ export default function StartSellingSteps() {
 
       <div className="relative z-10 mx-auto max-w-[1600px] px-6">
         <div className="mx-auto mb-12 max-w-[760px] text-center animate-fade-up">
-          <h2 className="text-[36px] font-semibold leading-tight tracking-[-0.04em] text-[#171717] lg:text-[58px]">
+          <h2 className="text-[26px] font-semibold leading-tight tracking-[-0.04em] text-[#171717] lg:text-[48px]">
             Start Selling in 3 Easy Steps
           </h2>
           <p className="mx-auto mt-4 max-w-[760px] text-[17px] leading-[1.55] text-[#7d7d7d] lg:text-[21px]">
