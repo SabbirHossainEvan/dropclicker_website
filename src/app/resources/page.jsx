@@ -5,6 +5,7 @@ import ExploreCategories from "@/components/landing/ExploreCategories";
 import ResourcesTrialCTA from "@/components/landing/ResourcesTrialCTA";
 import TrendingMarketplace from "@/components/landing/TrendingMarketplace";
 import TestimonialsAndFAQ from "@/components/landing/TestimonialsAndFAQ";
+import ResourcesFooterCTA from "@/components/landing/ResourcesFooterCTA";
 
 export default function ResourcesPage() {
   return (
@@ -17,6 +18,7 @@ export default function ResourcesPage() {
         <ResourcesTrialCTA />
         <TestimonialsAndFAQ></TestimonialsAndFAQ>
       </main>
+      <ResourcesFooterCTA />
       <Footer />
     </div>
   );
