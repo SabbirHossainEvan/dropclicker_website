@@ -1,10 +1,53 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import { Search, Bell, Menu } from 'lucide-react';
 import { useUserNavigation } from '@/context/UserNavigationContext';
 
+const notifications = [
+  {
+    id: 1,
+    title: 'New order received',
+    description: 'Order #12048 just came in from your Shopify store.',
+    time: '2 min ago',
+    unread: true,
+  },
+  {
+    id: 2,
+    title: 'Product import complete',
+    description: '12 products were added to your import list successfully.',
+    time: '18 min ago',
+    unread: true,
+  },
+  {
+    id: 3,
+    title: 'Low stock alert',
+    description: 'Nordic Sofa Bed - Grey is running low in warehouse stock.',
+    time: '1 hour ago',
+    unread: false,
+  },
+];
+
 export default function UserHeader() {
   const { setSidebarOpen } = useUserNavigation();
+  const [notificationOpen, setNotificationOpen] = useState(false);
+  const notificationRef = useRef(null);
+
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (
+        notificationRef.current &&
+        !notificationRef.current.contains(event.target)
+      ) {
+        setNotificationOpen(false);
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const unreadCount = notifications.filter((item) => item.unread).length;
 
   return (
     <header className="sticky top-0 z-30 bg-[#35126f] shadow-[0_10px_24px_rgba(25,10,58,0.18)]">
@@ -41,9 +84,64 @@ export default function UserHeader() {
             <span className="h-2.5 w-2.5 rounded-full bg-[#22c55e]" />
           </div>
 
-          <button className="flex h-11 w-11 items-center justify-center rounded-full border border-white/70 text-white transition-colors hover:bg-white/10">
-            <Bell size={18} strokeWidth={1.8} />
-          </button>
+          <div className="relative" ref={notificationRef}>
+            <button
+              onClick={() => setNotificationOpen((open) => !open)}
+              className="relative flex h-11 w-11 items-center justify-center rounded-full border border-white/70 text-white transition-colors hover:bg-white/10"
+              aria-label="Open notifications"
+            >
+              <Bell size={18} strokeWidth={1.8} />
+              {unreadCount > 0 ? (
+                <span className="absolute right-2 top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#ff6b6b] px-1 text-[10px] font-bold text-white">
+                  {unreadCount}
+                </span>
+              ) : null}
+            </button>
+
+            {notificationOpen && (
+              <div className="absolute right-0 mt-3 w-[340px] max-w-[88vw] overflow-hidden rounded-[20px] border border-[#ece7f6] bg-white shadow-[0_18px_42px_rgba(42,29,88,0.16)]">
+                <div className="flex items-center justify-between border-b border-[#f1edf8] px-4 py-3">
+                  <div>
+                    <h3 className="text-sm font-bold text-[#231d39]">Notifications</h3>
+                    <p className="text-[12px] text-[#8a8698]">
+                      You have {unreadCount} unread updates
+                    </p>
+                  </div>
+                  <button className="text-[12px] font-semibold text-[#6b47cb] hover:text-[#5b38ba]">
+                    Mark all read
+                  </button>
+                </div>
+
+                <div className="max-h-[320px] overflow-y-auto">
+                  {notifications.map((item) => (
+                    <button
+                      key={item.id}
+                      className="flex w-full items-start gap-3 border-b border-[#f6f2fb] px-4 py-3 text-left transition-colors hover:bg-[#faf7ff]"
+                    >
+                      <span
+                        className={`mt-1.5 h-2.5 w-2.5 flex-shrink-0 rounded-full ${
+                          item.unread ? 'bg-[#6b47cb]' : 'bg-[#d8d3e6]'
+                        }`}
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-start justify-between gap-3">
+                          <p className="text-[13px] font-semibold text-[#241f39]">
+                            {item.title}
+                          </p>
+                          <span className="whitespace-nowrap text-[11px] text-[#8f8a9f]">
+                            {item.time}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-[12px] leading-[1.5] text-[#6f6a80]">
+                          {item.description}
+                        </p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </header>
