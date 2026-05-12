@@ -31,9 +31,9 @@ export default function Home() {
         <DropshippingHub></DropshippingHub>
         {/* <FeatureSuite></FeatureSuite> */}
         {/* <ComparisonTable></ComparisonTable> */}
-        <TrendingMarketplace></TrendingMarketplace>
+        {/* <TrendingMarketplace></TrendingMarketplace>
 
-        <JourneySection></JourneySection>
+        <JourneySection></JourneySection> */}
         <PricingPlan />
         {/* <InfluencerTestimonials></InfluencerTestimonials> */}
         {/* <FAQ></FAQ>         */}

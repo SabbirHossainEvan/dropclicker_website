@@ -97,6 +97,28 @@ body {
     }
   }
 
+  @keyframes faqDrift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(0, -10px, 0) rotate(3deg);
+    }
+  }
+
+  @keyframes faqPulse {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: scale(0.96);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+  }
+
   .animate-fade-up {
     animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
@@ -123,6 +145,14 @@ body {
 
   .animate-marquee {
     animation: marquee 30s linear infinite;
+  }
+
+  .animate-faq-drift {
+    animation: faqDrift 7s ease-in-out infinite;
+  }
+
+  .animate-faq-pulse {
+    animation: faqPulse 3.8s ease-in-out infinite;
   }
 
   .animation-delay-100 {
@@ -164,7 +194,9 @@ body {
     .animate-soft-glow,
     .animate-scrollUp,
     .animate-scrollDown,
-    .animate-marquee {
+    .animate-marquee,
+    .animate-faq-drift,
+    .animate-faq-pulse {
       animation: none !important;
     }
   }
