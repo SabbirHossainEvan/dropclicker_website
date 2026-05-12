@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 const navLinks = [
   { name: "How it Works", href: "/how-it-works" },
@@ -14,6 +15,29 @@ const navLinks = [
 
 export default function LandingNavbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeHash, setActiveHash] = useState("");
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const syncHash = () => {
+      setActiveHash(window.location.hash || "");
+    };
+
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+
+    return () => {
+      window.removeEventListener("hashchange", syncHash);
+    };
+  }, [pathname]);
+
+  const isLinkActive = (href) => {
+    if (href.startsWith("/")) {
+      return pathname === href;
+    }
+
+    return pathname === "/" && activeHash === href;
+  };
 
   return (
     <nav className="fixed inset-x-0 top-0 z-50">
@@ -32,16 +56,29 @@ export default function LandingNavbar() {
             </Link>
 
             <div className="hidden items-center gap-[52px] md:flex">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className="animate-fade-down text-[14px] font-normal text-[#1f1d1a] transition-colors hover:text-[#6d49cb]"
-                  style={{ animationDelay: `${0.18 + navLinks.indexOf(link) * 0.08}s` }}
-                >
-                  {link.name}
-                </Link>
-              ))}
+              {navLinks.map((link, index) => {
+                const isActive = isLinkActive(link.href);
+
+                return (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    className={`animate-fade-down relative pb-2 text-[14px] font-normal transition-colors ${
+                      isActive
+                        ? "text-[#6d49cb]"
+                        : "text-[#1f1d1a] hover:text-[#6d49cb]"
+                    }`}
+                    style={{ animationDelay: `${0.18 + index * 0.08}s` }}
+                  >
+                    {link.name}
+                    <span
+                      className={`absolute bottom-0 left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-[#6d49cb] transition-all duration-300 ${
+                        isActive ? "w-full opacity-100" : "w-0 opacity-0"
+                      }`}
+                    />
+                  </Link>
+                );
+              })}
             </div>
 
             <div className="hidden items-center gap-5 md:flex">
@@ -72,16 +109,24 @@ export default function LandingNavbar() {
           {isMenuOpen && (
             <div className="animate-fade-up mt-4 rounded-[18px] border border-[#eadfce] bg-white/95 p-4 shadow-lg md:hidden">
               <div className="flex flex-col gap-2">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.name}
-                    href={link.href}
-                    onClick={() => setIsMenuOpen(false)}
-                    className="rounded-xl px-4 py-3 text-sm text-[#1f1d1a] transition-colors hover:bg-[#f6efe3] hover:text-[#6d49cb]"
-                  >
-                    {link.name}
-                  </Link>
-                ))}
+                {navLinks.map((link) => {
+                  const isActive = isLinkActive(link.href);
+
+                  return (
+                    <Link
+                      key={link.name}
+                      href={link.href}
+                      onClick={() => setIsMenuOpen(false)}
+                      className={`rounded-xl px-4 py-3 text-sm transition-colors ${
+                        isActive
+                          ? "bg-[#f1eaff] font-semibold text-[#6d49cb]"
+                          : "text-[#1f1d1a] hover:bg-[#f6efe3] hover:text-[#6d49cb]"
+                      }`}
+                    >
+                      {link.name}
+                    </Link>
+                  );
+                })}
               </div>
 
               <div className="mt-4 flex flex-col gap-3 border-t border-[#f0e7d7] pt-4">

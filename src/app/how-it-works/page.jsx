@@ -16,12 +16,12 @@ export default function HowItWorksPage() {
       <LandingNavbar />
       <main className="pt-2">
         <HowItWorks />
-                <StartSellingSteps />
-                        <AutopilotBanner />
+        <StartSellingSteps />
+        <AutopilotBanner />
         <ExploreCategories></ExploreCategories>
         <DropshippingHub></DropshippingHub>
 
-                        <TrialReadyBanner />
+        <TrialReadyBanner />
         <TestimonialsAndFAQ></TestimonialsAndFAQ>
         <CTABanner></CTABanner>
       </main>
