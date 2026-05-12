@@ -1,86 +1,98 @@
 'use client';
-import React from 'react';
+
 import Link from 'next/link';
 import Image from 'next/image';
-import { Twitter, Instagram, BarChart2, Youtube } from 'lucide-react';
+import { Twitter, Instagram, Linkedin, Youtube } from 'lucide-react';
+
+const platformLinks = [
+  { label: 'How it Works', href: '/how-it-works' },
+  { label: 'Product', href: '#' },
+  { label: 'Pricing', href: '#' },
+  { label: 'Resources', href: '#' },
+];
+
+const legalLinks = [
+  { label: 'Privacy Policy', href: '#' },
+  { label: 'Terms of Service', href: '#' },
+  { label: 'Help Center', href: '#' },
+  { label: 'Contact', href: '#' },
+];
+
+const socialLinks = [
+  { label: 'Twitter', href: '#', icon: Twitter },
+  { label: 'Instagram', href: '#', icon: Instagram },
+  { label: 'LinkedIn', href: '#', icon: Linkedin },
+  { label: 'YouTube', href: '#', icon: Youtube },
+];
+
+function FooterColumn({ title, links }) {
+  return (
+    <div>
+      <h3 className="text-[20px] font-semibold tracking-[-0.02em] text-white">
+        {title}
+      </h3>
+      <div className="mt-6 space-y-4">
+        {links.map((link) => (
+          <Link
+            key={link.label}
+            href={link.href}
+            className="block text-[15px] text-[#94a3b8] transition-colors duration-300 hover:text-white"
+          >
+            {link.label}
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#0D1B2A] text-white">
-      {/* Top Section */}
-      <div className="max-w-[1600px] mx-auto px-8 py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
-        {/* Column 1: Brand */}
-        <div className="flex flex-col">
-          <Link href="/" className="flex items-center gap-2 mb-4">
-            <Image
-              src="/logo.png"
-              alt="DropClicker"
-              width={140}
-              height={34}
-              className="object-contain"
-            />
+    <footer className="overflow-hidden bg-[#081b33] text-white">
+      <div className="mx-auto max-w-[1300px] px-6 py-16 sm:px-8 lg:px-10 lg:py-20">
+        <div className="grid gap-14 lg:grid-cols-[1.35fr_0.52fr_0.52fr] lg:gap-20">
+          <div className="max-w-[330px]">
+            <Link href="/" className="animate-fade-up inline-flex items-center">
+              <Image
+                src="/Dropclicker.png"
+                alt="DropClicker"
+                width={182}
+                height={44}
+                className="h-auto w-[182px] object-contain"
+              />
+            </Link>
 
-          </Link>
-          <p className="text-gray-400 text-sm max-w-[220px] mb-6 leading-relaxed">
-            The all-in-one automation tool for UK dropshipping success. Fast shipping, high margins, zero hassle.
-          </p>
+            <p className="animate-fade-up animation-delay-150 mt-6 text-[16px] leading-[1.65] text-[#9da8b8]">
+              The #1 UK-only dropshipping automation tool. Scale your ecommerce business
+              with fast UK fulfillment.
+            </p>
 
-          <div className="flex items-center gap-3">
-            <a href="#" className="w-9 h-9 rounded-xl border border-gray-700 bg-transparent flex items-center justify-center text-gray-400 hover:border-gray-500 hover:text-white transition-colors cursor-pointer">
-              <Twitter size={16} />
-            </a>
-            <a href="#" className="w-9 h-9 rounded-xl border border-gray-700 bg-transparent flex items-center justify-center text-gray-400 hover:border-gray-500 hover:text-white transition-colors cursor-pointer">
-              <Instagram size={16} />
-            </a>
-            <a href="#" className="w-9 h-9 rounded-xl border border-gray-700 bg-transparent flex items-center justify-center text-gray-400 hover:border-gray-500 hover:text-white transition-colors cursor-pointer">
-              <BarChart2 size={16} />
-            </a>
-            <a href="#" className="w-9 h-9 rounded-xl border border-gray-700 bg-transparent flex items-center justify-center text-gray-400 hover:border-gray-500 hover:text-white transition-colors cursor-pointer">
-              <Youtube size={16} />
-            </a>
+            <div className="mt-8 flex items-center gap-3">
+              {socialLinks.map(({ label, href, icon: Icon }, index) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  className="animate-fade-up flex h-11 w-11 items-center justify-center rounded-[12px] bg-white/[0.06] text-white/90 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/[0.12] hover:text-white"
+                  style={{ animationDelay: `${0.2 + index * 0.08}s` }}
+                >
+                  <Icon size={17} />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="animate-fade-up animation-delay-200">
+            <FooterColumn title="Platform" links={platformLinks} />
+          </div>
+
+          <div className="animate-fade-up animation-delay-300">
+            <FooterColumn title="Legal" links={legalLinks} />
           </div>
         </div>
 
-        {/* Column 2: Platform */}
-        <div className="flex flex-col">
-          <h3 className="text-white font-semibold text-sm mb-5 tracking-wide">Platform</h3>
-          <Link href="#" className="text-gray-400 text-sm block mb-3 hover:text-white transition-colors">How It Works</Link>
-          <Link href="#" className="text-gray-400 text-sm block mb-3 hover:text-white transition-colors">UK Products</Link>
-          <Link href="#" className="text-gray-400 text-sm block mb-3 hover:text-white transition-colors">Pricing</Link>
-          <Link href="#" className="text-gray-400 text-sm block mb-3 hover:text-white transition-colors">Integrations</Link>
-        </div>
-
-        {/* Column 3: Resources */}
-        <div className="flex flex-col">
-          <h3 className="text-white font-semibold text-sm mb-5 tracking-wide">Resources</h3>
-          <Link href="#" className="text-gray-400 text-sm block mb-3 hover:text-white transition-colors">Help Center</Link>
-          <Link href="#" className="text-gray-400 text-sm block mb-3 hover:text-white transition-colors">Blog</Link>
-          <Link href="#" className="text-gray-400 text-sm block mb-3 hover:text-white transition-colors">Case Studies</Link>
-          <Link href="#" className="text-gray-400 text-sm block mb-3 hover:text-white transition-colors">Contact</Link>
-        </div>
-
-        {/* Column 4: Legal */}
-        <div className="flex flex-col">
-          <h3 className="text-white font-semibold text-sm mb-5 tracking-wide">Legal</h3>
-          <Link href="#" className="text-gray-400 text-sm block mb-3 hover:text-white transition-colors">Privacy Policy</Link>
-          <Link href="#" className="text-gray-400 text-sm block mb-3 hover:text-white transition-colors">Terms of Service</Link>
-          <Link href="#" className="text-gray-400 text-sm block mb-3 hover:text-white transition-colors">UK VAT Info</Link>
-          <Link href="#" className="text-gray-400 text-sm block mb-3 hover:text-white transition-colors">Cookie Policy</Link>
-        </div>
-      </div>
-
-      {/* Divider */}
-      <div className="w-full border-t border-gray-800" />
-
-      {/* Bottom Bar */}
-      <div className="max-w-[1600px] mx-auto px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-        <p className="text-sm text-gray-500">
-          © 2026 DropClicker. All rights reserved.
-        </p>
-        <div className="flex items-center gap-6">
-          <Link href="#" className="text-sm text-gray-400 hover:text-white transition-colors">Privacy</Link>
-          <Link href="#" className="text-sm text-gray-400 hover:text-white transition-colors">Terms</Link>
-          <Link href="#" className="text-sm text-gray-400 hover:text-white transition-colors">Cookies</Link>
+        <div className="mt-14 border-t border-white/10 pt-5 text-center">
+          <p className="text-[15px] text-white/88">{'\u00A9'} 2025 DropClicker. All rights reserved.</p>
         </div>
       </div>
     </footer>
