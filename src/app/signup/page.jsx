@@ -3,16 +3,19 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { Mail, Lock, User, ArrowRight, Chrome, CheckCircle2 } from 'lucide-react';
 
 export default function SignupPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const router = useRouter();
 
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log('Signing up with:', name, email, password);
+    router.push('/user/dashboard');
   };
 
   const perks = [
@@ -52,7 +55,11 @@ export default function SignupPage() {
 
             {/* Google Login */}
             <div className="mb-6">
-              <button className="w-full flex items-center justify-center gap-2 border border-gray-200 rounded-xl py-3 px-4 hover:bg-gray-50 hover:border-gray-300 transition-all text-[15px] font-semibold text-gray-700">
+              <button
+                type="button"
+                onClick={() => router.push('/user/dashboard')}
+                className="w-full flex items-center justify-center gap-2 border border-gray-200 rounded-xl py-3 px-4 hover:bg-gray-50 hover:border-gray-300 transition-all text-[15px] font-semibold text-gray-700"
+              >
                 <Chrome size={20} className="text-blue-500" />
                 Sign up with Google
               </button>
@@ -79,7 +86,6 @@ export default function SignupPage() {
                     onChange={(e) => setName(e.target.value)}
                     className="w-full pl-11 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-[15px] font-medium text-gray-900 placeholder-gray-400"
                     placeholder="Enter your full name"
-                    required
                   />
                 </div>
               </div>
@@ -97,7 +103,6 @@ export default function SignupPage() {
                     onChange={(e) => setEmail(e.target.value)}
                     className="w-full pl-11 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-[15px] font-medium text-gray-900 placeholder-gray-400"
                     placeholder="Enter your email"
-                    required
                   />
                 </div>
               </div>
@@ -115,8 +120,6 @@ export default function SignupPage() {
                     onChange={(e) => setPassword(e.target.value)}
                     className="w-full pl-11 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-[15px] font-medium text-gray-900 placeholder-gray-400"
                     placeholder="Create a password"
-                    required
-                    minLength={8}
                   />
                 </div>
                 <p className="text-xs text-gray-400 mt-1.5 pl-1">Minimum 8 characters.</p>

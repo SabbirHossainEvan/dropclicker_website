@@ -10,7 +10,7 @@ export default function PricingPage() {
       <LandingNavbar />
       <main>
         <PricingPlan />
-                <TestimonialsAndFAQ></TestimonialsAndFAQ>
+          <TestimonialsAndFAQ></TestimonialsAndFAQ>
       </main>
       <Footer />
     </div>

@@ -14,9 +14,8 @@ export default function LoginPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Handle login logic here
     console.log('Logging in with:', email, password);
-    router.push('/');
+    router.push('/user/dashboard');
   };
 
   return (
@@ -79,7 +78,11 @@ export default function LoginPage() {
 
             {/* Social Logins */}
             <div className="mb-8">
-              <button className="w-full flex items-center justify-center gap-2 border border-gray-200 rounded-xl py-3 px-4 hover:bg-gray-50 hover:border-gray-300 transition-all text-[15px] font-semibold text-gray-700">
+              <button
+                type="button"
+                onClick={() => router.push('/user/dashboard')}
+                className="w-full flex items-center justify-center gap-2 border border-gray-200 rounded-xl py-3 px-4 hover:bg-gray-50 hover:border-gray-300 transition-all text-[15px] font-semibold text-gray-700"
+              >
                 <Chrome size={20} className="text-blue-500" />
                 Continue with Google
               </button>
@@ -105,7 +108,6 @@ export default function LoginPage() {
                     onChange={(e) => setEmail(e.target.value)}
                     className="w-full pl-11 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-[15px] font-medium text-gray-900 placeholder-gray-400"
                     placeholder="Enter your email"
-                    required
                   />
                 </div>
               </div>
@@ -125,7 +127,6 @@ export default function LoginPage() {
                     onChange={(e) => setPassword(e.target.value)}
                     className="w-full pl-11 pr-12 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-[15px] font-medium text-gray-900 placeholder-gray-400"
                     placeholder="Enter your password"
-                    required
                   />
                   <button
                     type="button"
@@ -150,7 +151,7 @@ export default function LoginPage() {
             </form>
 
             <p className="mt-8 text-center text-sm font-medium text-gray-500">
-              Don't have an account?{' '}
+              Don&apos;t have an account?{' '}
               <Link href="/signup" className="text-blue-600 hover:text-blue-700 font-bold hover:underline">
                 Sign up for free
               </Link>
