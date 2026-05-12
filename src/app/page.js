@@ -16,6 +16,7 @@ import TestimonialsAndFAQ from "@/components/landing/TestimonialsAndFAQ";
 import TrendingMarketplace from "@/components/landing/TrendingMarketplace";
 import PricingPlan from "@/components/landing/pricingPlan";
 import StartSellingSteps from "@/components/landing/StartSellingSteps";
+import TrialReadyBanner from "@/components/landing/TrialReadyBanner";
 
 
 export default function Home() {
@@ -37,6 +38,7 @@ export default function Home() {
         <PricingPlan />
         {/* <InfluencerTestimonials></InfluencerTestimonials> */}
         {/* <FAQ></FAQ>         */}
+        <TrialReadyBanner />
         <TestimonialsAndFAQ></TestimonialsAndFAQ>
         <CTABanner></CTABanner>
         <Footer></Footer>
