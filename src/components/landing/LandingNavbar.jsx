@@ -10,7 +10,7 @@ const navLinks = [
   { name: "How it Works", href: "/how-it-works" },
   { name: "Product", href: "/product" },
   { name: "Resources", href: "/resources" },
-  { name: "Pricing", href: "#pricing" },
+  { name: "Pricing", href: "/pricing" },
 ];
 
 export default function LandingNavbar() {
