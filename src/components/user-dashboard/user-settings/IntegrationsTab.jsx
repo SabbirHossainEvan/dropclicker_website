@@ -1,63 +1,65 @@
-'use client'
-import { ShoppingBag, ExternalLink, Loader2 } from 'lucide-react';
+'use client';
+
+import { ExternalLink, Loader2 } from 'lucide-react';
 
 export default function IntegrationsTab({ integrations, onChange, onConnect, connecting }) {
   return (
-    <div className="max-w-4xl space-y-6">
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 ">
-        <div className="flex items-center gap-4 mb-6">
-          <svg width="36" height="40" viewBox="0 0 36 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            {/* SVG paths here (omitted for brevity in replacement chunk but must be exact) */}
-            <path d="M30.9177 7.70227C30.89 7.5003 30.7135 7.38821 30.567 7.37601C30.4217 7.3638 27.5741 7.32052 27.5741 7.32052C27.5741 7.32052 25.1926 5.00783 24.9573 4.77257C24.7221 4.5373 24.2626 4.60833 24.084 4.66159C24.0817 4.6627 23.6367 4.80031 22.8877 5.03225C22.7623 4.62608 22.5781 4.1267 22.315 3.6251C21.4672 2.00711 20.2254 1.1515 18.725 1.14928C18.7228 1.14928 18.7217 1.14928 18.7195 1.14928C18.6152 1.14928 18.512 1.15927 18.4077 1.16815C18.3633 1.11488 18.3189 1.06272 18.2723 1.01168C17.6186 0.312543 16.7808 -0.0281454 15.7765 0.00181742C13.8389 0.0573042 11.9091 1.45668 10.3443 3.94249C9.24347 5.69143 8.40562 7.88871 8.16814 9.58993C5.94312 10.2791 4.38727 10.7607 4.35287 10.7718C3.22982 11.1247 3.19431 11.1591 3.04782 12.2178C2.93907 13.0179 0.000488281 35.7408 0.000488281 35.7408L24.6266 40L35.3001 37.3466C35.3001 37.3466 30.9455 7.90424 30.9177 7.70227ZM21.6548 5.414C21.0877 5.58933 20.4429 5.78909 19.7438 6.00548C19.7294 5.02448 19.6128 3.6595 19.1556 2.47986C20.626 2.7584 21.3496 4.42189 21.6548 5.414ZM18.4554 6.40499C17.1648 6.80449 15.7565 7.24062 14.3438 7.67786C14.7411 6.15641 15.4946 4.64162 16.4201 3.64841C16.7641 3.27886 17.2458 2.86715 17.8162 2.63189C18.3522 3.7505 18.4687 5.33409 18.4554 6.40499ZM15.8153 1.29133C16.2703 1.28134 16.6532 1.38122 16.9805 1.59651C16.4567 1.86839 15.9507 2.25902 15.4757 2.76839C14.245 4.08897 13.3018 6.13865 12.9256 8.1162C11.7526 8.47908 10.6051 8.83531 9.54865 9.16157C10.2156 6.04876 12.8246 1.37789 15.8153 1.29133Z" fill="#95BF47"/>
-            <path d="M30.567 7.37601C30.4217 7.3638 27.5741 7.32052 27.5741 7.32052C27.5741 7.32052 25.1926 5.00783 24.9573 4.77257C24.8697 4.6849 24.752 4.64053 24.6277 4.62167L24.6288 39.9989L35.3001 37.3466C35.3001 37.3466 30.9455 7.90424 30.9177 7.70227C30.89 7.5003 30.7135 7.38821 30.567 7.37601Z" fill="#5E8E3E"/>
-            <path d="M18.7117 12.8648L17.4721 17.5024C17.4721 17.5024 16.0894 16.8731 14.4503 16.9764C12.0466 17.1284 12.0211 18.6443 12.0455 19.0249C12.1765 21.099 17.6331 21.5518 17.9393 26.4102C18.1802 30.2321 15.9119 32.8467 12.6437 33.0531C8.72077 33.3005 6.56123 30.9868 6.56123 30.9868L7.39242 27.4511C7.39242 27.4511 9.56639 29.0913 11.3065 28.9815C12.4428 28.9093 12.849 27.9849 12.8079 27.3313C12.637 24.6258 8.19365 24.7856 7.91289 20.34C7.67651 16.599 10.1335 12.8082 15.5545 12.4664C17.643 12.3321 18.7117 12.8648 18.7117 12.8648Z" fill="white"/>
-          </svg>
-
-          <div>
-            <h4 className="text-base font-bold text-gray-900">Email Notifications</h4>
-            <p className="text-sm text-gray-400">Choose what emails you receive</p>
+    <div className="space-y-6">
+      <div className="rounded-[16px] border border-[#ece6f6] bg-white shadow-[0_8px_22px_rgba(37,27,74,0.04)]">
+        <div className="border-b border-[#efebf7] px-4 py-4 sm:px-5">
+          <div className="flex items-start gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#f3fbe8] text-[#8ebc3c]">
+              <svg width="18" height="22" viewBox="0 0 18 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15.56 4.24C15.52 3.95 15.27 3.79 15.06 3.77C14.86 3.75 10.9 3.69 10.9 3.69C10.9 3.69 7.59 0.48 7.27 0.16C6.94 -0.16 6.31 0.03 6.06 0.1C6.05 0.1 5.43 0.3 4.4 0.62C4.22 0.05 3.97 -0.65 3.61 -1.35C2.45 -3.56 0.75 -4.73 -1.29 -4.73H-1.3C-1.45 -4.73 -1.59 -4.72 -1.73 -4.69C-1.79 -4.76 -1.85 -4.84 -1.91 -4.91C-2.8 -5.86 -3.95 -6.32 -5.33 -6.28C-7.98 -6.2 -10.62 -4.28 -12.75 -0.87C-14.26 1.53 -15.4 4.54 -15.73 6.88C-18.77 7.82 -20.89 8.48 -20.94 8.5C-22.47 8.98 -22.52 9.03 -22.72 10.48C-22.87 11.58 -26.9 42.81 -26.9 42.81L6.95 48.67L21.63 45.02C21.63 45.02 15.6 4.53 15.56 4.24Z" fill="currentColor"/>
+              </svg>
+            </div>
+            <div>
+              <h3 className="text-[15px] font-semibold text-[#20222a]">Email Notifications</h3>
+              <p className="mt-1 text-[12px] text-[#8c8794]">Choose what emails you receive</p>
+            </div>
           </div>
         </div>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between m-2 gap-4 shadow-sm p-4 border border-gray-50 rounded-xl">
-          <div className="text-left">
-            <p className="text-base font-bold text-gray-900">Don't have a store yet?</p>
-            <p className="text-sm text-gray-400">Start your free trial Shopify today.</p>
+
+        <div className="p-4 sm:p-5">
+          <div className="flex flex-col gap-4 rounded-[12px] border border-[#ece6f6] bg-white p-4 shadow-[0_6px_18px_rgba(37,27,74,0.04)] sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-[22px] font-semibold text-[#20222a]">Don&apos;t have a store yet?</p>
+              <p className="mt-1 text-[13px] text-[#6f7380]">Start your free trial Shopify today.</p>
+            </div>
+            <button className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#6f48c8] px-5 py-3 text-[13px] font-medium text-white transition-colors hover:bg-[#613cb8] sm:w-auto">
+              Create New Shopify Store
+              <ExternalLink size={15} />
+            </button>
           </div>
-          <button className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-5 py-2.5 text-sm font-semibold flex items-center justify-center gap-2 transition-all w-full sm:w-auto">
-            Create New Shopify Store
-            <ExternalLink size={16} />
-          </button>
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-12 text-center max-w-lg mx-auto">
-        <div className="text-green-500 flex justify-center mb-6">
-          <svg width="89" height="100" viewBox="0 0 89 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M77.2931 19.2557C77.2237 18.7507 76.7826 18.4705 76.4164 18.44C76.0529 18.4095 68.934 18.3013 68.934 18.3013C68.934 18.3013 62.9802 12.5196 62.3921 11.9314C61.8039 11.3433 60.6553 11.5208 60.2087 11.654C60.2031 11.6568 59.0906 12.0008 57.2179 12.5806C56.9044 11.5652 56.4439 10.3168 55.7864 9.06276C53.6668 5.01777 50.5623 2.87876 46.8114 2.87321C46.8059 2.87321 46.8031 2.87321 46.7975 2.87321C46.5367 2.87321 46.2787 2.89818 46.0179 2.92037C45.907 2.7872 45.796 2.65681 45.6795 2.52919C44.0454 0.781358 41.9508 -0.0703636 39.44 0.00454354C34.596 0.14326 29.7714 3.6417 25.8596 9.85622C23.1075 14.2286 21.0128 19.7218 20.4191 23.9748C14.8566 25.6977 10.967 26.9017 10.881 26.9295C8.07332 27.8117 7.98454 27.8977 7.61833 30.5445C7.34645 32.5448 0 89.3521 0 89.3521L61.5653 100L88.2489 93.3666C88.2489 93.3666 77.3624 19.7606 77.2931 19.2557ZM54.1357 13.535C52.718 13.9733 51.1061 14.4727 49.3582 15.0137C49.3222 12.5612 49.0309 9.14876 47.8878 6.19964C51.5638 6.896 53.3727 11.0547 54.1357 13.535ZM46.1372 16.0125C42.9107 17.0112 39.39 18.1015 35.8583 19.1946C36.8515 15.391 38.7353 11.604 41.0491 9.12102C41.9091 8.19716 43.1132 7.16788 44.5392 6.57972C45.8792 9.37626 46.1705 13.3352 46.1372 16.0125ZM39.5371 3.22832C40.6746 3.20336 41.6317 3.45305 42.4501 3.99127C41.1407 4.67098 39.8756 5.64755 38.6881 6.92097C35.6114 10.2224 33.2532 15.3466 32.3127 20.2905C29.3802 21.1977 26.5116 22.0883 23.8704 22.9039C25.5378 15.1219 32.0602 3.44472 39.5371 3.22832Z" fill="#95BF47"/>
-            <path d="M76.4164 18.44C76.0529 18.4095 68.934 18.3013 68.934 18.3013C68.934 18.3013 62.9802 12.5196 62.3921 11.9314C62.1729 11.7122 61.8788 11.6013 61.5681 11.5542L61.5708 99.9973L88.2489 93.3666C88.2489 93.3666 77.3624 19.7606 77.2931 19.2557C77.2237 18.7507 76.7826 18.4705 76.4164 18.44Z" fill="#5E8E3E"/>
-            <path d="M46.7781 32.162L43.6791 43.7559C43.6791 43.7559 40.2223 42.1829 36.1246 42.4409C30.1154 42.821 30.0516 46.6107 30.1126 47.5623C30.44 52.7475 44.0814 53.8795 44.8471 66.0255C45.4492 75.5803 39.7784 82.1167 31.608 82.6327C21.8007 83.2514 16.4018 77.4669 16.4018 77.4669L18.4798 68.6278C18.4798 68.6278 23.9148 72.7283 28.2649 72.4537C31.1058 72.2733 32.1212 69.9623 32.0186 68.3282C31.5913 61.5644 20.4829 61.9639 19.781 50.8499C19.1901 41.4976 25.3324 32.0205 38.8851 31.166C44.1064 30.8303 46.7781 32.162 46.7781 32.162Z" fill="white"/>
+      <div className="mx-auto max-w-[420px] rounded-[16px] border border-[#ece6f6] bg-white p-5 text-center shadow-[0_8px_22px_rgba(37,27,74,0.04)] sm:p-6">
+        <div className="mb-5 flex justify-center text-[#8ebc3c]">
+          <svg width="54" height="62" viewBox="0 0 54 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M46.72 11.94C46.67 11.63 46.4 11.45 46.17 11.43C45.94 11.41 41.61 11.34 41.61 11.34C41.61 11.34 37.98 7.82 37.62 7.46C37.26 7.1 36.56 7.21 36.28 7.29C36.28 7.29 35.6 7.5 34.45 7.86C34.25 7.24 33.97 6.47 33.58 5.69C32.31 3.28 30.46 2.01 28.22 2H28.21C28.05 2 27.89 2.02 27.74 2.04C27.67 1.96 27.6 1.89 27.53 1.81C26.56 0.76 25.3 0.25 23.8 0.29C20.9 0.37 18.03 2.47 15.68 6.2C14.02 8.83 12.76 12.13 12.4 14.69C9.08 15.72 6.76 16.44 6.71 16.46C5.04 16.98 4.99 17.03 4.77 18.63C4.61 19.84 0.2 54.09 0.2 54.09L37.25 60.49L53.36 56.49C53.36 56.49 46.77 12.25 46.72 11.94Z" fill="currentColor"/>
           </svg>
         </div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Connect your Store</h2>
-        <p className="text-sm text-gray-400 mb-8 px-4">
+        <h2 className="text-[18px] font-semibold text-[#20222a] sm:text-[20px]">Connect your Store</h2>
+        <p className="mx-auto mt-2 max-w-[280px] text-[12px] leading-relaxed text-[#8c8794]">
           Enter your store URL to enable automatic product syncing and order fulfillment.
         </p>
-        <div className="text-left mb-6">
-          <label className="text-sm font-bold text-gray-700 mb-2 block">Store Domain</label>
+        <div className="mt-5 text-left">
+          <label className="mb-2 block text-[12px] font-medium text-[#393c45]">Store Domain</label>
           <input
             type="text"
             placeholder="mystore.myshopify.com"
-            value={integrations.shopifyDomain}
+            value={integrations.shopifyDomain || ''}
             onChange={(e) => onChange('shopifyDomain', e.target.value)}
-            className="w-full border border-gray-200 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            className="w-full rounded-[10px] border border-[#e7edf4] bg-white px-4 py-3 text-[13px] text-[#20222a] outline-none placeholder:text-[#a29daa] focus:border-[#c6b2f0]"
           />
         </div>
         <button
           onClick={onConnect}
           disabled={connecting}
-          className="w-full bg-blue-600 hover:bg-blue-700 text-white rounded-xl py-4 text-sm font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-100"
+          className="mt-4 flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#6f48c8] py-3 text-[13px] font-medium text-white transition-colors hover:bg-[#613cb8] disabled:opacity-70"
         >
-          {connecting && <Loader2 size={18} className="animate-spin" />}
+          {connecting ? <Loader2 size={16} className="animate-spin" /> : null}
           Connect Shopify
         </button>
       </div>

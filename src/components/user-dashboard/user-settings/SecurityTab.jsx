@@ -1,33 +1,34 @@
-'use client'
-import { Save, Loader2 } from 'lucide-react';
+'use client';
+
+import { Loader2, Save } from 'lucide-react';
 import ToggleRow from './ToggleRow';
 
 export default function SecurityTab({ security, onChange, onSave, saving }) {
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 max-w-4xl">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 pb-4 border-b border-gray-100 gap-4">
-        <div>
-          <h3 className="text-base font-bold text-gray-900">Email Notifications</h3>
-          <p className="text-sm text-gray-400">Choose what emails you receive</p>
-        </div>
+    <div className="rounded-[16px] border border-[#ece6f6] bg-white shadow-[0_8px_22px_rgba(37,27,74,0.04)]">
+      <div className="border-b border-[#efebf7] px-4 py-4 sm:px-5">
+        <h3 className="text-[15px] font-semibold text-[#20222a]">Email Notifications</h3>
+        <p className="mt-1 text-[12px] text-[#8c8794]">Choose what emails you receive</p>
+      </div>
+      <div className="space-y-3 p-3 sm:p-4">
+        <ToggleRow
+          title="New Orders"
+          description="Get notified when you receive new orders"
+          value={security.newOrdersAlert}
+          onChange={(v) => onChange('newOrdersAlert', v)}
+          bgColor="bg-[#ffeceb] border-[#ffbeb8]"
+        />
+      </div>
+      <div className="flex justify-end px-4 pb-4">
         <button
           onClick={onSave}
           disabled={saving}
-          className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-5 py-2.5 text-sm font-semibold flex items-center justify-center gap-2 transition-all active:scale-95 shadow-sm shadow-blue-100 w-full sm:w-auto"
+          className="flex items-center justify-center gap-2 rounded-[10px] bg-[#2296f3] px-5 py-2.5 text-[12px] font-medium text-white transition-colors hover:bg-[#1187e8] disabled:opacity-70"
         >
-          {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
+          {saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
           Save Security Setting
         </button>
       </div>
-
-      <ToggleRow
-        title="New Orders"
-        description="Get notified when you receive new orders"
-        value={security.newOrdersAlert}
-        onChange={(v) => onChange('newOrdersAlert', v)}
-        bgColor="bg-[#FCE9E9]"
-
-      />
     </div>
   );
 }
