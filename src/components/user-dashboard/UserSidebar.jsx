@@ -39,7 +39,7 @@ const menuItems = [
 ];
 
 const accountItems = [
-  { name: 'Reports & Analytics', icon: BarChart3, path: '/user/dashboard' },
+  { name: 'Reports & Analytics', icon: BarChart3, path: '/user/reports' },
   { name: 'Settings', icon: Settings, path: '/user/settings' },
 ];
 
