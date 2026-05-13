@@ -1,46 +1,52 @@
 'use client';
+
 import * as Icons from 'lucide-react';
 
 const CATEGORIES = [
   { id: 'all', label: 'All Categories', icon: 'ShoppingCart' },
   { id: 'toys', label: 'Toys & Hobbies', icon: 'Gamepad2' },
   { id: 'home-garden', label: 'Home & Garden', icon: 'Home' },
-  { id: 'tools', label: 'Tools', icon: 'Wrench' },
+  { id: 'tools', label: 'Home\nImproveme\nnts & Tools', icon: 'Wrench' },
   { id: 'outdoors', label: 'Outdoors', icon: 'Umbrella' },
   { id: 'sports', label: 'Sports & Fitness', icon: 'CircleDot' },
   { id: 'pets', label: 'Pets', icon: 'PawPrint' },
-  { id: 'electronics', label: 'Electronics', icon: 'Smartphone' },
-  { id: 'clothing', label: 'Clothing', icon: 'Shirt' },
-  { id: 'beauty', label: 'Beauty & Care', icon: 'Sparkles' },
-  { id: 'automotive', label: 'Automotive', icon: 'Car' },
-  { id: 'other', label: 'Other', icon: 'Package' },
+  { id: 'electronics', label: 'Electron\nics &\nGadgets', icon: 'Smartphone' },
+  { id: 'clothing', label: 'Clothing,\nShoes &\nJewelry', icon: 'Shirt' },
+  { id: 'personal', label: 'Bec\nPersonal', icon: 'Ellipsis' },
 ];
 
 export default function CategoryBar({ activeCategory, onSelect }) {
   return (
-    <div className="w-full px-4 lg:px-6 pt-5 pb-4">
-      <h2 className="text-xl font-bold text-gray-900 mb-4">Category</h2>
-      <div className="grid grid-cols-6 lg:grid-cols-12 gap-2">
-        {CATEGORIES.map(cat => {
+    <section className="rounded-[20px] border border-[#e7dfd2] bg-white px-4 py-5 shadow-[0_10px_24px_rgba(98,77,50,0.05)] sm:px-5">
+      <h2 className="text-[31px] font-semibold tracking-[-0.04em] text-[#312c28]">
+        Category
+      </h2>
+
+      <div className="mt-6 grid grid-cols-5 gap-x-2 gap-y-4 sm:grid-cols-6 lg:grid-cols-10">
+        {CATEGORIES.map((cat) => {
           const Icon = Icons[cat.icon] || Icons.Package;
           const isActive = activeCategory === cat.id;
+
           return (
             <button
               key={cat.id}
               onClick={() => onSelect(cat.id)}
-              className="flex flex-col items-center gap-1.5 group"
+              className="group flex flex-col items-center gap-2 text-center"
             >
-              <div className={`w-full aspect-square max-w-[52px] mx-auto rounded-full flex items-center justify-center transition-all duration-200
-                ${isActive ? 'bg-blue-100 ring-2 ring-blue-400' : 'bg-gray-100 group-hover:bg-gray-200'}`}
+              <div
+                className={`flex h-[38px] w-[38px] items-center justify-center rounded-full border transition-all ${
+                  isActive
+                    ? 'border-[#d8e6ff] bg-[#edf4ff] text-[#1757b5]'
+                    : 'border-[#efebe3] bg-[#fbfaf7] text-[#49443f] group-hover:border-[#ddd2c2]'
+                }`}
               >
-                <Icon
-                  size={20}
-                  strokeWidth={1.5}
-                  className={isActive ? 'text-blue-600' : 'text-gray-500'}
-                />
+                <Icon size={16} strokeWidth={1.8} />
               </div>
-              <span className={`text-[10px] text-center leading-tight w-full truncate px-0.5
-                ${isActive ? 'font-semibold text-blue-600' : 'font-normal text-gray-500'}`}
+
+              <span
+                className={`whitespace-pre-line text-[10px] leading-[1.2] ${
+                  isActive ? 'font-semibold text-[#201d1a]' : 'text-[#5f5954]'
+                }`}
               >
                 {cat.label}
               </span>
@@ -48,6 +54,6 @@ export default function CategoryBar({ activeCategory, onSelect }) {
           );
         })}
       </div>
-    </div>
+    </section>
   );
 }

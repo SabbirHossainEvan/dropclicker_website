@@ -346,6 +346,28 @@ export const productsData = [
   },
 ];
 
+const productVariantMap = {
+  1: { color: 'Grey', size: '2 Seater' },
+  2: { color: 'Grey', size: '3 Seater' },
+  3: { color: 'Black', size: 'Standard' },
+  4: { color: 'Red', size: 'Large' },
+  5: { color: 'Yellow', size: 'Compact' },
+  6: { color: 'Green', size: '4 Person' },
+  7: { color: 'Black', size: 'Adjustable' },
+  8: { color: 'White', size: '6L' },
+  9: { color: 'Black', size: 'Over Ear' },
+  10: { color: 'Blue', size: 'UK 42' },
+  11: { color: 'Orange', size: '30ml' },
+  12: { color: 'Grey', size: '12V' },
+  13: { color: 'White', size: 'Tall' },
+  14: { color: 'Purple', size: '6mm' },
+  15: { color: 'Black', size: '4K' },
+};
+
+productsData.forEach((product) => {
+  Object.assign(product, productVariantMap[product.id] ?? { color: 'Grey', size: 'Standard' });
+});
+
 // Helper function to get product detail by ID
 export function getProductDetailData(id) {
   const product = productsData.find(p => p.id === Number(id));
