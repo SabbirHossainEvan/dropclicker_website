@@ -26,7 +26,15 @@ const menuItems = [
   { name: 'My Import', icon: Upload, path: '/user/imports' },
   { name: 'Order', icon: ShoppingCart, path: '/user/orders' },
   { name: 'Billing', icon: CreditCard, path: '/user/billing' },
-  { name: 'Affiliate Program', icon: Megaphone, path: '/user/affiliate' },
+  {
+    name: 'Affiliate Program',
+    icon: Megaphone,
+    path: null,
+    submenu: [
+      { name: 'Overview', path: '/user/affiliate' },
+      { name: 'Referral', path: '/user/affiliate/referral' },
+    ],
+  },
   { name: 'Resources', icon: BookOpen, path: '/user/resources' },
 ];
 
@@ -39,11 +47,10 @@ function SidebarContent({ onClose }) {
   const { setActivePage } = useUserNavigation();
   const router = useRouter();
   const pathname = usePathname();
-  const [aiToolsOpen, setAiToolsOpen] = useState(() =>
-    pathname?.startsWith('/user/ai-tools')
-  );
-
-  const shouldShowAiToolsOpen = aiToolsOpen || pathname?.startsWith('/user/ai-tools');
+  const [openMenus, setOpenMenus] = useState(() => ({
+    'AI Tools': false,
+    'Affiliate Program': false,
+  }));
 
   const navigate = (path, name) => {
     setActivePage(name);
@@ -54,12 +61,21 @@ function SidebarContent({ onClose }) {
   const NavItem = ({ item, compact = false }) => {
     const isSubmenuActive = item.submenu?.some((sub) => pathname === sub.path);
     const isActive = item.path ? pathname === item.path : isSubmenuActive;
+    const isOpen = !!openMenus[item.name];
 
     if (item.submenu) {
       return (
         <div className="space-y-1.5">
           <button
-            onClick={() => setAiToolsOpen((open) => !open)}
+            type="button"
+            onClick={() =>
+              setOpenMenus((prev) => ({
+                ...prev,
+                [item.name]: !isOpen,
+              }))
+            }
+            aria-expanded={isOpen}
+            aria-haspopup="true"
             className={`group flex w-full items-center justify-between rounded-[12px] px-4 py-3 text-left transition-all ${
               isActive
                 ? 'bg-white/18 text-white'
@@ -70,11 +86,14 @@ function SidebarContent({ onClose }) {
               <item.icon size={18} />
               <span className="text-[15px] font-medium">{item.name}</span>
             </div>
-            {shouldShowAiToolsOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10">
+              {isOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+            </span>
           </button>
 
-          {shouldShowAiToolsOpen && (
-            <div className="ml-4 space-y-1 rounded-[12px] bg-[#4b2a96]/55 p-1.5">
+          {isOpen && (
+            <div className="ml-5 border-l border-white/45 pl-3">
+              <div className="space-y-1.5">
               {item.submenu.map((subItem) => {
                 const isSubActive = pathname === subItem.path;
 
@@ -82,16 +101,17 @@ function SidebarContent({ onClose }) {
                   <button
                     key={subItem.name}
                     onClick={() => navigate(subItem.path, subItem.name)}
-                    className={`flex w-full items-center rounded-[10px] px-3 py-2.5 text-sm transition-all ${
+                    className={`flex w-full items-center rounded-[8px] px-3 py-2.5 text-left text-[13px] transition-all ${
                       isSubActive
-                        ? 'bg-white text-[#4d2aa0]'
-                        : 'text-white/80 hover:bg-white/10 hover:text-white'
+                        ? 'bg-white/16 font-medium text-white'
+                        : 'text-white/90 hover:bg-white/10 hover:text-white'
                     }`}
                   >
                     {subItem.name}
                   </button>
                 );
               })}
+              </div>
             </div>
           )}
         </div>
