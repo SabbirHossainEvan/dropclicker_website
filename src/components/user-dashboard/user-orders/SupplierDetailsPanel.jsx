@@ -1,57 +1,61 @@
 'use client';
-import { useState } from 'react';
-import { X, Mail, Phone, MapPin, MessageSquare, CreditCard, ChevronRight } from 'lucide-react';
+/* eslint-disable @next/next/no-img-element */
 
-export default function SupplierDetailsPanel({ supplier, onClose, onPayOrder, loading }) {
-  const [activeTab, setActiveTab] = useState('overview');
+import { useState } from 'react';
+import { X, Mail, Phone, MapPin, MessageSquare, CreditCard } from 'lucide-react';
+
+export default function SupplierDetailsPanel({
+  supplier,
+  onClose,
+  onPayOrder,
+  loading,
+  initialTab = 'overview',
+}) {
+  const [activeTab, setActiveTab] = useState(initialTab);
 
   if (loading || !supplier) {
     return (
-      <div className="fixed right-0 top-0 h-full w-full max-w-[420px] bg-white shadow-2xl z-[140] flex flex-col items-center justify-center p-10">
-        <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin" />
-        <p className="mt-4 text-sm font-bold text-gray-400">Loading order details...</p>
+      <div className="fixed right-0 top-0 z-[140] flex h-full w-full max-w-[700px] flex-col items-center justify-center border-l border-[#ebe7f3] bg-white p-10 shadow-2xl">
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#6f48c8] border-t-transparent" />
+        <p className="mt-4 text-sm font-semibold text-[#8e879f]">Loading order details...</p>
       </div>
     );
   }
 
   return (
-    <div className={`fixed right-0 top-0 h-full w-full max-w-[420px] bg-white shadow-2xl z-[140] flex flex-col transition-transform duration-300 transform translate-x-0`}>
-      {/* Header */}
-      <div className="flex items-center justify-between p-6 border-b border-gray-100">
-        <h2 className="text-lg font-black text-gray-900">Supplier details</h2>
-        <button onClick={onClose} className="p-2 hover:bg-gray-100 rounded-full text-gray-400 transition-colors">
+    <div className="fixed right-0 top-0 z-[140] flex h-full w-full max-w-[700px] flex-col border-l border-[#ebe7f3] bg-white shadow-2xl">
+      <div className="flex items-center justify-between border-b border-[#f0eef6] px-6 py-5">
+        <h2 className="text-[15px] font-medium text-[#20222a]">Oder details</h2>
+        <button onClick={onClose} className="rounded-full p-2 text-[#7e7b87] transition-colors hover:bg-[#f4f2f8]">
           <X size={20} />
         </button>
       </div>
 
       <div className="flex-1 overflow-y-auto">
-        {/* Supplier Info */}
         <div className="flex items-center gap-4 px-6 py-6">
-          <div className={`${supplier.avatarColor} w-14 h-14 rounded-full flex items-center justify-center text-white font-black text-xl shadow-inner`}>
+          <div className={`${supplier.avatarColor} flex h-10 w-10 items-center justify-center rounded-full text-base font-bold text-white shadow-inner`}>
             {supplier.avatarInitial}
           </div>
           <div>
-            <h3 className="text-base font-black text-gray-900 leading-tight">{supplier.name}</h3>
-            <p className="text-xs font-bold text-gray-400">Order ID {supplier.orderId}</p>
+            <h3 className="text-[15px] font-semibold leading-tight text-[#20222a]">{supplier.name}</h3>
+            <p className="text-[10px] font-medium text-[#8f8a97]">Order ID {supplier.orderId}</p>
           </div>
         </div>
 
-        {/* Note */}
-        <div className="px-6 mb-6">
-          <h4 className="text-sm font-black text-gray-900 mb-1">Note</h4>
-          <p className="text-[11px] text-gray-500 font-medium leading-relaxed">{supplier.note}</p>
+        <div className="mb-5 px-6">
+          <h4 className="mb-1 text-[11px] font-semibold text-[#20222a]">Note</h4>
+          <p className="text-[10px] leading-relaxed text-[#8f8a97]">{supplier.note}</p>
         </div>
 
-        {/* Tabs Bar */}
-        <div className="flex border-b border-gray-100 px-6">
+        <div className="flex border-b border-[#f0eef6] px-6">
           {['Overview', 'Product', 'Order Updates'].map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab.toLowerCase().replace(' ', ''))}
-              className={`pb-3 mr-8 text-xs font-black uppercase tracking-wider transition-all border-b-2 ${
+              className={`mr-8 border-b-2 pb-3 text-[11px] font-medium transition-all ${
                 activeTab === tab.toLowerCase().replace(' ', '')
-                  ? 'border-blue-600 text-blue-600'
-                  : 'border-transparent text-gray-400 hover:text-gray-600'
+                  ? 'border-[#4590ff] text-[#4590ff]'
+                  : 'border-transparent text-[#8f8a97] hover:text-[#20222a]'
               }`}
             >
               {tab}
@@ -59,39 +63,53 @@ export default function SupplierDetailsPanel({ supplier, onClose, onPayOrder, lo
           ))}
         </div>
 
-        {/* Tab Content */}
         <div className="p-6">
           {activeTab === 'overview' && (
             <div className="space-y-6">
               <section>
-                <h4 className="text-sm font-black text-gray-900 mb-4">Order Details</h4>
+                <h4 className="mb-4 text-[12px] font-semibold text-[#20222a]">Order Details</h4>
                 <div className="space-y-4">
                   {[
-                    { label: 'Order Status', value: supplier.overview.orderStatus, color: 'text-blue-600', dot: 'bg-blue-500' },
-                    { label: 'Payment Status', value: supplier.overview.paymentStatus, color: 'text-orange-500', dot: 'bg-orange-500' },
-                    { label: 'Total', value: supplier.overview.total, color: 'text-gray-900 font-black' },
-                    { label: 'Your Profit', value: supplier.overview.profit, color: 'text-green-600 font-black' },
+                    { label: 'Order Status', value: supplier.overview.orderStatus, color: 'text-[#4590ff]', dot: 'bg-[#4590ff]' },
+                    { label: 'Payment Status', value: supplier.overview.paymentStatus, color: 'text-[#f2a33a]', dot: 'bg-[#f2a33a]' },
+                    { label: 'Total', value: supplier.overview.total, color: 'text-[#20222a] font-semibold' },
+                    { label: 'Your Profit', value: supplier.overview.profit, color: 'text-[#25a45a] font-semibold' },
+                    { label: 'Tracking Information', value: supplier.overview.trackingCode, color: 'text-[#20222a] font-medium' },
                   ].map((row, i) => (
-                    <div key={i} className="flex justify-between items-center text-sm">
-                      <span className="text-gray-400 font-bold">{row.label}</span>
+                    <div key={i} className="flex items-center justify-between text-[13px]">
+                      <span className="font-medium text-[#8f8a97]">{row.label}</span>
                       <div className={`flex items-center gap-2 ${row.color}`}>
-                        {row.dot && <div className={`w-1.5 h-1.5 rounded-full ${row.dot}`} />}
+                        {row.dot ? <div className={`h-1.5 w-1.5 rounded-full ${row.dot}`} /> : null}
                         {row.value}
                       </div>
                     </div>
                   ))}
                 </div>
               </section>
+
               <section>
-                <h4 className="text-sm font-black text-gray-900 mb-4">Select Supplier</h4>
+                <h4 className="mb-4 text-[12px] font-semibold text-[#20222a]">Select Supplier</h4>
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
-                    <div className="bg-gray-50 p-2 rounded-lg text-gray-400"><Mail size={16}/></div>
-                    <div className="flex-1"><p className="text-[10px] text-gray-400 font-bold uppercase">Email Address</p><p className="text-sm font-bold text-blue-600">{supplier.overview.supplier.email}</p></div>
+                    <div className="rounded-lg bg-[#faf8fd] p-2 text-[#8f8a97]"><Mail size={16} /></div>
+                    <div className="flex-1">
+                      <p className="text-[10px] text-[#8f8a97]">Email Address</p>
+                      <p className="text-[12px] font-medium text-[#4590ff]">{supplier.overview.supplier.email}</p>
+                    </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="bg-gray-50 p-2 rounded-lg text-gray-400"><Phone size={16}/></div>
-                    <div className="flex-1"><p className="text-[10px] text-gray-400 font-bold uppercase">Phone Number</p><p className="text-sm font-bold text-orange-500">{supplier.overview.supplier.phone}</p></div>
+                    <div className="rounded-lg bg-[#faf8fd] p-2 text-[#8f8a97]"><Phone size={16} /></div>
+                    <div className="flex-1">
+                      <p className="text-[10px] text-[#8f8a97]">Phone Number</p>
+                      <p className="text-[12px] font-medium text-[#8f8a97]">{supplier.overview.supplier.phone}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="rounded-lg bg-[#faf8fd] p-2 text-[#8f8a97]"><MapPin size={16} /></div>
+                    <div className="flex-1">
+                      <p className="text-[10px] text-[#8f8a97]">Location</p>
+                      <p className="text-[12px] font-medium text-[#20222a]">{supplier.overview.supplier.location}</p>
+                    </div>
                   </div>
                 </div>
               </section>
@@ -100,45 +118,45 @@ export default function SupplierDetailsPanel({ supplier, onClose, onPayOrder, lo
 
           {activeTab === 'product' && (
             <div className="space-y-4">
-              <h4 className="text-sm font-black text-gray-900 mb-2">Order Item</h4>
+              <h4 className="mb-2 text-[12px] font-semibold text-[#20222a]">Order Item</h4>
               {supplier.products.map((p) => (
-                <div key={p.id} className="flex items-center gap-3 bg-gray-50 rounded-2xl p-3">
-                  <img src={p.image} className="w-14 h-14 rounded-xl object-cover border border-gray-100" alt={p.name} />
+                <div key={p.id} className="flex items-center gap-3 border-b border-[#f0eef6] py-3">
+                  <img src={p.image} className="h-12 w-12 rounded-lg border border-[#f0eef6] object-cover" alt={p.name} />
                   <div className="flex-1">
-                    <h5 className="text-[11px] font-black text-gray-900 uppercase">{p.name}</h5>
-                    <p className="text-[10px] font-bold text-gray-400">Qty: {p.qty}</p>
+                    <h5 className="text-[11px] font-semibold text-[#20222a]">{p.name}</h5>
+                    <p className="text-[10px] text-[#8f8a97]">Qty: {p.qty}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm font-black text-gray-900">£{p.price.toFixed(2)}</p>
-                    <p className="text-[10px] font-bold text-green-600">Your Profit: £{p.profit.toFixed(2)}</p>
+                    <p className="text-[12px] font-medium text-[#20222a]">£{p.price.toFixed(2)}</p>
+                    <p className="text-[10px] text-[#8f8a97]">Your Profit: £{p.profit.toFixed(2)}</p>
                   </div>
                 </div>
               ))}
-              <div className="mt-6 border-t border-gray-100 pt-4 space-y-2">
-                 <div className="flex justify-between text-xs font-bold"><span className="text-gray-400">Subtotal</span><span>{supplier.subtotal}</span></div>
-                 <div className="flex justify-between text-xs font-bold"><span className="text-gray-400">Shipping</span><span>{supplier.shipping}</span></div>
-                 <div className="flex justify-between text-sm font-black pt-1 border-t border-gray-50"><span>Total</span><span>{supplier.total}</span></div>
-                 <div className="bg-green-50 rounded-2xl px-4 py-3 flex justify-between items-center mt-3">
-                    <span className="text-xs font-black text-green-700">Your Profit</span>
-                    <span className="text-base font-black text-green-700">{supplier.yourProfit}</span>
-                 </div>
+              <div className="mt-5 space-y-2 border-t border-[#f0eef6] pt-4">
+                <div className="flex justify-between text-[11px]"><span className="text-[#8f8a97]">Subtotal</span><span>{supplier.subtotal}</span></div>
+                <div className="flex justify-between text-[11px]"><span className="text-[#8f8a97]">Shipping</span><span>{supplier.shipping}</span></div>
+                <div className="flex justify-between border-t border-[#f0eef6] pt-2 text-[12px] font-medium"><span>Total</span><span>{supplier.total}</span></div>
+                <div className="mt-3 flex items-center justify-between rounded-[6px] bg-[#e7f5ea] px-3 py-2">
+                  <span className="text-[11px] font-semibold text-[#25a45a]">Your Profit</span>
+                  <span className="text-[13px] font-semibold text-[#25a45a]">{supplier.yourProfit}</span>
+                </div>
               </div>
             </div>
           )}
 
           {activeTab === 'orderupdates' && (
-            <div className="space-y-1">
+            <div className="space-y-3">
               {supplier.orderUpdates.map((update) => (
-                <div key={update.id} className="flex gap-4 p-4 border-b border-gray-50 hover:bg-gray-50/50 rounded-xl transition-colors relative">
-                  <div className="w-10 h-10 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center shrink-0">
-                    <MessageSquare size={18} />
+                <div key={update.id} className="relative flex gap-4 rounded-xl border border-[#f0eef6] p-4 transition-colors hover:bg-[#fcfbfe]">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#fff5eb] text-[#f2a33a]">
+                    <MessageSquare size={16} />
                   </div>
                   <div className="flex-1">
-                    <h5 className="text-sm font-black text-gray-900">{update.title}</h5>
-                    <p className="text-[11px] text-gray-400 font-bold mb-1 leading-snug">{update.desc}</p>
-                    <p className="text-[10px] text-gray-400 font-bold">{update.time}</p>
+                    <h5 className="text-[12px] font-semibold text-[#20222a]">{update.title}</h5>
+                    <p className="mb-1 text-[10px] leading-snug text-[#8f8a97]">{update.desc}</p>
+                    <p className="text-[10px] text-[#8f8a97]">{update.time}</p>
                   </div>
-                  {update.unread && <div className="w-2 h-2 rounded-full bg-blue-500 absolute top-5 right-4" />}
+                  {update.unread ? <div className="absolute right-4 top-5 h-2 w-2 rounded-full bg-[#4590ff]" /> : null}
                 </div>
               ))}
             </div>
@@ -146,13 +164,12 @@ export default function SupplierDetailsPanel({ supplier, onClose, onPayOrder, lo
         </div>
       </div>
 
-      {/* Footer */}
-      <div className="p-6 border-t border-gray-100">
-        <button 
+      <div className="border-t border-[#f0eef6] p-6">
+        <button
           onClick={onPayOrder}
-          className="w-full bg-blue-600 hover:bg-blue-700 text-white rounded-[20px] py-4 text-sm font-black flex items-center justify-center gap-2 shadow-lg shadow-blue-100 transition-all active:scale-95"
+          className="flex w-full items-center justify-center gap-2 rounded-[6px] bg-[#6f48c8] py-3 text-[13px] font-medium text-white transition-all hover:bg-[#613cb8] active:scale-[0.99]"
         >
-          <CreditCard size={18} strokeWidth={2.5} /> Pay Order • {supplier.payOrderAmount}
+          <CreditCard size={15} strokeWidth={2.2} /> Pay Order • {supplier.payOrderAmount}
         </button>
       </div>
     </div>

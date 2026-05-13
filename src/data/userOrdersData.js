@@ -27,6 +27,7 @@ export const supplierDetailData = {
     paymentStatus: 'Pending',
     total: '£130.00',
     profit: '£10.99',
+    trackingCode: '#ECM-990',
     supplier: {
       email: 'hello@PrimeGoods.com',
       phone: 'Pending',
@@ -34,15 +35,15 @@ export const supplierDetailData = {
     },
   },
   products: [
-    { id: 1, name: 'STANDOUT BACKPACK', qty: 1, price: 65.00, profit: 10.00, image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=80&h=80&fit=crop' },
-    { id: 2, name: 'STANDOUT BACKPACK', qty: 1, price: 65.00, profit: 10.00, image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=80&h=80&fit=crop' },
+    { id: 1, name: 'STANDOUT BACKPACK', qty: 1, price: 65.0, profit: 10.0, image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=80&h=80&fit=crop' },
+    { id: 2, name: 'STANDOUT BACKPACK', qty: 1, price: 65.0, profit: 10.0, image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=80&h=80&fit=crop' },
   ],
   subtotal: '£130.00',
   shipping: '£0.00',
   total: '£130.00',
   yourProfit: '£16.00',
   orderUpdates: [
-    { id: 1, type: 'note', title: 'Add note', desc: 'Your transfer of $500 to John Doe was successful', time: 'Feb 16 • 11:51 AM', unread: true },
+    { id: 1, type: 'note', title: 'Status changed to cancelled', desc: 'Your transfer of $500 to John Doe was successful', time: 'Feb 16 • 11:51 AM', unread: true },
     { id: 2, type: 'status', title: 'Status changed to cancelled', desc: 'Your transfer of $500 to John Doe was successful', time: 'Feb 16 • 11:51 AM', unread: false },
   ],
   payOrderAmount: '£130.00',
