@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
 import { checkShopifyConnection, fetchImportCategories, fetchImportedProducts } from '@/services/userImportsService';
 import ShopifyEmptyState from '@/components/user-dashboard/user-imports/ShopifyEmptyState';
 import ImportCategoryBar from '@/components/user-dashboard/user-imports/ImportCategoryBar';
@@ -8,6 +9,7 @@ import ImportProductCard from '@/components/user-dashboard/user-imports/ImportPr
 import ShareModal from '@/components/user-dashboard/user-imports/ShareModal';
 
 export default function MyImportPage() {
+  const router = useRouter();
   const [shopifyConnected, setShopifyConnected] = useState(false);
   const [categories, setCategories] = useState([]);
   const [products, setProducts] = useState([]);
@@ -44,7 +46,14 @@ export default function MyImportPage() {
   );
 
   if (!shopifyConnected) {
-    return <ShopifyEmptyState onConnect={() => console.log('Redirecting to settings...')} />;
+    return (
+      <ShopifyEmptyState
+        onConnect={() => {
+          setShopifyConnected(true);
+          router.push('/user/imports');
+        }}
+      />
+    );
   }
 
   return (
